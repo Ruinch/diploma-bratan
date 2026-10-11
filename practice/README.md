@@ -1,6 +1,17 @@
 # Experiments and reproduction
 
-The main experiment is **ModSec-WP**, followed by an external **ATRDF dataset 3** test. HttpParamsDataset is an earlier pilot. The observation prototype and v2 data workflow are under `practice/shadow/` and `practice/v2/`.
+The completed experiment is **ModSec-WP**, followed by an external **ATRDF dataset 3** test. HttpParamsDataset is an earlier pilot. The observation prototype and historical v2 audit are under `practice/shadow/` and `practice/v2/`.
+
+## Prospective experiment aligned with the thesis topic
+
+The future primary labels are exactly `normal`, `sqli`, `xss`, `command_injection`, `path_traversal`. Generic RCE and File Inclusion are not aliases. This preparation is **not a new trained scientific result**.
+
+- [sources/README.md](sources/README.md): verified original SR-BH2020 (2020; 287,386 source-label candidates after exact duplicate/conflict filtering; no XSS tag) and seven WAF Comparison Project browser-visit collections (2024; 7,322 unique inputs). Source labels remain provisional. Seven visit collections are not seven independent data generators.
+- [lab/README.md](lab/README.md): actual fresh collection on 2026-10-11 from DVWA, PyGoat, Juice Shop and DVGA. 123 requests / 120 unique inputs; generator intent gives normal 84, SQLi 17, XSS 6, command injection 9, traversal 4. Responses and oracle evidence remain private and separate. These are small development seeds, not deployment traffic or sealed final data.
+- [review/README.md](review/README.md): a local blind UI; round 1 contains 284 unique requests (84 WCP + 80 SR-BH2020 + 120 lab). Only one person is currently available; no human reviews have been completed at preparation time. No AI, oracle, generator or duplicate identity is counted as another independent reviewer.
+- [research/README.md](research/README.md): a full covariance Laplace posterior with explicit consistent likelihood/prior, matched MAP baseline and strong simple baseline on the exact same TF-IDF/SVD matrix. MI and maximum probability are compared on identical Bayesian predictions. Separate selection/calibration groups and a fresh held-out final application are required. The guarded runner refuses the current not-ready release template.
+
+Preparing data does not extend a sample's reviews to unreviewed records. More independent XSS/traversal workflows, legitimate actions on the same endpoints and a second independent reviewer remain necessary. Published 2020/2024 corpora are new to this project, not temporally fresh. Do not pool normal-only and attack-only sources into an apparent strong benchmark without controlling source-label confounding. Existing v1 results and locks below are unchanged.
 
 ## Environment and preserved evidence
 

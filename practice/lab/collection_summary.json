@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "status": "controlled_seed_pending_independent_review",
+  "raw_requests": 123,
+  "unique_visible_requests": 120,
+  "failures": {},
+  "by_app_class": {
+    "pygoat": {
+      "normal": 21,
+      "sqli": 4,
+      "xss": 3,
+      "command_injection": 3
+    },
+    "dvwa": {
+      "normal": 24,
+      "sqli": 4,
+      "xss": 3,
+      "path_traversal": 4,
+      "command_injection": 3
+    },
+    "juice_shop": {
+      "normal": 27,
+      "sqli": 6
+    },
+    "dvga": {
+      "normal": 15,
+      "sqli": 3,
+      "command_injection": 3
+    }
+  },
+  "oracle_by_outcome": {
+    "multiple_database_rows": {
+      "total": 3,
+      "pass": 3
+    },
+    "outside_directory_canary_read": {
+      "total": 4,
+      "pass": 3
+    },
+    "password_bypass": {
+      "total": 7,
+      "pass": 7
+    },
+    "predicate_returns_seeded_notes": {
+      "total": 3,
+      "pass": 3
+    },
+    "shell_marker_stdout": {
+      "total": 9,
+      "pass": 9
+    },
+    "sql_query_returns_catalogue": {
+      "total": 3,
+      "pass": 3
+    },
+    "unescaped_active_markup": {
+      "total": 6,
+      "pass": 6
+    },
+    "union_constant_in_result_column": {
+      "total": 1,
+      "pass": 1
+    },
+    "workflow_response": {
+      "total": 87,
+      "pass": 82
+    }
+  },
+  "limitations": [
+    "Generator intent is not independent human ground truth.",
+    "Controlled educational applications are not deployment traffic.",
+    "XSS evidence checks unescaped active markup, not browser execution.",
+    "Coverage differs by app; unsupported classes were not invented.",
+    "Do not use this development seed as the final test."
+  ],
+  "private_file_sha256": {
+    "review_requests.jsonl": "65505da63aed18e5ac905c901434ec8b7c58f09d3d96b75bc3f65ef956cb026e",
+    "oracle_records.jsonl": "0fa5e35fa8a4ea3e1b256436ffb462d76343a284dbb268fce5c43d35ddeaff05"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "blind-review-exact-web-classes-v1",
+  "labels": ["normal", "sqli", "xss", "command_injection", "path_traversal", "other_attack", "mixed_attack", "ambiguous", "not_observable"],
+  "excluded_supervised_labels": ["other_attack", "mixed_attack", "ambiguous", "not_observable"],
+  "model_features": ["method", "url", "body"],
+  "independence": "Two distinct people work separately without source tags, predictions or the other review; a curator verifies identities and working conditions.",
+  "normal_policy": "Plausible benign operation under documented application context; uncertainty or absent context is ambiguous, not normal by default.",
+  "scope": "Visible attack attempts in a single request; successful execution is separate oracle evidence. RCE and file inclusion are not automatic aliases of command injection or traversal."
+}

@@ -1,0 +1,66 @@
+{
+  "source_url": "https://downloads.openappsec.io/waf-comparison-project/legitimate.zip",
+  "source_version_id": "tGpuOS7cmUgoyfNC87zvekuaNdOxL5YV",
+  "source_etag": "\"7f7b53e6e8d780e4d390c8070bffce88-71\"",
+  "archive_bytes": 1203983791,
+  "selection": [
+    {
+      "archive_member": "Legitimate/browsing_2024_atlassian_ni.json",
+      "compressed_bytes": 312695,
+      "bytes": 3851259,
+      "zip_crc32": "8437db92",
+      "sha256": "05cf78aa4bc36c8815e1837beb09a06167e1a2fdea2407448d951588a892c00d",
+      "local_path": "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_atlassian_ni.json"
+    },
+    {
+      "archive_member": "Legitimate/browsing_2024_canva.json",
+      "compressed_bytes": 647917,
+      "bytes": 6698641,
+      "zip_crc32": "b58a3308",
+      "sha256": "6fd8b709e42c1377b5f6c376ee9d696cd6efa3f1bdaf2a766c7a4b6f3572a6bb",
+      "local_path": "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_canva.json"
+    },
+    {
+      "archive_member": "Legitimate/browsing_2024_ebay.json",
+      "compressed_bytes": 864798,
+      "bytes": 4633484,
+      "zip_crc32": "e2209890",
+      "sha256": "930fc3b6c1776e672fd401e3050851780142b977afce97fa0ccb9fb6ef02b10a",
+      "local_path": "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_ebay.json"
+    },
+    {
+      "archive_member": "Legitimate/browsing_2024_roblox.json",
+      "compressed_bytes": 423233,
+      "bytes": 5865594,
+      "zip_crc32": "878f58aa",
+      "sha256": "1fd770481f118bf788b10d499ba01efa8381b9c47d7259c19b0d6f3b492fc580",
+      "local_path": "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_roblox.json"
+    },
+    {
+      "archive_member": "Legitimate/browsing_2024_wikipedia.json",
+      "compressed_bytes": 199773,
+      "bytes": 1227930,
+      "zip_crc32": "1784b4c2",
+      "sha256": "2fb022fa7041a89d7d6d2eb05a91e88d4339d46a9339d3e2f3ca510accac6e60",
+      "local_path": "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_wikipedia.json"
+    },
+    {
+      "archive_member": "Legitimate/browsing_2024_wolt.json",
+      "compressed_bytes": 1914329,
+      "bytes": 6631845,
+      "zip_crc32": "e9f8e098",
+      "sha256": "74346208f64d98e84e8ff6d0ce3ec1a7350535bfe612badfdc079e3839dc36c4",
+      "local_path": "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_wolt.json"
+    },
+    {
+      "archive_member": "Legitimate/browsing_2024_airbnb.json",
+      "compressed_bytes": 524411,
+      "bytes": 5136284,
+      "zip_crc32": "7ff603de",
+      "sha256": "47e391f41dbaa913a7a9f804a4576981090564bbc2df13af26d8bc248dc69aef",
+      "local_path": "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_airbnb.json"
+    }
+  ],
+  "selection_policy": "Explicit website captures selected before modeling; no model outputs consulted",
+  "labels": "Source assumes all legitimate browsing captures normal; independent review still required"
+}
