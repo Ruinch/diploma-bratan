@@ -1,0 +1,130 @@
+{
+  "source": "openappsec WAF Comparison Project genuine legitimate browser captures",
+  "source_repo_commit": "8ec8263eebba76816601f7c7052f8ffb83e31312",
+  "source_zip_version_id": "tGpuOS7cmUgoyfNC87zvekuaNdOxL5YV",
+  "licence": "Apache-2.0 (legitimate dataset and tooling)",
+  "model_fields": [
+    "method",
+    "origin-form URL",
+    "data as body"
+  ],
+  "features_exclude_headers_and_capture_identity": true,
+  "uses_model_predictions": false,
+  "capture_collections": 7,
+  "raw_records": 8665,
+  "invalid_records": 0,
+  "unique_visible_requests": 7322,
+  "duplicate_rows_beyond_first": 1343,
+  "visible_requests_shared_across_captures": 23,
+  "methods_raw": {
+    "GET": 6533,
+    "POST": 2107,
+    "PUT": 7,
+    "HEAD": 18
+  },
+  "source_body_types": {
+    "str": 8665
+  },
+  "per_capture": {
+    "Legitimate/browsing_2024_atlassian_ni.json": {
+      "raw_records": 718,
+      "unique_visible_requests": 548,
+      "candidate_families": 448,
+      "nonempty_body_raw": 300,
+      "methods": {
+        "GET": 401,
+        "POST": 311,
+        "PUT": 6
+      },
+      "distinct_original_hosts": 17,
+      "capture_identity": "Source archive filename identifies browser visit collection; third-party requests may be present"
+    },
+    "Legitimate/browsing_2024_canva.json": {
+      "raw_records": 1397,
+      "unique_visible_requests": 1316,
+      "candidate_families": 1008,
+      "nonempty_body_raw": 354,
+      "methods": {
+        "POST": 378,
+        "GET": 1007,
+        "HEAD": 12
+      },
+      "distinct_original_hosts": 56,
+      "capture_identity": "Source archive filename identifies browser visit collection; third-party requests may be present"
+    },
+    "Legitimate/browsing_2024_ebay.json": {
+      "raw_records": 1979,
+      "unique_visible_requests": 1663,
+      "candidate_families": 972,
+      "nonempty_body_raw": 320,
+      "methods": {
+        "GET": 1582,
+        "POST": 391,
+        "HEAD": 6
+      },
+      "distinct_original_hosts": 212,
+      "capture_identity": "Source archive filename identifies browser visit collection; third-party requests may be present"
+    },
+    "Legitimate/browsing_2024_roblox.json": {
+      "raw_records": 2556,
+      "unique_visible_requests": 1894,
+      "candidate_families": 850,
+      "nonempty_body_raw": 364,
+      "methods": {
+        "GET": 2148,
+        "POST": 408
+      },
+      "distinct_original_hosts": 118,
+      "capture_identity": "Source archive filename identifies browser visit collection; third-party requests may be present"
+    },
+    "Legitimate/browsing_2024_wikipedia.json": {
+      "raw_records": 371,
+      "unique_visible_requests": 354,
+      "candidate_families": 311,
+      "nonempty_body_raw": 14,
+      "methods": {
+        "POST": 24,
+        "GET": 347
+      },
+      "distinct_original_hosts": 18,
+      "capture_identity": "Source archive filename identifies browser visit collection; third-party requests may be present"
+    },
+    "Legitimate/browsing_2024_wolt.json": {
+      "raw_records": 626,
+      "unique_visible_requests": 605,
+      "candidate_families": 406,
+      "nonempty_body_raw": 161,
+      "methods": {
+        "POST": 194,
+        "GET": 432
+      },
+      "distinct_original_hosts": 63,
+      "capture_identity": "Source archive filename identifies browser visit collection; third-party requests may be present"
+    },
+    "Legitimate/browsing_2024_airbnb.json": {
+      "raw_records": 1018,
+      "unique_visible_requests": 980,
+      "candidate_families": 735,
+      "nonempty_body_raw": 376,
+      "methods": {
+        "GET": 616,
+        "POST": 401,
+        "PUT": 1
+      },
+      "distinct_original_hosts": 40,
+      "capture_identity": "Source archive filename identifies browser visit collection; third-party requests may be present"
+    }
+  },
+  "safe_review_candidate_count": 4778,
+  "blind_review_sample_records": 84,
+  "privacy_screen": "Select intact modest-size records without obvious sensitive query/body keys, emails, long numeric identifiers or long token-like strings. Raw captures/provenance stay ignored. Screening is not a guarantee of absence of private data; curator must inspect before sharing.",
+  "limitations": [
+    "Normal is the source's browsing-procedure label, not independent ground truth",
+    "Seven capture filenames identify different site visits; embedded third-party requests and shared components must be grouped together",
+    "Browser collection run is one source, not seven independent generators",
+    "Captured in 2024; newly acquired in 2026 does not mean collected in 2026",
+    "No attack classes in this subset; do not confound source identity with attack class",
+    "No training/validation/final role assigned; no model evaluated",
+    "Family counts are a structural heuristic, not validated independent families"
+  ]
+}

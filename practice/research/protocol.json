@@ -1,0 +1,88 @@
+{
+  "protocol_version": "research-3-draft",
+  "status": "prospective_not_trained",
+  "topic": "Development of an Uncertainty-Aware Bayesian Machine Learning Model for Multi-Class Web Attack Detection",
+  "hypothesis": "A matched Bayesian posterior may rank errors and unseen attacks better than ordinary maximum class probability at a useful review workload; this benefit must exceed its inference overhead.",
+  "primary_classes": ["normal", "sqli", "xss", "command_injection", "path_traversal"],
+  "audit_only_labels": ["other_attack", "mixed_attack", "ambiguous", "not_observable"],
+  "input_fields": ["method", "url", "body"],
+  "source_tag_policy": "Never map generic RCE to command injection or generic file inclusion to path traversal. Source tags are candidate provenance, never independently reviewed ground truth.",
+  "historical_data": "ModSec-WP v1, ATRDF3 and inspected ATRDF4 remain development/historical evidence. They cannot be the fresh final test or choose new final-test thresholds.",
+  "annotation_policy": "Two distinct people review observable request fields independently and without source/model labels; disagreement, mixed targets and unobservable targets receive third-person adjudication. A model, payload generator or response oracle is supplementary evidence, not an independent human reviewer.",
+  "taxonomy": {
+    "normal": "Plausible authorized application action under documented application context; absence of visible attack syntax alone is insufficient.",
+    "sqli": "Input intended to alter a database query through SQL grammar or query execution semantics.",
+    "xss": "Input intended to cause attacker-supplied script/active markup execution in a browser; source context must support that interpretation.",
+    "command_injection": "Input intended to cross an OS command/argument boundary and invoke or modify system commands. PHP source upload, template injection, log4j and generic RCE do not automatically qualify.",
+    "path_traversal": "Input intended to escape an allowed filesystem path/root using path resolution semantics. Generic include(), remote inclusion or arbitrary file reading does not automatically qualify."
+  },
+  "grouping": {
+    "atomic_unit": "Unique visible request plus all exact duplicates and close payload/template lineage copies across applications.",
+    "split_component_id": "Connected component of exact duplicates, verified close template lineage and collection/session dependencies. A component belongs to one role.",
+    "template_lineage_id": "Documented attack or benign workflow family; changing a number, encoding or endpoint spelling is not a new family.",
+    "development_apps": "Fit, selection and calibration may share an application when necessary, but never exact/near payload lineage or collection/session components. Such selection/calibration estimates are explicitly within-application, not application transfer.",
+    "final_app": "At least one documented freshly collected application is completely withheld from fit, selection and calibration; sealed final labels remain with an evaluator.",
+    "cross_app_template": "A shared payload lineage across development and final is moved entirely to one role or excluded. An unseen host using the same payload script is not independent evidence."
+  },
+  "roles": {
+    "fit": "All vocabulary, projection, feature normalization and model parameters learn only here.",
+    "selection": "Choose tree leaf count and common deterministic/Bayesian prior precision; no calibration/final labels in tuning.",
+    "calibration": "Fit temperature and fixed referral thresholds only; disjoint components/lineages from fit and selection.",
+    "final": "Fresh held-out application/components with labels sealed before fit. One evaluation after all seed models, thresholds and code are locked.",
+    "withheld_attack": "A separately prespecified observable other attack on fresh components, absent from fit/selection/calibration; evaluate novelty without relabeling it into the five trained outputs."
+  },
+  "readiness_floors": {
+    "documented_applications_total": 4,
+    "fresh_final_applications": 1,
+    "independent_collection_processes": 2,
+    "independently_reviewed_normal_development_total": 500,
+    "development_unique_requests_per_class_per_role": 50,
+    "confirmed_template_lineages_per_class_per_role": 3,
+    "primary_claim_final_unique_requests_per_class": 100,
+    "primary_claim_final_template_lineages_per_class": 5
+  },
+  "floor_interpretation": "Planning minima only, not a power analysis or a guarantee. Unsupported classes/roles are exploratory. A family-count floor is distinct from an application-count floor. Do not resplit repeatedly until a favorable result appears.",
+  "models": {
+    "shared_features": "One fit-only character TF-IDF (2-5 grams, min_df 2, max_features 50000), SVD 32 dimensions, L2 normalized. Every primary model receives this exact dense matrix.",
+    "strong_simple": "Histogram gradient boosted trees; choose max_leaf_nodes from [15,31] on selection NLL; max_iter 200, min_samples_leaf 20, L2 1, no internal early-stopping split.",
+    "compact_deterministic": "Explicit multinomial softmax MAP; zero-mean proper Gaussian prior including intercepts; choose shared prior precision [0.1,1,10] by selection NLL.",
+    "compact_bayesian": "Full covariance Laplace about the identical selected MAP with identical summed categorical likelihood and prior. Hessian cross-class/feature covariance retained; 128 posterior draws persisted per seed before final inference.",
+    "likelihood": "Unweighted categorical likelihood for primary experiment; class-balanced power likelihood is an optional separately reported sensitivity, not an ordinary Bayesian posterior.",
+    "auxiliary": "Uncompressed TF-IDF logistic and alternate widths/MC draw counts, if desired, are selection-only diagnostics; they are not the matched-feature Bayesian attribution comparison.",
+    "seeds": [17, 42, 73],
+    "mc_seeds": [907, 1907, 2907],
+    "mc_stability": "Before final freeze, compare draw counts 64/128/256 on selection data and report probability/MI changes. Do not adjust draws on final outcomes."
+  },
+  "uncertainty": {
+    "predictive_entropy": "H(mean_s p(y|x,w_s))",
+    "expected_conditional_entropy": "mean_s H(p(y|x,w_s))",
+    "mutual_information": "Predictive entropy minus expected conditional entropy; parameter uncertainty under the approximate fitted posterior.",
+    "primary_score_comparison": "Raw Bayesian MI versus 1-max(raw Bayesian predictive probability), using identical Bayesian predicted labels. Also report calibrated max probability and deterministic max probability. Temperature acts on the predictive mean; raw MI remains a posterior quantity.",
+    "ambiguity": "Expected conditional entropy is not independent proof of noisy ground truth. Ambiguous/unobservable labels are audited separately, not automatically taught as normal."
+  },
+  "calibration": {"method": "One positive scalar temperature per model on calibration NLL", "temperature_bounds": [0.1, 10.0], "referral_budget": 0.2, "ties": "Fixed lower quantile with score <= threshold accepted; report realized load because ties may prevent the exact target budget."},
+  "metrics": ["macro-F1 and per-class confusion/recall", "attack misses as normal", "normal false alarms", "NLL", "multiclass Brier", "ECE and populated bin counts", "tie-aware AURC", "risk-coverage", "error-detection AUROC", "fixed-threshold workload and residual misses", "unknown attack detection with known-attack comparison", "p50/p95/p99 complete in-process latency and separate HTTP/audit path latency"],
+  "risk_coverage_reporting": {
+    "coverage_grid": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+    "tie_policy": "Expected uniform random selection within equal uncertainty scores. Fractional boundary counts interpolate expected errors and accepted count; reported risk is their ratio.",
+    "equal_workload_description": "Paired component bootstrap for raw Bayesian MI minus 1-max(raw Bayesian predictive probability) risk at coverage 0.8, using identical Bayesian predictions. This is a prespecified descriptive ranking comparison, separate from frozen calibration-threshold operating results.",
+    "no_retuning": "Do not derive a final-data threshold, select coverage, adjust a model, or claim an operational improvement from this descriptive curve or slice. Deployment thresholds remain fitted on calibration and frozen before final evaluation."
+  },
+  "statistics": "Paired resampling of whole independently verified collection components, plus application-level sensitivity when enough independent applications exist. Report 95% intervals, seed-level values and class/template support. Small application counts and one unknown template only support exploratory conclusions.",
+  "costs": "Record deployment-specific missed-attack, false-alarm, wrong-type and review costs before threshold selection; report sensitivity. Referral is workload, not an assumption that a person corrects every case.",
+  "proposed_decision_rule": {
+    "status": "engineering_and_research_planning_targets_not_application_owner_approved",
+    "calibration_referral_budget": 0.2,
+    "same_bayesian_prediction_baseline": "1-max(raw Bayesian predictive probability)",
+    "minimum_accepted_error_rate_reduction_absolute": 0.02,
+    "statistical_condition": "Paired collection-component bootstrap 95% interval for MI minus max-probability accepted error rate has upper bound <0. Always report each realized final referral load; differing workloads limit this comparison.",
+    "p95_complete_http_audit_path_ceiling_ms": 50,
+    "latency_condition": "Record hardware, threads, input lengths, cold start and complete HTTP/audit path separately. Report Bayesian/MAP p95 ratio and per-request incremental latency. An in-process-only measurement cannot pass the complete-path gate.",
+    "illustrative_cost_scenarios": {"missed_attack": [10, 100, 1000], "false_alarm": 1, "wrong_attack_type": 1, "review": 0.1},
+    "cost_condition": "Illustrative sensitivity only; actual owner costs and review capacity are not yet approved. Human review correctness remains unknown, so referral is not total end-to-end error correction.",
+    "no_retuning": "These proposed targets are fixed before prospective training and not inferred from v1 or future final-test outcomes.",
+    "negative_result": "If MI does not meet the prespecified improvement/interval/latency conditions, practical benefit is not demonstrated; this is a valid thesis result."
+  },
+  "success_rule": "Apply the proposed decision rule with uncertainty intervals, realized workload, latency overhead and transfer support. Equal/worse performance is a valid negative research result.",
+  "blocking_enabled": false
+}

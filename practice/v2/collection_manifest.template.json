@@ -1,0 +1,14 @@
+{
+  "status": "template_not_collected",
+  "source_id": "REQUIRED_UNIQUE_COLLECTION_ID",
+  "license_or_permission": {"status": "pending", "document_url_or_local_hash": null},
+  "application": {"id": null, "name": null, "version": null, "deployment_id": null, "documented_user_tasks": [], "provenance_document": null},
+  "collection": {"process_id": null, "generator_version": null, "run_id": null, "session_id": null, "start_utc": null, "end_utc": null},
+  "request_file": {"path": null, "sha256": null, "unit": "JSONL method, origin-form URL and body; UTF-8; do not send traffic to third party systems"},
+  "source_labels": {"provenance_only": true, "method": null, "ground_truth_document": null},
+  "privacy": {"credentials_and_personal_data_removed": false, "redaction_rules": null, "keep_attack_relevant_syntax": true},
+  "review": {"two_independent_reviewers": [], "adjudicator": null, "annotation_file_hashes": []},
+  "template_lineage": {"documented_generators_or_tasks": [], "cross_source_reuse": []},
+  "prospective_role": "unassigned",
+  "final_evaluator_custody": {"evaluator_id": null, "labels_sealed_hash": null, "opened_after_model_lock": false}
+}

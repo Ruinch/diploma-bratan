@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "purpose": "controlled development seed, not final test or independent human ground truth",
+  "runtime_source": "Registry image digest pins the complete runtime. Source audit commits are recorded separately; do not assume a registry image was built from an audited checkout when that was not proven.",
+  "images": {
+    "pygoat": "pygoat/pygoat@sha256:26a75f7cd023a9c77158f55c54dbb405ab2b77aaf46dfb888f209735fa0d0b54",
+    "dvwa": "ghcr.io/digininja/dvwa@sha256:1af2cedda7617e4d22937e61c98bbf71d8b74b98e46f5e41dd6aa0a5183311b0",
+    "juice_shop": "bkimminich/juice-shop@sha256:73c53fbf442e8337b3ea3d98c7e8550308854701ebdfce4cc39768f36b75430e",
+    "dvga": "dolevf/dvga@sha256:040aa33c199d99f3380c9ff9a1ee5d725e9abca7b189c63a35a2a73bda79c957",
+    "database": "mariadb@sha256:7db29378d4fdab73f8123bbc2b48905c90d1a4b00cf848b028f1e81e623257f2"
+  },
+  "apps": {
+    "pygoat": {
+      "repository": "https://github.com/adeyosemanputra/pygoat",
+      "license": "MIT",
+      "runtime_git_commit_verified_inside_image": "02ea98275e4f7e3c422af68c7953d15771adc9e4",
+      "source_audit_commit": "19d17cc8874861142b330636d068bbde54e86b85",
+      "note": "The old pinned image lacks current xssL2/xssL3 handlers. Collection uses only handlers actually present in its runtime.",
+      "runtime_files_sha256": {
+        "/app/pygoat/introduction/views.py": "4c0ece0f5b6df5870b236cf925fc1d0ad428fc5c8cf14d428f19c992d8909f64",
+        "/app/pygoat/introduction/urls.py": "94cc0e2f2342a27b9338d2a93c797ec001be8aa75a76058d0211d232da4d4b96",
+        "/app/pygoat/introduction/templates/Lab/XSS/xss_lab.html": "22bd467a3554568325043236bd8c6d2cad61e511fa1b1a77c2f377c4cef84a22"
+      }
+    },
+    "dvwa": {
+      "repository": "https://github.com/digininja/DVWA",
+      "license": "GPL-3.0",
+      "source_audit_commit": "068d974487a297c155c48722f9fcf7180a83adc4",
+      "runtime_git_commit": null,
+      "note": "The four audited low.php files match runtime byte hashes. Full image source revision is not claimed.",
+      "runtime_files_sha256": {
+        "/var/www/html/vulnerabilities/sqli/source/low.php": "652bb44d14a9d81c9245f05ed8440beecf7977e982e00d3ddb916126a72e85bf",
+        "/var/www/html/vulnerabilities/fi/source/low.php": "ac675d111bc8f81ac257f68563d5f26ece31afad7021a469d2c51babff867dad",
+        "/var/www/html/vulnerabilities/exec/source/low.php": "399a0d5dd28436a952a5bb0d14390eb421e57ab2e7add68813b6ce283cc70f28",
+        "/var/www/html/vulnerabilities/xss_r/source/low.php": "fb3c6fd9937697d4473cb9a2a9267df44b7e8620b16a4189189e76455d351833"
+      }
+    },
+    "juice_shop": {
+      "repository": "https://github.com/juice-shop/juice-shop",
+      "license": "MIT",
+      "source_audit_commit": "0e6d909b7466e76bc8deabf2fdb62bc5c849961f",
+      "runtime_revision_label": "5658473",
+      "runtime_version_label": "20.2.0",
+      "note": "Registry revision label is recorded as reported; the development checkout is newer. Runtime is fixed by digest."
+    },
+    "dvga": {
+      "repository": "https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application",
+      "license": "MIT",
+      "source_audit_commit": "a961308c02d1fb462b192681c336b0739e432da7",
+      "runtime_version": "2.1.2",
+      "runtime_git_commit": null,
+      "note": "core/views.py matches the audited source after CRLF normalization; complete image source revision is not claimed.",
+      "runtime_files_sha256": {
+        "/opt/dvga/core/views.py": "188765524f367925e6970de7737552c7ae3a47b98af2f7554e388e0207f829ff"
+      }
+    }
+  }
+}

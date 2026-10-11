@@ -1,0 +1,26 @@
+{
+  "status": "not_ready_template",
+  "protocol_sha256": "FILL_AFTER_PREREGISTRATION",
+  "permissions_documented": false,
+  "two_human_reviews_complete": false,
+  "final_labels_sealed_before_fit": false,
+  "sealed_final_labels_sha256": "SEALED_BY_SEPARATE_EVALUATOR",
+  "close_template_audit": {
+    "reviewer_id": "",
+    "completed_at": "",
+    "evidence": {"path": "lineage_audit.json", "sha256": ""}
+  },
+  "applications": [
+    {"application_id": "FILL", "name": "", "version": "", "collection_process_id": "", "provenance": "", "fresh_final": false}
+  ],
+  "sources": [
+    {"source_id": "FILL", "permissions_documented": false, "permission_evidence": "", "historical_opened": true, "fresh_after_preregistration": false}
+  ],
+  "roles": {
+    "fit": {"path": "fit.jsonl", "sha256": ""},
+    "selection": {"path": "selection.jsonl", "sha256": ""},
+    "calibration": {"path": "calibration.jsonl", "sha256": ""},
+    "final_inputs": {"path": "final_inputs.jsonl", "sha256": ""}
+  },
+  "preregistered_costs": null
+}

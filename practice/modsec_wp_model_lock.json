@@ -1,0 +1,669 @@
+{
+  "protocol_sha256": "d8dd5ceb1b354965f7aad6574e292bb03a1e3334f82e342f79ad85f65626500e",
+  "training_script_sha256": "cfc2addea4d4a415072358f094900855fa5f4b56fca675b6b00387df78993a27",
+  "train_data_sha256": "8993e4068ca6bee0b5467964a98fde8f66f66288065515936ef2885eb35ffa7b",
+  "model_artifact_sha256": "73008376a92d45fe0e65d18aa8b4db91eddb2706e398f148abc95f938fc05ca9",
+  "environment": {
+    "python": "3.13.15",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1"
+  },
+  "input_fields": [
+    "method",
+    "url",
+    "body"
+  ],
+  "text_serialization": "method + space + url + newline + body",
+  "seed": 42,
+  "core_fit_count": 13816,
+  "calibration_count": 1727,
+  "validation_count": 1728,
+  "vectorizer": {
+    "analyzer": "char",
+    "ngram_range": [
+      2,
+      5
+    ],
+    "min_df": 2,
+    "max_features": 50000,
+    "sublinear_tf": true,
+    "actual_features": 50000
+  },
+  "svd_components": 64,
+  "svd_explained_variance_ratio": 0.5577255487442017,
+  "logistic_c": 2.0,
+  "class_weight": "balanced",
+  "laplace": {
+    "type": "diagonal Hessian around the same compact MAP model",
+    "prior_precision": 0.5,
+    "mc_draws": 64,
+    "mc_seed": 907
+  },
+  "temperatures": {
+    "tfidf_logistic": 0.2000009063235395,
+    "compact_deterministic": 0.686770748170605,
+    "compact_laplace": 0.5826248793797875
+  },
+  "validation_metrics": {
+    "tfidf_logistic": {
+      "raw": {
+        "accuracy": 0.9994212962962963,
+        "macro_f1": 0.9981254207446533,
+        "nll": 0.01194596104323864,
+        "brier": 0.0015685593344986258,
+        "ece_10": 0.0074393688183691815,
+        "error_detection_auroc_entropy": 0.2727272727272727,
+        "aurc_entropy": 0.0007517881850753788,
+        "selective_error_rate_entropy": {
+          "0.5": 0.0011574074074074073,
+          "0.8": 0.0007230657989877079,
+          "1.0": 0.0005787037037037037
+        },
+        "per_class": {
+          "bruteforce": {
+            "support": 177,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "fileinclusion-ldf": {
+            "support": 78,
+            "precision": 0.9873417721518988,
+            "recall": 1.0,
+            "f1": 0.9936305732484076
+          },
+          "normal": {
+            "support": 103,
+            "precision": 1.0,
+            "recall": 0.9902912621359223,
+            "f1": 0.9951219512195122
+          },
+          "rce": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "sqli": {
+            "support": 1218,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "xss": {
+            "support": 122,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            177,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            78,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            102,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            30,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1218,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            122
+          ]
+        ]
+      },
+      "calibrated": {
+        "accuracy": 0.9994212962962963,
+        "macro_f1": 0.9981254207446533,
+        "nll": 0.009227048605680466,
+        "brier": 0.0011574096688082166,
+        "ece_10": 0.0005776308200977631,
+        "error_detection_auroc_entropy": 0.38303416328894035,
+        "aurc_entropy": 0.0005891538408012535,
+        "selective_error_rate_entropy": {
+          "0.5": 0.0011574074074074073,
+          "0.8": 0.0007230657989877079,
+          "1.0": 0.0005787037037037037
+        },
+        "per_class": {
+          "bruteforce": {
+            "support": 177,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "fileinclusion-ldf": {
+            "support": 78,
+            "precision": 0.9873417721518988,
+            "recall": 1.0,
+            "f1": 0.9936305732484076
+          },
+          "normal": {
+            "support": 103,
+            "precision": 1.0,
+            "recall": 0.9902912621359223,
+            "f1": 0.9951219512195122
+          },
+          "rce": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "sqli": {
+            "support": 1218,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "xss": {
+            "support": 122,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            177,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            78,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            102,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            30,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1218,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            122
+          ]
+        ]
+      }
+    },
+    "compact_deterministic": {
+      "raw": {
+        "accuracy": 0.9994212962962963,
+        "macro_f1": 0.9981254207446533,
+        "nll": 0.007599394768476486,
+        "brier": 0.001401185738849886,
+        "ece_10": 0.004346784169751195,
+        "error_detection_auroc_entropy": 0.9015634047481181,
+        "aurc_entropy": 6.0284725387535975e-05,
+        "selective_error_rate_entropy": {
+          "0.5": 0.0,
+          "0.8": 0.0,
+          "1.0": 0.0005787037037037037
+        },
+        "per_class": {
+          "bruteforce": {
+            "support": 177,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "fileinclusion-ldf": {
+            "support": 78,
+            "precision": 0.9873417721518988,
+            "recall": 1.0,
+            "f1": 0.9936305732484076
+          },
+          "normal": {
+            "support": 103,
+            "precision": 1.0,
+            "recall": 0.9902912621359223,
+            "f1": 0.9951219512195122
+          },
+          "rce": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "sqli": {
+            "support": 1218,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "xss": {
+            "support": 122,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            177,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            78,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            102,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            30,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1218,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            122
+          ]
+        ]
+      },
+      "calibrated": {
+        "accuracy": 0.9994212962962963,
+        "macro_f1": 0.9981254207446533,
+        "nll": 0.0043626404367387295,
+        "brier": 0.0012802686145455173,
+        "ece_10": 0.0003843780400024317,
+        "error_detection_auroc_entropy": 0.944991314418066,
+        "aurc_entropy": 3.306793780246652e-05,
+        "selective_error_rate_entropy": {
+          "0.5": 0.0,
+          "0.8": 0.0,
+          "1.0": 0.0005787037037037037
+        },
+        "per_class": {
+          "bruteforce": {
+            "support": 177,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "fileinclusion-ldf": {
+            "support": 78,
+            "precision": 0.9873417721518988,
+            "recall": 1.0,
+            "f1": 0.9936305732484076
+          },
+          "normal": {
+            "support": 103,
+            "precision": 1.0,
+            "recall": 0.9902912621359223,
+            "f1": 0.9951219512195122
+          },
+          "rce": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "sqli": {
+            "support": 1218,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "xss": {
+            "support": 122,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            177,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            78,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            102,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            30,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1218,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            122
+          ]
+        ]
+      }
+    },
+    "compact_laplace": {
+      "raw": {
+        "accuracy": 0.9994212962962963,
+        "macro_f1": 0.9981254207446533,
+        "nll": 0.015229827497165413,
+        "brier": 0.001982160253615894,
+        "ece_10": 0.01180921002047094,
+        "error_detection_auroc_entropy": 0.7214823393167342,
+        "aurc_entropy": 0.00018918654139320014,
+        "selective_error_rate_entropy": {
+          "0.5": 0.0,
+          "0.8": 0.0007230657989877079,
+          "1.0": 0.0005787037037037037
+        },
+        "per_class": {
+          "bruteforce": {
+            "support": 177,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "fileinclusion-ldf": {
+            "support": 78,
+            "precision": 0.9873417721518988,
+            "recall": 1.0,
+            "f1": 0.9936305732484076
+          },
+          "normal": {
+            "support": 103,
+            "precision": 1.0,
+            "recall": 0.9902912621359223,
+            "f1": 0.9951219512195122
+          },
+          "rce": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "sqli": {
+            "support": 1218,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "xss": {
+            "support": 122,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            177,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            78,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            102,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            30,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1218,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            122
+          ]
+        ]
+      },
+      "calibrated": {
+        "accuracy": 0.9994212962962963,
+        "macro_f1": 0.9981254207446533,
+        "nll": 0.005085004378349463,
+        "brier": 0.0013313836303857737,
+        "ece_10": 0.00028832057744332753,
+        "error_detection_auroc_entropy": 0.8789808917197452,
+        "aurc_entropy": 7.496005251842868e-05,
+        "selective_error_rate_entropy": {
+          "0.5": 0.0,
+          "0.8": 0.0,
+          "1.0": 0.0005787037037037037
+        },
+        "per_class": {
+          "bruteforce": {
+            "support": 177,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "fileinclusion-ldf": {
+            "support": 78,
+            "precision": 0.9873417721518988,
+            "recall": 1.0,
+            "f1": 0.9936305732484076
+          },
+          "normal": {
+            "support": 103,
+            "precision": 1.0,
+            "recall": 0.9902912621359223,
+            "f1": 0.9951219512195122
+          },
+          "rce": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "sqli": {
+            "support": 1218,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "xss": {
+            "support": 122,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            177,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            78,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            102,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            30,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1218,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            122
+          ]
+        ]
+      }
+    }
+  },
+  "selected_before_final_test": true
+}

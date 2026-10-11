@@ -1,0 +1,85 @@
+{
+  "protocol_version": 1,
+  "dataset": "ModSec-WP v2",
+  "task": "six-class request-time attack-attempt classification",
+  "unit": "unique (request_line, request_body) after transaction-level label reconciliation",
+  "labels": [
+    "normal",
+    "sqli",
+    "xss",
+    "bruteforce",
+    "fileinclusion-ldf",
+    "rce"
+  ],
+  "model_input_fields": [
+    "method",
+    "url",
+    "body"
+  ],
+  "input_rule": "Use the workbook request method and URL verbatim; map absent body to empty string. Fit all learned text transforms on training folds only.",
+  "never_model_inputs": [
+    "request_id",
+    "family_id",
+    "split",
+    "label",
+    "transaction_id",
+    "event_time",
+    "remote_address",
+    "request_host",
+    "request_useragent",
+    "response_*",
+    "action*",
+    "message_*",
+    "full_message_line"
+  ],
+  "label_rule": "Collapse rule rows by transaction; label 20 reviewed PHP upload attempts rce; exclude five request keys with conflicting labels across transactions.",
+  "outer_split_rule": "Group by method, path, query parameter names, and body structure. Keep each attack class's largest family in train; put other attack families in final test; add normal-only families until normal test support is about 10%.",
+  "outer_split_role": "final held-out different-family challenge; do not use for feature selection, tuning, calibration, threshold selection, or error analysis before models are frozen",
+  "training_only_selection": "Choose preprocessing, models, hyperparameters, calibration, and decision thresholds using only the labeled training partition. Record the selected configuration before opening final test labels.",
+  "primary_final_metric": "macro-F1 across all six classes",
+  "secondary_final_metrics": [
+    "per-class precision and recall",
+    "confusion matrix",
+    "negative log-likelihood",
+    "multiclass Brier score",
+    "ECE",
+    "risk-coverage curve",
+    "error-detection AUROC"
+  ],
+  "test_limit": "Family holdout is a challenge distribution, not a representative traffic sample. Only 54 XSS examples are in test; report uncertainty intervals. A three-way family-disjoint split cannot represent brute force in every partition at this grouping level.",
+  "validated_counts": {
+    "train": 17271,
+    "test": 1198,
+    "families": 846,
+    "class_counts": {
+      "train": {
+        "bruteforce": 1768,
+        "fileinclusion-ldf": 773,
+        "normal": 1029,
+        "rce": 306,
+        "sqli": 12179,
+        "xss": 1216
+      },
+      "test": {
+        "bruteforce": 118,
+        "fileinclusion-ldf": 129,
+        "normal": 114,
+        "rce": 270,
+        "sqli": 513,
+        "xss": 54
+      }
+    }
+  },
+  "sha256": {
+    "source": "f959c79e185502b03206f6fdeb29306a65571394c2f009dda503d43ba306d16d",
+    "preparation_code": "c514e53562aa7af5f9cbd89db723f74801e9b9748ab7ff699af99754272265cc",
+    "freeze_code": "e1674a6624b097333e8bdeab2aeb53349b907547adb27039f87bfe3e2689d6e7",
+    "requirements": "34ec31972ac2dac3ce718be1643bdf03d394c6f23262bd8782c72ab7ec038984",
+    "clean_audit": "61c4acef0181cfdb1eeb48fa68ed0de0a2c4f6f98cd5f4bb7f04f27e55131eac",
+    "split_index": "00b0016c1d7a00871e9539003a8e00ce529611d68bc99aac32ff6c145a365a25",
+    "train": "8993e4068ca6bee0b5467964a98fde8f66f66288065515936ef2885eb35ffa7b",
+    "final_test_inputs": "759ad4791763f65a565e4305d2a2da97a423e7a3daa383812089416d781c3eaa",
+    "final_test_labels": "4395df166ede428708b8274b57dac908ad6251a462db0c63279d8b3406f905b2",
+    "preparation_report": "6a564d2f23e0dbbbebd060076c18a88fb32ca20eb978cba6f99cfef3f9ae35eb"
+  }
+}

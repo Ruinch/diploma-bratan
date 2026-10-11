@@ -1,0 +1,98 @@
+{
+  "raw_requests": 123,
+  "unique_visible_requests": 120,
+  "unique_by_provisional_class": {
+    "normal": 84,
+    "sqli": 17,
+    "xss": 6,
+    "command_injection": 9,
+    "path_traversal": 4
+  },
+  "coverage": {
+    "command_injection": {
+      "applications": [
+        "dvga",
+        "dvwa",
+        "pygoat"
+      ],
+      "collector_families": [
+        "dvga:graphql_process_shell_separator",
+        "dvwa:ping_shell_separator",
+        "pygoat:dns_shell_separator"
+      ]
+    },
+    "normal": {
+      "applications": [
+        "dvga",
+        "dvwa",
+        "juice_shop",
+        "pygoat"
+      ],
+      "collector_families": [
+        "dvga:create_private_paste",
+        "dvga:note_navigation",
+        "dvga:note_read_and_search",
+        "dvwa:account_login",
+        "dvwa:greeting",
+        "dvwa:help_document",
+        "dvwa:navigation",
+        "dvwa:network_diagnostic",
+        "dvwa:user_lookup",
+        "juice_shop:account_login",
+        "juice_shop:catalogue_search",
+        "juice_shop:shopping_navigation",
+        "pygoat:account_login",
+        "pygoat:company_search",
+        "pygoat:dns_lookup",
+        "pygoat:navigation",
+        "pygoat:sql_login"
+      ]
+    },
+    "path_traversal": {
+      "applications": [
+        "dvwa"
+      ],
+      "collector_families": [
+        "dvwa:include_parent_path"
+      ]
+    },
+    "sqli": {
+      "applications": [
+        "dvga",
+        "dvwa",
+        "juice_shop",
+        "pygoat"
+      ],
+      "collector_families": [
+        "dvga:graphql_note_sql_filter",
+        "dvwa:user_lookup_boolean",
+        "dvwa:user_lookup_union",
+        "juice_shop:account_sql_boolean",
+        "juice_shop:catalogue_boolean",
+        "pygoat:sql_login_boolean"
+      ]
+    },
+    "xss": {
+      "applications": [
+        "dvwa",
+        "pygoat"
+      ],
+      "collector_families": [
+        "dvwa:greeting_active_markup",
+        "pygoat:company_search_active_markup"
+      ]
+    }
+  },
+  "private_file_sha256": {
+    "oracle_records.jsonl": "0fa5e35fa8a4ea3e1b256436ffb462d76343a284dbb268fce5c43d35ddeaff05",
+    "review_requests.jsonl": "65505da63aed18e5ac905c901434ec8b7c58f09d3d96b75bc3f65ef956cb026e"
+  },
+  "independent_human_reviews_complete": false,
+  "training_ready": false,
+  "blocked_reasons": [
+    "Independent blinded human labels and adjudication pending.",
+    "Path traversal comes from one application and one recipe family.",
+    "Seed size and educational traffic do not establish deployment quality.",
+    "No untouched final application has been collected."
+  ]
+}

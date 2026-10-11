@@ -1,0 +1,27 @@
+{
+  "protocol_version": 1,
+  "source": "ATRDF dataset_3_train.7z from ArielCyber/Cisco_Ariel_Uni_API_security_challenge",
+  "source_url": "https://github.com/ArielCyber/Cisco_Ariel_Uni_API_security_challenge/blob/main/Datasets/dataset_3_train.7z",
+  "download_url": "https://raw.githubusercontent.com/ArielCyber/Cisco_Ariel_Uni_API_security_challenge/main/Datasets/dataset_3_train.7z",
+  "source_git_blob_sha": "5156c322f1ed6194445acaa4c6fc8d5e744dfda4",
+  "archive_sha256": "c3ea5f23644135a6ab1661ddcb4d426f4e815469807855126da5a910a6479d13",
+  "extracted_json_sha256": "add9846820733535eb6a33df3931769df699d2c3fc9d618a84b16e892b2d0aea",
+  "frozen_modsec_model_sha256": "73008376a92d45fe0e65d18aa8b4db91eddb2706e398f148abc95f938fc05ca9",
+  "modsec_uncertainty_audit_sha256": "e69597fbe5935b5dbf06bd4324eb5e184af0cf0e7b138a9cfb27727ac9b3ba6b",
+  "unit": "unique method, origin-form URL, and body; conflicting labels for the same visible input are excluded",
+  "input_fields": ["method", "url", "body"],
+  "url_rule": "For ATRDF absolute HTTP URLs, remove scheme and authority, retain path and query verbatim; path defaults to /.",
+  "label_mapping": {
+    "Benign": "normal",
+    "SQL Injection": "sqli",
+    "XSS": "xss",
+    "RCE": "rce"
+  },
+  "withheld_attack": "Log Forging",
+  "withheld_attack_rationale": "This label is absent from ModSec-WP training and the attack text is present in allowed URL/body fields.",
+  "other_labels": ["Cookie Injection", "Directory Traversal", "LOG4J"],
+  "primary_external_evaluation": "Unmodified six-class model predictions on unique visible-input keys with four mapped ATRDF labels; out-of-scope predictions count as errors.",
+  "secondary_external_evaluation": "Record-weighted metrics over nonconflicting keys to show duplicate sensitivity.",
+  "withheld_evaluation": "Compare mutual information and 1-max class probability for ranking Log Forging versus mapped external requests; report AUROC, class predictions, and referral at thresholds selected on ModSec-WP training validation.",
+  "selection_rule": "No fitting, feature learning, recalibration, threshold tuning, or class remapping on ATRDF."
+}

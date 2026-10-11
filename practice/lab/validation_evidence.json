@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "validation_date_utc": "2026-10-11",
+  "docker_server_version": "29.7.2",
+  "successful_actions": ["run.py start", "run.py collect", "run.py stop"],
+  "guard_tests_passed": 4,
+  "second_capture_relative_path": "practice/derived/lab/captures/20261011T170316Z",
+  "second_capture_raw_requests": 123,
+  "second_capture_unique_visible_requests": 120,
+  "second_capture_app_failures": {},
+  "second_capture_private_sha256": {
+    "review_requests.jsonl": "adeae3ab8f61eac5590666b220859aaca0a1c13fc0bdd7e1fbe9dd461dc7e634",
+    "oracle_records.jsonl": "4dec8c5231c1c442716d69b320a56f09002461d3f264d831117ff3097178289c"
+  },
+  "first_capture_queue_preserved": true,
+  "first_capture_queue_sha256": "65505da63aed18e5ac905c901434ec8b7c58f09d3d96b75bc3f65ef956cb026e",
+  "lab_containers_running_after_stop": 0,
+  "independent_human_labels_complete": false,
+  "final_test_collected": false,
+  "note": "Second capture confirms the reproducible local collection path; repeated collection is not independent annotation or an independent test population."
+}

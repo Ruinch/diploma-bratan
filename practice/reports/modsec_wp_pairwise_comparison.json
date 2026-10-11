@@ -1,0 +1,34 @@
+{
+  "method": "1,000 paired observation bootstrap resamples; percentile 95% intervals; descriptive after the frozen final evaluation",
+  "test_count": 1198,
+  "comparisons": {
+    "compact_minus_tfidf_macro_f1": {
+      "point_difference": 0.014009477111749935,
+      "interval_95_percentile": [
+        0.003524926359635104,
+        0.024149684707821324
+      ]
+    },
+    "laplace_minus_compact_macro_f1": {
+      "point_difference": 0.00036610177310369973,
+      "interval_95_percentile": [
+        -0.0009241944538263837,
+        0.0017050397024807036
+      ]
+    },
+    "laplace_minus_compact_raw_brier": {
+      "point_difference": -0.004800452145496369,
+      "interval_95_percentile": [
+        -0.0072879281386367435,
+        -0.002304000098193975
+      ]
+    },
+    "laplace_minus_compact_calibrated_entropy_error_auroc": {
+      "point_difference": -0.0021747057913042434,
+      "interval_95_percentile": [
+        -0.008481385867703174,
+        0.003520046974808323
+      ]
+    }
+  }
+}

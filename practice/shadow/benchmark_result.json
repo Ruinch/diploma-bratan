@@ -1,0 +1,59 @@
+{
+  "mode": "observe",
+  "blocking_enabled": false,
+  "model_sha256": "73008376a92d45fe0e65d18aa8b4db91eddb2706e398f148abc95f938fc05ca9",
+  "input_file_sha256": "759ad4791763f65a565e4305d2a2da97a423e7a3daa383812089416d781c3eaa",
+  "successful_requests": 1172,
+  "invalid_requests": 26,
+  "feature_projection_explicit": true,
+  "cold_start_included": false,
+  "benchmark_environment": {
+    "python": "3.13.15",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "logical_cpus": 16,
+    "threadpools": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 16,
+        "architecture": "Haswell"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 16,
+        "architecture": "Haswell"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 16,
+        "architecture": null
+      }
+    ],
+    "cpu_name": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "physical_cpu_cores": 8
+  },
+  "unsupported_input_policy": "not classified, explicitly needs review; excluded from accepted-input latency and review fractions",
+  "latency_definition": "JSON decode+validation+normalization+TF-IDF+SVD+64 posterior draws+calibration+response encoding+audit append/flush; excludes process startup, input-file/output-file and network I/O",
+  "latency_ms": {
+    "p50": 8.0885,
+    "p95": 11.298515,
+    "p99": 14.481500999999984,
+    "max": 23.8131
+  },
+  "review_fraction_by_frozen_score": {
+    "maxprob": 0.5034129692832765,
+    "mutual_information": 0.45307167235494883
+  },
+  "attempted_requests": 1198,
+  "errors_by_reason": {
+    "URL contains spaces, control characters, fragment or backslash": 13,
+    "URL must be an origin-form path beginning with / or absolute HTTP(S)": 13
+  },
+  "execution": "sequential, one detector process; library thread pools report 16 threads; no imposed thread limits",
+  "timestamp_utc": "2026-10-11T16:32:40.032177+00:00",
+  "runtime_sha256": "85bfbcbec2b4ef3d9cc6affbc6eb354f39b278f8ff721aabe77091707a29a74c",
+  "cli_sha256": "7f458c88beb939f030bc1a962690c3a581fc4e255717729e3c4eaf0a079eabd0",
+  "command": ".venv/Scripts/python.exe practice/shadow/cli.py --audit practice/shadow/outputs/recorded/audit.jsonl replay practice/derived/modsec_wp_final_test_inputs.jsonl --output practice/shadow/outputs/recorded/predictions.jsonl --summary practice/shadow/outputs/recorded/summary.json --project-input-fields",
+  "exit_code": 1,
+  "exit_reason": "26 unsupported URLs explicitly reported; entire input consumed"
+}

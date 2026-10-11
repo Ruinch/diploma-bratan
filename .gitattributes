@@ -1,2 +1,28 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the exact bytes referenced by frozen experiment SHA-256 hashes.
+practice/train_modsec_wp.py -text
+practice/prepare_modsec_wp.py -text
+practice/freeze_modsec_wp.py -text
+practice/requirements.txt -text
+practice/verify_preparation.py -text
+practice/*.json -text
+practice/reports/*.json -text
+practice/data/payload_full.csv -text
+practice/artifacts/*.joblib -text
+practice/shadow/*.py -text
+practice/shadow/*.json -text
+practice/v2/*.py -text
+practice/v2/*.json -text
+practice/sources/*.py -text
+practice/sources/*.json -text
+practice/lab/*.py -text
+practice/lab/*.json -text
+practice/research/*.py -text
+practice/research/*.json -text
+practice/review/*.py -text
+practice/review/*.json -text
+practice/review/*.html -text
+practice/review/*.css -text
+practice/review/*.js -text

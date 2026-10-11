@@ -1,0 +1,19 @@
+{
+  "status": "unfilled_proposal",
+  "application_owner": null,
+  "accepted_date": null,
+  "cost_unit": null,
+  "cost_per_missed_attack": null,
+  "cost_per_benign_false_alarm": null,
+  "cost_per_manual_review": null,
+  "measured_reviewer_attack_false_negative_rate": null,
+  "measured_reviewer_benign_false_positive_rate": null,
+  "available_reviews_per_hour": null,
+  "expected_requests_per_hour": null,
+  "accepted_latency_p95_ms": null,
+  "selection_rule": "Choose candidate policy on future training/calibration groups using owner costs and reviewer capacity; freeze before opening a new final test.",
+  "cost_terms": "C_missed * N_auto_missed + C_false_alarm * N_auto_false_alarm + C_review * N_review + cost_of_reviewer_errors",
+  "total_expected_cost": null,
+  "reason_total_cost_unknown": "Costs, real traffic prevalence and independently measured reviewer outcomes are unknown. Referral is not recovery, and no total benefit is asserted.",
+  "blocking_enabled": false
+}

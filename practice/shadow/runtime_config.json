@@ -1,0 +1,14 @@
+{
+  "version": "modsec-wp-shadow-v1",
+  "mode": "observe",
+  "blocking_enabled": false,
+  "model": "compact_laplace",
+  "model_artifact_sha256": "73008376a92d45fe0e65d18aa8b4db91eddb2706e398f148abc95f938fc05ca9",
+  "model_lock_sha256": "47d4323ce10670e8f0207c0b24ca536eb3a513541af56008544f85c0577612f4",
+  "uncertainty_audit_sha256": "e69597fbe5935b5dbf06bd4324eb5e184af0cf0e7b138a9cfb27727ac9b3ba6b",
+  "class_order": ["bruteforce", "fileinclusion-ldf", "normal", "rce", "sqli", "xss"],
+  "review_score": "maxprob",
+  "threshold_policy": "frozen 80th percentile of training validation; above threshold means review",
+  "limits": {"url_utf8_bytes": 8192, "body_utf8_bytes": 65536, "json_utf8_bytes": 262144},
+  "audit": {"raw_input": false, "flush_each_request": true}
+}

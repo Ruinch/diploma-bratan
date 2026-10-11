@@ -1,0 +1,52 @@
+{
+  "protocol_version": 2,
+  "status": "staged_not_ready",
+  "created_date": "2026-10-11",
+  "purpose": "Prospective replacement experiment on independently reviewed, diverse HTTP requests; no training in the staging step.",
+  "existing_test_policy": "ModSec-WP final test and ATRDF dataset 3 were already evaluated. They are historical evidence only, excluded from selection, calibration, final-test claims in v2.",
+  "new_source_policy": "ATRDF dataset 4 has been inspected for data quality and is a development candidate only. It is not an untouched final test and is not an independent generator from ATRDF dataset 3.",
+  "input_fields": ["method", "url", "body"],
+  "forbidden_features": ["headers", "response", "source_label", "reviewer_label", "source_id", "application_id", "generator_id", "split_role", "audit_messages"],
+  "annotation": {
+    "unit": "Unique exact tuple of method, origin-form URL and body. Two blind reviewers see only these fields and an opaque request_id.",
+    "independent_review": "Two distinct human reviewers annotate separately before seeing source labels, each other, or model predictions. Source labels are provenance only.",
+    "labels": ["normal", "sqli", "xss", "rce", "bruteforce", "fileinclusion-ldf", "log_forging", "log4j", "cookie_injection", "other_attack", "ambiguous", "not_observable"],
+    "required_fields": ["request_id", "reviewer_id", "independent", "label", "evidence", "reviewed_at"],
+    "evidence": "Explain the visible URL/body span and interpretation. A generator tag, endpoint name or response alone is insufficient. Missing attack evidence does not prove normal.",
+    "normal_evidence": "Normal means the visible request is plausible benign traffic under a documented application task. Record missing application context as ambiguous, not normal by default.",
+    "header_only_attacks": "Use not_observable when the attack requires omitted headers/session context. Do not infer an attack from the source endpoint.",
+    "adjudication": "A third reviewer resolves every disagreement, visible-input source conflict and both reviewers' ambiguous/not_observable decisions; document evidence. Exclude remaining ambiguous/not_observable cases from supervised targets and keep a separate audit set."
+  },
+  "grouping": {
+    "exact_duplicate": "SHA256 of canonical JSON [method, origin-form URL, body]; do not discard conflicting source tags silently.",
+    "template": "Label-blind candidate skeleton: method, path with numeric/UUID segments replaced, query parameter names, body JSON key/type shape or form names. Its heuristic count is neither an upper nor lower bound on independent templates; manual lineage review and merging are mandatory.",
+    "prospective_component": "Union all exact duplicates, close templates, verified application deployments, generator versions/runs and collection sessions across sources. Every connected component occupies exactly one role.",
+    "near_duplicate_review": "Before freezing, manually inspect nearest similar templates across proposed roles; merge shared payload generators and near copies. URL host aliases and renamed numeric values are not independent applications.",
+    "application_identity": "Application identity requires documented application/deployment provenance. All 127.0.0.1:5000 hosts in ATRDF4 do not establish multiple applications.",
+    "source_identity": "ATRDF dataset3/dataset4 count as one generator; independent collection means another application and collection process, not substituted values."
+  },
+  "roles": {
+    "fit": "Development components only; learn all preprocessing on fit.",
+    "selection": "Different application/generator/template components; choose architecture and hyperparameters here.",
+    "calibration": "Different components from fit and selection; choose temperature and referral thresholds without final labels.",
+    "final": "Fresh independently collected application/generator components not inspected in development. Freeze ids/hashes before training and keep labels with a separate evaluator. Evaluate once after model and thresholds are locked.",
+    "withheld_attack": "All independently confirmed log_forging requests are excluded from fit, selection and calibration and used only in a sealed novelty evaluation with fresh source components. Report observability and template diversity."
+  },
+  "allocation_policy": "Select roles by verified components, not random rows or label-balancing retries. Aim for 60/15/10/15 percent fit/selection/calibration/final by reviewed unique requests; group integrity and minimum support take priority over proportions. Record deviations before fitting.",
+  "readiness_gates": {
+    "license_or_permission_documented": true,
+    "two_independent_reviews_and_adjudication_complete": true,
+    "verified_application_count_minimum": 4,
+    "independent_generator_or_collection_process_count_minimum": 3,
+    "final_fresh_application_count_minimum": 1,
+    "per_reported_class_minimum_unique_requests_per_role": 100,
+    "per_reported_class_minimum_template_components_per_role": 5,
+    "reviewed_normal_request_minimum_total": 2000,
+    "exact_and_close_template_role_overlap": 0,
+    "train_only_preprocessing_and_thresholds": true,
+    "final_labels_sealed_before_fit": true
+  },
+  "gate_policy": "These are project planning floors, not statistical guarantees. A class missing support is exploratory and cannot support a main claim. If a primary binary role or source-diversity gate fails, v2 remains staged and training/evaluation is forbidden.",
+  "metrics": ["attack miss rate", "false alarm rate on independently reviewed normal", "macro F1 on supported classes", "Brier", "NLL", "ECE with bin counts", "risk-coverage", "human referral load", "error-detection AUROC", "unknown-attack AUROC", "p95 complete-request latency"],
+  "comparison": "Identical fit/selection/calibration/final components and method/url/body representation for strong simple, compact deterministic and compact Bayesian models. Compare Bayesian mutual information against 1-max probability using the same predictive model and fixed calibration thresholds."
+}

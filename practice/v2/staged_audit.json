@@ -1,0 +1,95 @@
+{
+  "status": "staged_not_ready",
+  "provenance": {
+    "source_manifest_sha256": "8a04976578f5b6a1f4b96f0208b45f7d4587963e6c28e3ea08a7900fa4f22156",
+    "protocol_sha256": "c48642b8a93301bf577ce5335c7aa73d8a0eb471c33e3d52732f7e37c970c354",
+    "archive_sha256": "414ac6d36fb67b1a60fa9584aa319a0c396f72391e632ec4d1cef32b6a03946a",
+    "json_sha256": "12295de3bfdb3481be5fb2c71a3c0d45107b3cb0cfa8bbfa07731bdf378eb179"
+  },
+  "source_label_warning": "Counts below use unreviewed generator/source tags. They are not independent human ground truth.",
+  "audit": {
+    "raw_records": 182767,
+    "source_tag_absent_treated_as_provisional_benign": 143431,
+    "invalid_records": {},
+    "raw_source_label_counts": {
+      "XSS": 8017,
+      "Benign": 143431,
+      "Log Forging": 4037,
+      "LOG4J": 3733,
+      "SQL Injection": 7924,
+      "RCE": 3944,
+      "Cookie Injection": 7742,
+      "Directory Traversal": 3939
+    },
+    "method_record_counts": {
+      "GET": 159586,
+      "POST": 23181
+    },
+    "observed_authority_record_counts": {
+      "127.0.0.1:5000": 182767
+    },
+    "unique_visible_inputs": 91907,
+    "duplicate_records_beyond_first": 90860,
+    "conflicting_unique_visible_inputs": 490,
+    "conflicting_record_counts_by_source_label": {
+      "Benign": 39273,
+      "LOG4J": 1522
+    },
+    "nonconflicting_unique_source_label_counts": {
+      "XSS": 3,
+      "Benign": 80864,
+      "Log Forging": 4037,
+      "LOG4J": 2017,
+      "SQL Injection": 4460,
+      "RCE": 4,
+      "Cookie Injection": 2,
+      "Directory Traversal": 30
+    },
+    "label_blind_coarse_templates": 21326,
+    "templates_per_nonconflicting_source_class": {
+      "XSS": 2,
+      "Benign": 20496,
+      "Log Forging": 1,
+      "LOG4J": 894,
+      "SQL Injection": 2,
+      "RCE": 4,
+      "Cookie Injection": 2,
+      "Directory Traversal": 30
+    },
+    "multi_source_label_templates": 532,
+    "largest_template_unique_input_count": 10492,
+    "exact_overlap_with_historical_sources": {
+      "modsec_wp_v1_all_inputs": 0,
+      "atrdf3_already_opened_external_test_source": 862
+    },
+    "documented_independent_generators": 1,
+    "verified_application_count": 0,
+    "completed_independent_reviews": 0,
+    "review_queue_unique_count": 91907,
+    "review_sample_count": 73
+  },
+  "gates": {
+    "license_or_permission": "unresolved",
+    "independent_review": "pending_two_human_reviewers_and_adjudication",
+    "verified_application_diversity": "fails: no application provenance",
+    "independent_generator_diversity": "fails: ATRDF only",
+    "final_test": "not_collected_or_assigned; ATRDF4 already inspected for staging and cannot be called untouched final",
+    "split_roles": "unassigned; no training or model selection authorized by this staging report"
+  },
+  "outputs_local_only": [
+    "review_queue_blind.jsonl",
+    "review_sample_blind.jsonl",
+    "provenance_private.jsonl",
+    "annotations_a_sample.jsonl",
+    "annotations_b_sample.jsonl"
+  ],
+  "derived_output_sha256": {
+    "review_queue_blind.jsonl": "9d26b512c5fd67c6462d16dae300d9849952d52bbe8ced4273f457d5e533de3f",
+    "review_sample_blind.jsonl": "e187bcf29d78d61e8f24ed33d578bcd007637bbe0cfafc46a28348f38968010c",
+    "provenance_private.jsonl": "25c71f64541bee94b22e7369eeb44eb459a8d336cf807d02375a31bb9b065f67",
+    "annotations_a_sample.jsonl": "3f51545f101f281180c08b3c9e904c131200dac2091e2646f62778825720c4a5",
+    "annotations_b_sample.jsonl": "3f51545f101f281180c08b3c9e904c131200dac2091e2646f62778825720c4a5"
+  },
+  "preparation_script_sha256": "c947059556cb8cc5930a931f22a14a838493bd049df43bc922a1ea799439ab8c",
+  "recommended_collection": "At least four documented application deployments and three independent collection/generator processes, with normal user tasks and visible attack evidence, license/consent, collection sessions and template lineage. Collect a fresh final application after development planning."
+}

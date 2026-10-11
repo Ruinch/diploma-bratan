@@ -1,0 +1,20 @@
+{
+  "status": "proposal_requires_application_owner_acceptance",
+  "purpose": "Design targets for a future independently tested release; not empirically selected operating guarantees.",
+  "blocking_enabled": false,
+  "max_attack_false_negative_rate": 0.02,
+  "max_benign_false_positive_rate": 0.01,
+  "max_review_fraction": 0.20,
+  "max_p95_full_path_ms": 50.0,
+  "max_p99_full_path_ms": 100.0,
+  "min_unique_test_support_per_class": 100,
+  "min_test_families_per_class": 20,
+  "min_independent_applications": 3,
+  "max_unseen_family_fraction": 0.10,
+  "max_method_distribution_jensen_shannon_divergence": 0.10,
+  "max_prediction_distribution_jensen_shannon_divergence": 0.10,
+  "max_ece_10": 0.05,
+  "minimum_live_window_requests": 1000,
+  "minimum_labeled_live_window_requests": 500,
+  "human_review_accuracy": "unmeasured; do not count referred requests as correct"
+}

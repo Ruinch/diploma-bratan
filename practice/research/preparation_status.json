@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "snapshot_date_utc": "2026-10-11",
+  "status": "prepared_pending_human_annotation_and_broader_data",
+  "topic": "Development of an Uncertainty-Aware Bayesian Machine Learning Model for Multi-Class Web Attack Detection",
+  "primary_classes": [
+    "normal",
+    "sqli",
+    "xss",
+    "command_injection",
+    "path_traversal"
+  ],
+  "training_ready": false,
+  "new_scientific_training_performed": false,
+  "fresh_final_test_collected": false,
+  "annotation": {
+    "available_people": 1,
+    "completed_human_reviews": 0,
+    "reviewer_a": "user_available_first_round_pending",
+    "reviewer_b": "not_available",
+    "two_independent_human_rounds_complete": false,
+    "first_blind_round_unique_requests": 284,
+    "queue_sha256": "6db196aeeaad6e98c974d85c1123393052dc99e69f596ec8ca52943b45829303",
+    "scope": "Initial audit sample only. Tests use fabricated temporary fixtures, never human annotations."
+  },
+  "data": {
+    "fresh_controlled_collection": {
+      "date": "2026-10-11",
+      "applications": [
+        "DVWA",
+        "PyGoat",
+        "Juice Shop",
+        "DVGA"
+      ],
+      "raw_requests": 123,
+      "unique_visible_requests": 120,
+      "generator_intent_counts_not_human_labels": {
+        "normal": 84,
+        "sqli": 17,
+        "xss": 6,
+        "command_injection": 9,
+        "path_traversal": 4
+      },
+      "attack_outcomes_confirmed": 35,
+      "attempts": 36,
+      "xss_confirmation": "Unescaped active markup only; browser execution not tested",
+      "containers_running_after_collection": 0
+    },
+    "srbh2020": {
+      "original_collection_year": 2020,
+      "raw_records": 907815,
+      "unique_visible_requests": 378627,
+      "source_label_conflicts": 745,
+      "strict_candidate_unique_requests": 287386,
+      "xss_source_tag_available": false
+    },
+    "wcp_legitimate": {
+      "original_capture_year": 2024,
+      "browser_visit_collections": 7,
+      "raw_records": 8665,
+      "unique_visible_requests": 7322,
+      "independent_collection_processes": 1,
+      "third_party_hosts_present": true
+    }
+  },
+  "verified_checks": {
+    "research_synthetic_fixture_tests_passed": 11,
+    "blind_review_guard_tests_passed": 5,
+    "controlled_collection_guard_tests_passed": 4,
+    "guarded_runner_refuses_not_ready_template": true,
+    "controlled_start_collect_stop_reproduced": true,
+    "frozen_v1_release_integrity_verified": true
+  },
+  "remaining_work": [
+    "Complete the first human blind review; find an independent second person.",
+    "Expand XSS and traversal with genuine workflows and applications, and paired ordinary endpoint traffic.",
+    "Curator-confirm cross-application near-template/session components and prevent source-label shortcuts.",
+    "Freeze reviewed development release and collect a separately held fresh final application.",
+    "Fit all models on the matched split; measure calibration, same-workload referral, novel attacks and complete HTTP/audit latency."
+  ],
+  "tracked_file_sha256": {
+    "practice/lab/audit.py": "50bb1c9f1283f7f662e16f30a5505721163e6414d7568b54984bd3106bfdcd17",
+    "practice/lab/collect.py": "6594fe9c1931df1e5990d29d3c1931184337e36a85d0674530181047a5d49702",
+    "practice/lab/collection_summary.json": "487e8bc3f6e22c57c78ea04d8a645493a8197284b47de08614b892222af491a4",
+    "practice/lab/coverage_audit.json": "9605357988e6602f0d8860491bfc15dec7cc56772eaf043e6e6c014aca3034ae",
+    "practice/lab/run.py": "a1b057a2bf7219a3dfce89a01d56228aaf4e9d3d6cd5baa4f3e9035c891ef257",
+    "practice/lab/sources.lock.json": "fc9159565528413fc67591640cc05d9d857c42aa3310a267a9db101507224641",
+    "practice/lab/test_collection.py": "4a830c2505cdf7154d94d9ac6761660f22f8bb7369c0e06a3dfdce05a1bd7ea8",
+    "practice/lab/validation_evidence.json": "22f1ee6db980f5f1ac36260d93efe2fd08c872bd521d8ba5bc64bc08d2b9fae4",
+    "practice/research/__init__.py": "97d7ea272002a66ee31cdc2b00f0b364805b3c3bd32ec3cd43b6aa251b425120",
+    "practice/research/bayesian_softmax.py": "b9b43a7e1effdff955a3fd69e0136fac7d57c55f73af76824b8de92bfae64e54",
+    "practice/research/comparison.py": "4a53158c45c66ac7e7c50eee47a2772385900543589a38b4c7afc27ea7721454",
+    "practice/research/measures.py": "3863f329f94d597a1b41f4998b850b30d0b51534958cdec2510cd9add131e4c4",
+    "practice/research/protocol.json": "0b87da7ead9898df82504be23e086cfaf33d73ee48d48f4a8b48afb553b915af",
+    "practice/research/release.template.json": "2b38a9a3c1ec38449ef0bc645df15d62995957068bb478d4bef48f65dbc2c4da",
+    "practice/research/release_gate.py": "006c64f50cf2a921dcf26de3aed6580ca0665faea7822cd1e6eca9cf08712f48",
+    "practice/research/run.py": "9dc6795533dcbce2f441738c7d795691e27a86d654e9d5ceb41ecee5abbbc578",
+    "practice/research/test_research.py": "aeda05f5cabfb4c92adaa916b427c73cf67db2328e6fce41575a9f347fa55b63",
+    "practice/review/analyze_reviews.py": "3e8e32d9d860a8fa0baf6355759abba271cfdc58e09e19ca9c7f74c34f98fc7a",
+    "practice/review/index.html": "9f50dda91ad0e69f2a620fbad4ea6db5b27679ef0dbd632d2826bea98778ef3b",
+    "practice/review/prepare_round.py": "bcc72df743c2c65dabbddae26ae6670fe254dbdbf59883f7de495dbaa618bb6b",
+    "practice/review/review_config.json": "e4d0f0c40a9ae9830882b5bfc8e4bc5ac8dce301b41428273ff71ea267ebd3e5",
+    "practice/review/server.py": "a1ed9a87f94690612c5dad1510920412942ce5ba824446b7ffdcd6e9a605d63c",
+    "practice/review/test_review.py": "6ceef250ba16a7e856077a60adbd0a66c8d73bc30a12d6a246061ae1a4251feb",
+    "practice/review/ui.css": "4e0c7bbf8970000cb37372533e1f3fd3876662a36b7ce6d36f089f0bf3aa47d9",
+    "practice/review/ui.js": "d2c10c9d9dbc8b19e5a93998d5fb766698cdac2dbf5331b030d47af07e00d46d",
+    "practice/sources/audit_srbh2020.py": "1fc145431e5aea15f8d18bcf631cf5125b372c4ad99b2cf9722639a3dd7a6ec2",
+    "practice/sources/audit_wcp_benign.py": "a397fdf579fb52ce34f27d98bb947bf68e1b13fe14ffd486b58e89e9abf7e244",
+    "practice/sources/fetch_srbh2020.py": "c7859dd7926b68d25b9946bbca040f157d49fc78c0f5123ebcb016e4574f8812",
+    "practice/sources/fetch_wcp_benign.py": "89e1e0471d5528e6d43d9a653cbb9d30b0b7fe45dddc3142e2f44036979fb8bd",
+    "practice/sources/source_registry.json": "124e991eb7f59b36825703053397c37ee72c1bec0fcff701bb125477052e3af6",
+    "practice/sources/srbh2020_audit.json": "15cb2b7e609695f22cae5c0697c17b11bc40da8f54b4618c37dbbeba213f48df",
+    "practice/sources/wcp_benign_audit.json": "f9d2b49a6f11475adc213e9d44278cb993eeacc0946dc9687a1b1f9353dbf265",
+    "practice/sources/wcp_benign_manifest.json": "74f08d716865f2f6991a4f2b4d105832f82dc54fb4dc6c34ef64d6811302073f",
+    "practice/verify_preparation.py": "209e02f076f08dd48ab69ccb56f7e7ad8f0c6d6a5ac0349ca085d73b30e20a64"
+  },
+  "private_local_file_sha256": {
+    "practice/derived/new_sources/srbh2020/data_capec_multilabel.csv": "9c73c90ce6564ae48b14f7179cd864d037a6a130ef69c68c1626ec5d7ce4a910",
+    "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_atlassian_ni.json": "05cf78aa4bc36c8815e1837beb09a06167e1a2fdea2407448d951588a892c00d",
+    "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_canva.json": "6fd8b709e42c1377b5f6c376ee9d696cd6efa3f1bdaf2a766c7a4b6f3572a6bb",
+    "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_ebay.json": "930fc3b6c1776e672fd401e3050851780142b977afce97fa0ccb9fb6ef02b10a",
+    "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_roblox.json": "1fd770481f118bf788b10d499ba01efa8381b9c47d7259c19b0d6f3b492fc580",
+    "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_wikipedia.json": "2fb022fa7041a89d7d6d2eb05a91e88d4339d46a9339d3e2f3ca510accac6e60",
+    "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_wolt.json": "74346208f64d98e84e8ff6d0ce3ec1a7350535bfe612badfdc079e3839dc36c4",
+    "practice/derived/new_sources/wcp_benign/captures/Legitimate/browsing_2024_airbnb.json": "47e391f41dbaa913a7a9f804a4576981090564bbc2df13af26d8bc248dc69aef",
+    "practice/derived/new_sources/wcp_benign/review_sample_blind.jsonl": "ce518f34f72069f134a32ec2b04c9a5814950b606a1da15bef5da7a60d050805",
+    "practice/derived/new_sources/srbh2020/review_sample_blind.jsonl": "209c8e7c1952da64afe259543f0cbe29df97383dffaaf6c9cbfaa4e2e4c34402",
+    "practice/derived/lab/review_requests.jsonl": "65505da63aed18e5ac905c901434ec8b7c58f09d3d96b75bc3f65ef956cb026e",
+    "practice/derived/review_round_1/requests_blind.jsonl": "6db196aeeaad6e98c974d85c1123393052dc99e69f596ec8ca52943b45829303",
+    "practice/derived/lab/oracle_records.jsonl": "0fa5e35fa8a4ea3e1b256436ffb462d76343a284dbb268fce5c43d35ddeaff05"
+  },
+  "interpretation": "A reproducible preparation snapshot, not independently reviewed ground truth or evidence that Bayesian uncertainty improves web attack detection."
+}
