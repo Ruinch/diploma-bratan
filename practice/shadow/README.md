@@ -74,4 +74,4 @@ Replay замеряет весь локальный путь: декодиров
 .\.venv\Scripts\python.exe -m unittest discover -s practice/shadow -p test_shadow.py -v
 ```
 
-11 проверок охватывают feature contract, размеры/UTF-8/URL, дубли JSON, binary confusion collapse, JSD, контроль хеша до загрузки, порядок классов, совпадение с сохранённым прогнозом, replay/privacy и HTTP inference/rejection. Проверка конкретного frozen test input пропускается, если большой `derived` набор ещё не восстановлен; остальные end-to-end проверки работают с tracked examples и моделью. Tests не дообучают модель и не меняют зафиксированные эксперименты.
+12 проверок охватывают feature contract, размеры/UTF-8/URL, дубли JSON, binary confusion collapse, JSD, контроль хеша до загрузки, порядок классов, совпадение с сохранённым прогнозом, replay/privacy и HTTP inference/rejection. Изменённые confusion matrices отвергаются даже при сохранённых model IDs. Проверка конкретного frozen test input пропускается, если большой `derived` набор ещё не восстановлен; остальные end-to-end проверки работают с tracked examples и моделью. Tests не дообучают модель и не меняют зафиксированные эксперименты.

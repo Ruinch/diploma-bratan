@@ -54,6 +54,13 @@ def evaluate(targets: dict, latency: dict | None = None) -> dict:
     results = json.loads(result_path.read_text(encoding="utf-8"))
     transfer = json.loads(transfer_path.read_text(encoding="utf-8"))
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    # Model IDs alone cannot detect an edited or stale confusion matrix.
+    evidence = json.loads((PRACTICE / "release_evidence.json").read_text(encoding="utf-8"))
+    for path in (result_path, transfer_path, audit_path):
+        if sha256(path) != evidence["sha256"][path.name]:
+            raise ValueError(f"frozen evidence checksum mismatch: {path.name}")
+    if sha256(result_path) != audit["provenance"]["final_results_sha256"]:
+        raise ValueError("ModSec result checksum differs from the frozen audit")
     if results["model_lock_sha256"] != config["model_lock_sha256"]:
         raise ValueError("ModSec results do not match the runtime lock")
     if transfer["provenance"]["model_artifact_sha256"] != config["model_artifact_sha256"]:

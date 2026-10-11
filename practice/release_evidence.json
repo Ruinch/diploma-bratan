@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "purpose": "Exact completed v1 evidence snapshots; never retune on opened tests",
+  "sha256": {
+    "modsec_wp_preparation.json": "6a564d2f23e0dbbbebd060076c18a88fb32ca20eb978cba6f99cfef3f9ae35eb",
+    "modsec_wp_final_results.json": "587a2723d5aae75574e34c529b980a78d67d25cd48dca24710ce557b77e1a024",
+    "modsec_wp_pairwise_comparison.json": "f6d31a6da535707c27977dc77171f694a568720166da1c18714668bf2cd4428c",
+    "modsec_wp_uncertainty_audit.json": "e69597fbe5935b5dbf06bd4324eb5e184af0cf0e7b138a9cfb27727ac9b3ba6b",
+    "atrdf_transfer_results.json": "85a83d876c0fb3e950a9569f776a8597d6885c6cbaa3db55802d33cec2bd8bd7"
+  }
+}

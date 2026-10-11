@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from cli import make_server, replay
-from evaluate_gates import binary_metrics
+from evaluate_gates import available, binary_metrics, evaluate
 from monitor_audit import js_divergence
 from runtime import Detector, HERE, InputError, PRACTICE, parse_json, validate_request
 
@@ -57,6 +57,24 @@ class ContractTests(unittest.TestCase):
     def test_drift_divergence(self):
         self.assertEqual(js_divergence(Counter(GET=5), Counter(GET=10)), 0)
         self.assertAlmostEqual(js_divergence(Counter(GET=5), Counter(POST=10)), 0.6931471805599453)
+
+    def test_changed_confusion_report_is_rejected_with_original_model_id(self):
+        targets = json.loads((HERE / "design_targets.json").read_text(encoding="utf-8"))
+        for name in ("modsec_wp_final_results.json", "atrdf_transfer_results.json"):
+            with self.subTest(report=name), tempfile.TemporaryDirectory() as directory:
+                original = json.loads(available(name).read_text(encoding="utf-8"))
+                if name.startswith("modsec"):
+                    matrix = original["models"]["compact_laplace"]["calibrated"]["confusion_matrix_true_rows_predicted_columns"]
+                    matrix[0][0] += 1
+                else:
+                    matrix = original["matched_external_test"]["compact_laplace"]["unique"]["confusion_true_rows_predicted_columns"]
+                    matrix["normal"]["normal"] += 1
+                changed = Path(directory) / name
+                changed.write_text(json.dumps(original), encoding="utf-8")
+                def selected(filename):
+                    return changed if filename == name else available(filename)
+                with patch("evaluate_gates.available", side_effect=selected), self.assertRaisesRegex(ValueError, "evidence checksum"):
+                    evaluate(targets)
 
 
 class EndToEndTests(unittest.TestCase):

@@ -8,4 +8,4 @@ These JSON files are exact copies of the completed v1 outputs under the ignored 
 - `modsec_wp_uncertainty_audit.json`: calibration, confidence errors, risk coverage and frozen validation cutoffs.
 - `atrdf_transfer_results.json`: external mapped-class and withheld-attack results without retraining.
 
-`practice/verify_release.py` checks report provenance against the protocol/model locks and the figure data. Bootstrap intervals are observation-based; repeated generator templates limit their interpretation. Human-review accuracy was not measured. Neither a high probability nor referral counts as successful protection by itself.
+`practice/release_evidence.json` pins the complete report hashes. `practice/verify_release.py` checks these bytes and report provenance against the protocol/model locks and the figure data. Deployment gate calculations also reject changed reports before using their confusion matrices. Bootstrap intervals are observation-based; repeated generator templates limit their interpretation. Human-review accuracy was not measured. Neither a high probability nor referral counts as successful protection by itself.

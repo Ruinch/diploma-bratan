@@ -27,6 +27,9 @@ def verify(path: Path, expected: str) -> None:
 
 
 def main() -> None:
+    evidence = read(ROOT / "release_evidence.json")
+    for name, expected in evidence["sha256"].items():
+        verify(ROOT / "reports" / name, expected)
     protocol = read(ROOT / "modsec_wp_protocol.json")
     lock = read(ROOT / "modsec_wp_model_lock.json")
     verify(ROOT / "modsec_wp_protocol.json", lock["protocol_sha256"])
