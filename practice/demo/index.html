@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f5f1">
+  <title>Детектор веб-атак · исследовательский прототип</title>
+  <link rel="stylesheet" href="/ui.css">
+  <script src="/ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#request-form">Перейти к запросу</a>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Исследовательский прототип · наблюдение</p>
+        <h1>Детектор веб-атак</h1>
+        <p class="intro">Введи HTTP-запрос и сравни три обученные модели на одних и тех же данных.</p>
+      </div>
+      <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Переключить тему">Светлая тема</button><div class="local-note"><strong>Всё на этом компьютере</strong><span>Запрос не отправляется сайтам.<br>Блокировка выключена.</span></div></div>
+    </header>
+
+    <div class="evidence-note" id="evidence-note">Предварительные метки источников и генераторов. Независимая проверка разметки ещё не завершена.</div>
+
+    <div class="workbench">
+    <section class="request-panel" aria-labelledby="request-heading">
+      <div class="section-heading">
+        <h2 id="request-heading">Попробуй свой запрос</h2>
+        <span class="helper">Модель видит только метод, URL и тело</span>
+      </div>
+      <div class="examples" aria-label="Учебные примеры">
+        <span class="examples-label">Примеры</span>
+        <button type="button" class="example-button" data-example="normal">Обычный</button>
+        <button type="button" class="example-button" data-example="sqli">SQL Injection</button>
+        <button type="button" class="example-button" data-example="xss">XSS</button>
+        <button type="button" class="example-button" data-example="command_injection">Command Injection</button>
+        <button type="button" class="example-button" data-example="path_traversal">Path Traversal</button>
+        <button type="button" class="example-button" data-example="unknown">Неизвестная атака</button>
+      </div>
+      <p class="example-note" id="example-note">Учебные примеры созданы для демо. Название примера не означает, что модель даст правильный ответ.</p>
+      <form id="request-form">
+        <div class="request-fields">
+          <div class="target-fields">
+            <div class="target-row">
+              <label class="method-field">Метод<select id="method" name="method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select></label>
+              <label class="url-field">URL <span class="field-hint">путь, начинающийся с /</span><input id="url" name="url" type="text" value="/search?q=books" maxlength="65536" spellcheck="false" autocomplete="off" required></label>
+            </div>
+            <div class="request-guidance">Можно менять параметры и кодирование. Нажатие на пример только заполняет поля.</div>
+          </div>
+          <label class="body-field">Тело <span class="field-hint">необязательно</span><textarea id="body" name="body" rows="5" spellcheck="false" autocomplete="off" placeholder="username=alice&message=hello…"></textarea></label>
+        </div>
+        <div class="form-footer">
+          <p class="service-state" id="service-state" role="status">Подключаем обученную модель…</p>
+          <button class="analyse-button" id="analyse-button" type="submit" disabled><span id="analyse-label">Сравнить модели</span><span aria-hidden="true">→</span></button>
+        </div>
+        <div id="error-message" class="error-message" role="alert" hidden></div>
+      </form>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="section-heading result-heading">
+        <h2 id="results-heading">Что видят модели</h2>
+        <p id="result-summary" class="helper" aria-live="polite">Результаты появятся после сравнения</p>
+      </div>
+      <div class="model-grid" id="model-grid">
+        <article class="model-card" id="card-strong" aria-labelledby="heading-strong">
+          <div class="model-heading"><h3 id="heading-strong">Бустинг</h3><span class="model-description">Сильная простая модель</span></div>
+          <div class="model-empty">Пока нет прогноза<span>Нажми «Сравнить модели»</span></div>
+          <div class="model-result" hidden></div>
+        </article>
+        <article class="model-card" id="card-deterministic" aria-labelledby="heading-deterministic">
+          <div class="model-heading"><h3 id="heading-deterministic">Обычная модель</h3><span class="model-description">Компактный классификатор</span></div>
+          <div class="model-empty">Пока нет прогноза<span>Те же признаки и разделение</span></div>
+          <div class="model-result" hidden></div>
+        </article>
+        <article class="model-card bayesian-card" id="card-bayesian" aria-labelledby="heading-bayesian">
+          <div class="model-heading"><h3 id="heading-bayesian">Bayesian-модель</h3><span class="model-description">Компактная модель + uncertainty</span></div>
+          <div class="model-empty">Пока нет прогноза<span>Сравни вероятность и разброс прогнозов</span></div>
+          <div class="model-result" hidden></div>
+        </article>
+      </div>
+      <p class="probability-note">Вероятность класса показывает оценку модели, а не гарантирует правильный ответ. «На проверку» означает рекомендацию человеку; запрос здесь не блокируется.</p>
+    </section>
+    </div>
+
+    <details class="experiment-panel" id="experiment-panel">
+      <summary><span>Результаты эксперимента</span><span class="summary-hint">Качество, uncertainty и время обработки</span><span class="summary-arrow" aria-hidden="true">⌄</span></summary>
+      <div class="experiment-content">
+        <p class="experiment-context" id="experiment-context">Загружаем сохранённые результаты…</p>
+        <div class="table-scroll"><table class="metric-table"><caption>Macro-F1: среднее качество по классам</caption><thead><tr><th scope="col">Модель</th><th scope="col">Групповая проверка<br><span>выбранный запуск</span></th><th scope="col">Четыре приложения<br><span>небольшая лаборатория</span></th><th scope="col">Разброс по трём запускам<br><span>групповая проверка</span></th><th scope="col">p95 времени<br><span>локальный замер</span></th></tr></thead><tbody id="metric-table-body"></tbody></table></div>
+        <p class="experiment-limit">Данные источников уже исследовались. Это предварительный эксперимент; лабораторная проверка мала и содержит метки генератора. Разделение использует группы похожих запросов, но не подтверждает независимость всех семейств.</p>
+        <div class="uncertainty-summary" id="uncertainty-summary"></div>
+        <div class="figure-grid">
+          <figure><img src="/reliability.png" width="1890" height="792" alt="График калибровки: соответствие вероятностей доле верных прогнозов на групповой и лабораторной проверке" loading="lazy"><figcaption>Калибровка вероятностей. Чем ближе к диагонали, тем лучше соответствие уверенности и точности.</figcaption></figure>
+          <figure><img src="/risk_coverage.png" width="1890" height="792" alt="График доли ошибок среди автоматических решений при разной доле таких решений" loading="lazy"><figcaption>Проверка сомнительных запросов человеком: сколько ошибок остаётся среди автоматических решений.</figcaption></figure>
+        </div>
+        <p class="latency-note">p95 показывает время, быстрее которого обработано 95% запросов в сохранённом локальном HTTP-замере. Оценки под прогнозами показывают текущий вызов каждой модели; это другой замер. Модели в демо вызываются последовательно.</p>
+      </div>
+    </details>
+
+    <footer class="page-footer"><span>Development of an Uncertainty-Aware Bayesian Machine Learning Model for Multi-Class Web Attack Detection</span><span id="model-version">Версия модели загружается…</span></footer>
+  </main>
+</body>
+</html>

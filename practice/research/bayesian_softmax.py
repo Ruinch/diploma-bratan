@@ -87,15 +87,54 @@ class MatchedSoftmax:
         result = minimize(objective_gradient, initial, args=args, jac=True, method="L-BFGS-B",
                           options={"maxiter": self.max_iter, "gtol": 1e-8, "ftol": 1e-14,
                                    "maxls": 50})
-        gradient_norm = float(np.max(np.abs(result.jac)))
-        if not result.success or gradient_norm > 1e-4:
+        theta = result.x.copy()
+        objective, gradient = objective_gradient(theta, *args)
+        gradient_norm = float(np.max(np.abs(gradient)))
+        lbfgs_gradient_norm = gradient_norm
+        if not result.success:
             raise RuntimeError(f"MAP failed convergence: {result.message}; gradient={gradient_norm}")
-        self.weights_ = result.x.reshape(len(self.classes_), xa.shape[1])
-        self.precision_ = full_hessian(result.x, xa, weights, self.prior_, len(self.classes_))
+        # Relative objective reduction can reach floating-point precision before
+        # the absolute gradient gate. A bounded Newton polish solves the SAME
+        # posterior; it neither loosens the gate nor changes likelihood/prior.
+        refinements = backtracks = 0
+        while gradient_norm > 1e-4 and refinements < 6:
+            curvature = full_hessian(theta, xa, weights, self.prior_, len(self.classes_))
+            direction = -np.linalg.solve(curvature, gradient)
+            slope = float(np.dot(gradient, direction))
+            if not np.isfinite(direction).all() or not np.isfinite(slope) or slope >= 0:
+                raise RuntimeError("MAP Newton polish did not produce a finite descent direction")
+            # Only roundoff-sized objective changes are tolerated near the
+            # optimum, and every accepted step must strictly reduce ||grad||inf.
+            roundoff = 16 * np.finfo(float).eps * max(1.0, abs(objective))
+            accepted = False
+            step = 1.0
+            for trial in range(26):
+                candidate = theta + step * direction
+                candidate_objective, candidate_gradient = objective_gradient(candidate, *args)
+                candidate_norm = float(np.max(np.abs(candidate_gradient)))
+                if (np.isfinite(candidate_objective) and np.isfinite(candidate_norm)
+                        and candidate_norm < gradient_norm
+                        and candidate_objective <= objective + 1e-4 * step * slope + roundoff):
+                    theta, objective, gradient = candidate, candidate_objective, candidate_gradient
+                    gradient_norm = candidate_norm
+                    refinements += 1
+                    backtracks += trial
+                    accepted = True
+                    break
+                step *= 0.5
+            if not accepted:
+                raise RuntimeError(f"MAP Newton polish line search failed; gradient={gradient_norm}")
+        if gradient_norm > 1e-4:
+            raise RuntimeError(f"MAP failed strict gradient convergence after polish; gradient={gradient_norm}")
+        self.weights_ = theta.reshape(len(self.classes_), xa.shape[1])
+        self.precision_ = full_hessian(theta, xa, weights, self.prior_, len(self.classes_))
         # Do not silently add arbitrary jitter: positive priors should make this SPD.
         self.cholesky_ = np.linalg.cholesky(self.precision_)
         self.fit_diagnostics_ = {
-            "objective": float(result.fun), "iterations": int(result.nit),
+            "objective": float(objective), "iterations": int(result.nit),
+            "lbfgs_message": str(result.message),
+            "lbfgs_gradient_inf_norm": lbfgs_gradient_norm,
+            "newton_refinements": refinements, "newton_line_search_backtracks": backtracks,
             "gradient_inf_norm": gradient_norm, "likelihood_weight_sum": float(weights.sum()),
             "likelihood": "ordinary" if np.all(weights == 1) else "generalized_power_likelihood",
             "hessian": "full", "parameter_count": len(result.x),

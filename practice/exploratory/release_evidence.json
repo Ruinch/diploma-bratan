@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "published_utc": "2026-10-11T18:18:02.596705+00:00",
+  "status": "completed_source_label_exploratory_comparison",
+  "independent_human_review_count": 0,
+  "fresh_final": false,
+  "blocking_enabled": false,
+  "primary_seed": 17,
+  "models": {
+    "17": {
+      "path": "practice/artifacts/source_exploratory_seed17.joblib",
+      "sha256": "a453f5535315413b61883b998b8df7d4dd8ae881f2bff38b2cab83cc53fab6ee"
+    },
+    "42": {
+      "path": "practice/artifacts/source_exploratory_seed42.joblib",
+      "sha256": "d52fd41e0c8ba0abb29a934d80c06c106e2d06d83ce81b8dae10a13865e45347"
+    },
+    "73": {
+      "path": "practice/artifacts/source_exploratory_seed73.joblib",
+      "sha256": "1eea281e4900af2ed490f756a939881a78e888422ecec07a76d65eb76a1ac680"
+    }
+  },
+  "primary_model": {
+    "path": "practice/artifacts/source_exploratory_seed17.joblib",
+    "sha256": "a453f5535315413b61883b998b8df7d4dd8ae881f2bff38b2cab83cc53fab6ee"
+  },
+  "classes": [
+    "command_injection",
+    "normal",
+    "path_traversal",
+    "sqli",
+    "xss"
+  ],
+  "features": [
+    "method",
+    "url",
+    "body"
+  ],
+  "file_sha256": {
+    "practice/artifacts/source_exploratory_seed17.joblib": "a453f5535315413b61883b998b8df7d4dd8ae881f2bff38b2cab83cc53fab6ee",
+    "practice/artifacts/source_exploratory_seed42.joblib": "d52fd41e0c8ba0abb29a934d80c06c106e2d06d83ce81b8dae10a13865e45347",
+    "practice/artifacts/source_exploratory_seed73.joblib": "1eea281e4900af2ed490f756a939881a78e888422ecec07a76d65eb76a1ac680",
+    "practice/exploratory/__init__.py": "5b0114df0154d83293a02f081ff317f1230990a8f07500352c8d85c99e5dce49",
+    "practice/exploratory/control.py": "52433b69bbc7bf9393221020bcb1475db24bd7e549715897839618fd0b467f19",
+    "practice/exploratory/figures/reliability.pdf": "cab9bafa6a6fb2fdcc4be0c518cdfc303fba53cf7db53351d74a20b62e283ca4",
+    "practice/exploratory/figures/reliability.png": "2943ac20382b0dda4d9892691aa50c73c36f883daf8da81c8c8c93e617b76a8c",
+    "practice/exploratory/figures/risk_coverage.pdf": "2c79efce0e633889560cfa5cc804d058b77bab6432c259d0fd86f48bf49cc0f2",
+    "practice/exploratory/figures/risk_coverage.png": "a77c29ab91aeed87abee33e0fb2525d3a9194ca22a1d36c5bf7fa274b2796665",
+    "practice/exploratory/frozen_training_runner.py": "28f9fcdc392e4192e830e86c176a5803d8f7c0ce870e47008d946d33b4637152",
+    "practice/exploratory/plot_results.py": "663152199d592b70577ac5794b52a4919cc7cd92ba4bd92196dee3b9f663a9f7",
+    "practice/exploratory/prepare.py": "be7692385b3669e35c051264c5f36224f92d6e369dee484652297f8164223302",
+    "practice/exploratory/prepare_atrdf_probe.py": "f0022d6f8295c8744640821e6c99232baba94ff869e788dca1f12dc5cc0bd8c1",
+    "practice/exploratory/protocol.json": "72121e5b6834b0270bf4c6dea9e30674e10ec263948da31e45449d6b75aec452",
+    "practice/exploratory/reports/atrdf_probe_audit.json": "db637833898d29ad883a1d412979327cbda09f4c6d4353dcff6d868624a0cdb3",
+    "practice/exploratory/reports/benchmark_http.json": "23d6c72a9c62909bed00468696aa7004ec0b33aca89af00de3238758d2f03462",
+    "practice/exploratory/reports/data_lock.json": "fa965895d5571632aed6b9ade24d830c24713327032f3d2699652d9e530029a3",
+    "practice/exploratory/reports/model_lock.json": "4a3b77d9abeb2714618bce4ae47c85d0ca70cc3bcd8fa95c9dd29e172424cfa3",
+    "practice/exploratory/reports/prepare_report.json": "28b3862daac14617cafa419d082af649fe25a5561f6971db761811e81791d5e5",
+    "practice/exploratory/reports/probe_lock.json": "b6604f3d804c0c30c8f0d0d58168d6f4765b09a8979647128e4e885dc448aa42",
+    "practice/exploratory/reports/reporting_repair.json": "15014cb9d3bba7b90ddcdbfc7a2896273c57544cfe216cdd3bdd2615ff6af59d",
+    "practice/exploratory/reports/results.json": "8fb8ba3cfd632110abe7d7c16098908ebd6f0183753fa6de83236a47add22f1d",
+    "practice/exploratory/run.py": "ff48e8ceda4992fa09839fcdaccbf90e09e1c54c539245694e65fb99faf23a13",
+    "practice/exploratory/runtime.py": "f4cb3b7aac3c0c7dac91404b09642a8d91f26ed2e1a80ecc2083de17bcaa5ef1",
+    "practice/exploratory/test_exploratory.py": "eebb1ae2d9845aaf30644cf1e7ad99b6f072fa75687f2ba6a6371a5d7899ed5e",
+    "practice/exploratory/test_runtime.py": "0b2a66815c49f8f1efda9a2bfe240104d06ab48786bf89a28297df462c7be036",
+    "practice/exploratory/verify_release.py": "51c16c30dd6179ad0e0d127af5d0687300d9db8f7a30c21f942664617ea64c5f",
+    "practice/lab/collection_summary.json": "487e8bc3f6e22c57c78ea04d8a645493a8197284b47de08614b892222af491a4",
+    "practice/lab/coverage_audit.json": "9605357988e6602f0d8860491bfc15dec7cc56772eaf043e6e6c014aca3034ae",
+    "practice/lab/sources.lock.json": "fc9159565528413fc67591640cc05d9d857c42aa3310a267a9db101507224641",
+    "practice/lab/validation_evidence.json": "22f1ee6db980f5f1ac36260d93efe2fd08c872bd521d8ba5bc64bc08d2b9fae4",
+    "practice/requirements.lock.txt": "c6673724e0d9706381c6110ce5ba01dae411abc30bba7bcb1bc28985e2cc6f67",
+    "practice/research/bayesian_softmax.py": "f0c681ed978cc2430a61b0e07112d6c369ea252dd0b70f74fed26289ac7a2d9d",
+    "practice/research/comparison.py": "4a53158c45c66ac7e7c50eee47a2772385900543589a38b4c7afc27ea7721454",
+    "practice/research/measures.py": "3863f329f94d597a1b41f4998b850b30d0b51534958cdec2510cd9add131e4c4",
+    "practice/sources/source_registry.json": "124e991eb7f59b36825703053397c37ee72c1bec0fcff701bb125477052e3af6",
+    "practice/sources/srbh2020_audit.json": "15cb2b7e609695f22cae5c0697c17b11bc40da8f54b4618c37dbbeba213f48df",
+    "practice/sources/wcp_benign_audit.json": "f9d2b49a6f11475adc213e9d44278cb993eeacc0946dc9687a1b1f9353dbf265",
+    "practice/sources/wcp_benign_manifest.json": "74f08d716865f2f6991a4f2b4d105832f82dc54fb4dc6c34ef64d6811302073f"
+  },
+  "provenance": {
+    "model_lock_path": "practice/exploratory/reports/model_lock.json",
+    "data_lock_path": "practice/exploratory/reports/data_lock.json",
+    "results_path": "practice/exploratory/reports/results.json",
+    "http_benchmark_path": "practice/exploratory/reports/benchmark_http.json",
+    "reporting_repair_path": "practice/exploratory/reports/reporting_repair.json",
+    "frozen_training_runner_path": "practice/exploratory/frozen_training_runner.py",
+    "original_saved_predictions_sha256": "b8595e2d830c8b90078138b34e0277da97853a85c1c52ef6d1cc0c00c103865f",
+    "raw_requests_and_predictions_in_git": false,
+    "original_prediction_file_local_only": "practice/exploratory/runs/source_run_002/holdout_predictions.jsonl",
+    "model_license_context": "Trained on CC0 SR-BH2020 and CC BY 4.0 ModSec-WP; see source registry, practice/data/MODSEC_WP_SOURCE.md and attribution in DATA.md.",
+    "split_scope": "One fixed retrospective heuristic-component split. Seeds vary model/projection randomness, not independent populations.",
+    "review_scope": "Blind queue components excluded before fit. No AI, generator, oracle or source tag is counted as a human review.",
+    "uncertainty_scope": "Full-covariance Gaussian Laplace of a compact softmax head conditional on fixed fitted TF-IDF/SVD features.",
+    "fresh_lab_scope": "120 globally unique inputs from four isolated applications; small previously inspected intent/oracle stress probe, not a sealed final.",
+    "calibration_scope": "Class/component caps change prevalence; probability quality refers to the selected source-labelled mixture.",
+    "verification_scope": "Hashes confirm saved bytes and their links. They do not prove ground-truth labels, semantic group independence or deployment quality."
+  }
+}

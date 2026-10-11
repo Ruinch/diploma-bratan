@@ -1,0 +1,10 @@
+{
+  "scope": "Previously inspected retrospective probes frozen before this run evaluation; not a fresh final",
+  "file_sha256": {
+    "practice/derived/lab/oracle_records.jsonl": "0fa5e35fa8a4ea3e1b256436ffb462d76343a284dbb268fce5c43d35ddeaff05",
+    "practice/derived/new_sources/wcp_benign/request_candidates.jsonl": "7b253d5906ea33e72f2dc0220484e8d06e494f625e2a25730153a9847af6099a",
+    "practice/derived/exploratory/atrdf_probe.jsonl": "6a4cca9692aca3bbbea21fde945c9e329ad4f0d85f48ab7fffc02516ed945a38",
+    "practice/derived/exploratory/atrdf_probe.audit.json": "db637833898d29ad883a1d412979327cbda09f4c6d4353dcff6d868624a0cdb3"
+  },
+  "code_matches_before_after_fit": true
+}
