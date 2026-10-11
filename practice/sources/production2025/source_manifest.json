@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_id": 17178461,
+  "title": "A Thirty-Day Dataset of Malicious HTTP Requests Blocked by OWASP ModSecurity on a Production Web Server",
+  "doi": "10.5281/zenodo.17178461",
+  "metadata_url": "https://zenodo.org/api/records/17178461",
+  "download_url": "https://zenodo.org/api/records/17178461/files/owasp.zip/content",
+  "paper_url": "https://www.mdpi.com/2306-5729/10/11/186",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "publication_date": "2025-09-22",
+  "archive": {
+    "filename": "owasp.zip",
+    "size": 29524147,
+    "sha256": "3c4c976f58cd2da61a543a237ede770529ceee59cdb09295a5998d420a8b30b8",
+    "md5": "95b7a8237abc163d8ca31e49f7318efd",
+    "official_checksum": "md5:95b7a8237abc163d8ca31e49f7318efd"
+  },
+  "metadata_sha256": "48d1ea6c108089329e1ce3c74e24c4378fd64f613dd2f4ca8e6a33e3a598c4dc",
+  "acquisition_policy": "Inert bytes only; no extraction, execution, HTTP replay, training or predictions.",
+  "raw_redistribution": "Not published by this project; raw remains local for privacy audit."
+}
