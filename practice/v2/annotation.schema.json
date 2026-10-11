@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blind independent HTTP request annotation",
+  "type": "object",
+  "required": ["request_id", "reviewer_id", "independent", "label", "evidence", "reviewed_at"],
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "independent": {"const": true},
+    "label": {"enum": ["normal", "sqli", "xss", "rce", "bruteforce", "fileinclusion-ldf", "log_forging", "log4j", "cookie_injection", "other_attack", "ambiguous", "not_observable"]},
+    "evidence": {"type": "string", "minLength": 10},
+    "reviewed_at": {"type": "string", "format": "date-time"}
+  }
+}

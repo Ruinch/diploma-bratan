@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+practice/derived/
+.venv/
+practice/data/modsec_wp_v2.xlsx
+practice/data/*.part
+thesis/build/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc

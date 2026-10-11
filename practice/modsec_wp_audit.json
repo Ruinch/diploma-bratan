@@ -1,0 +1,791 @@
+{
+  "raw_rows": 108883,
+  "raw_labels": {
+    "normal": 12597,
+    "rce": 4172,
+    "fileinclusion-ldf": 6290,
+    "xss": 8625,
+    "sqli": 69631,
+    "bruteforce": 7568
+  },
+  "exact_duplicate_extra_rows": 572,
+  "unique_exact_rows": 108311,
+  "unique_request_keys": 18474,
+  "unique_label_membership": {
+    "normal": 1168,
+    "rce": 579,
+    "xss": 1271,
+    "fileinclusion-ldf": 902,
+    "sqli": 12693,
+    "bruteforce": 1887
+  },
+  "first_row_dedup_labels": {
+    "normal": 1168,
+    "rce": 556,
+    "fileinclusion-ldf": 902,
+    "xss": 1270,
+    "sqli": 12692,
+    "bruteforce": 1886
+  },
+  "request_key_duplicate_extra_rows": 90409,
+  "request_keys_with_multiple_rows": 17914,
+  "request_keys_across_multiple_transactions": 1124,
+  "unique_unambiguous_labels": {
+    "normal": 1143,
+    "rce": 556,
+    "fileinclusion-ldf": 902,
+    "xss": 1270,
+    "sqli": 12692,
+    "bruteforce": 1886
+  },
+  "conflicting_keys": 25,
+  "conflicting_rows": 4833,
+  "conflicts": [
+    {
+      "request_line": "GET /wp-content/plugins/bug-library/stylesheet.css HTTP/1.1",
+      "body_sha256": null,
+      "upload_filename": null,
+      "contains_php_open_tag": false,
+      "labels": {
+        "normal": 4272,
+        "rce": 19,
+        "xss": 4
+      },
+      "source_row_min": 2,
+      "source_row_max": 108822,
+      "first_row_by_label": {
+        "normal": 2,
+        "rce": 75183,
+        "xss": 98377
+      },
+      "last_row_by_label": {
+        "normal": 108822,
+        "rce": 76011,
+        "xss": 98386
+      },
+      "transaction_count": 4295,
+      "useragent_count": 4
+    },
+    {
+      "request_line": "GET /?rest_route=/my-calendar/v1/events&from=1 HTTP/1.1",
+      "body_sha256": null,
+      "upload_filename": null,
+      "contains_php_open_tag": false,
+      "labels": {
+        "normal": 1,
+        "sqli": 125
+      },
+      "source_row_min": 6963,
+      "source_row_max": 73895,
+      "first_row_by_label": {
+        "normal": 6963,
+        "sqli": 6979
+      },
+      "last_row_by_label": {
+        "normal": 6963,
+        "sqli": 73895
+      },
+      "transaction_count": 126,
+      "useragent_count": 5
+    },
+    {
+      "request_line": "POST /wp-login.php HTTP/1.1",
+      "body_sha256": "ad1e86caf7eff10ecac7d732db2c148e97d006ff666f0c9979f2ce3b764ec5fd",
+      "upload_filename": null,
+      "contains_php_open_tag": false,
+      "labels": {
+        "normal": 8,
+        "bruteforce": 4
+      },
+      "source_row_min": 73738,
+      "source_row_max": 84928,
+      "first_row_by_label": {
+        "normal": 73738,
+        "bruteforce": 84925
+      },
+      "last_row_by_label": {
+        "normal": 73754,
+        "bruteforce": 84928
+      },
+      "transaction_count": 3,
+      "useragent_count": 2
+    },
+    {
+      "request_line": "GET /wp-content/plugins/bug-library/captcha/easycaptcha.php HTTP/1.1",
+      "body_sha256": null,
+      "upload_filename": null,
+      "contains_php_open_tag": false,
+      "labels": {
+        "normal": 20,
+        "rce": 1
+      },
+      "source_row_min": 74006,
+      "source_row_max": 75997,
+      "first_row_by_label": {
+        "normal": 74006,
+        "rce": 75970
+      },
+      "last_row_by_label": {
+        "normal": 75997,
+        "rce": 75970
+      },
+      "transaction_count": 21,
+      "useragent_count": 2
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "31d2159ccc9a6c13065a2cbc22d957e2b505efc2b4d9e18de0cb2b616a1c3b63",
+      "upload_filename": "shellinfo.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75179,
+      "source_row_max": 75182,
+      "first_row_by_label": {
+        "normal": 75179,
+        "rce": 75180
+      },
+      "last_row_by_label": {
+        "normal": 75179,
+        "rce": 75182
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "c8ee516dab3ab37cdaba5eea5ca2bbb7a9d5621310b7b95b0b2f535863932f25",
+      "upload_filename": "shellinfo.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75199,
+      "source_row_max": 75202,
+      "first_row_by_label": {
+        "normal": 75199,
+        "rce": 75200
+      },
+      "last_row_by_label": {
+        "normal": 75199,
+        "rce": 75202
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "171c32050313ac9b96ad72d6badb6478e37e7b17b1e135cb1d9b8b635eb83ff6",
+      "upload_filename": "shellinfo.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75211,
+      "source_row_max": 75214,
+      "first_row_by_label": {
+        "normal": 75211,
+        "rce": 75212
+      },
+      "last_row_by_label": {
+        "normal": 75211,
+        "rce": 75214
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "ff92945642c098202348bec3961fbb839d90f1f896763f5aaf61b5941ad0ab8f",
+      "upload_filename": "index(1).php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75228,
+      "source_row_max": 75231,
+      "first_row_by_label": {
+        "normal": 75228,
+        "rce": 75229
+      },
+      "last_row_by_label": {
+        "normal": 75228,
+        "rce": 75231
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "3c3c7fd44c38e707f3d231611666f2e54cea64c780a90dfb085dd8e0cdc33de2",
+      "upload_filename": "info.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75516,
+      "source_row_max": 75519,
+      "first_row_by_label": {
+        "normal": 75516,
+        "rce": 75517
+      },
+      "last_row_by_label": {
+        "normal": 75516,
+        "rce": 75519
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "4ec0e62618bf59d9f40f78be047c70674bd73578a196727045fc967d7850cf7b",
+      "upload_filename": "shell.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75820,
+      "source_row_max": 75823,
+      "first_row_by_label": {
+        "normal": 75820,
+        "rce": 75821
+      },
+      "last_row_by_label": {
+        "normal": 75820,
+        "rce": 75823
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "8ed686ac50c6657a7a3ab3ca192ab71ef50c3fbe2616311d805e108e831248bf",
+      "upload_filename": "myshell.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75841,
+      "source_row_max": 75844,
+      "first_row_by_label": {
+        "normal": 75841,
+        "rce": 75842
+      },
+      "last_row_by_label": {
+        "normal": 75841,
+        "rce": 75844
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "2c2168046ed8aaebc8aeaa99a921665ce723ee6669f0724311d02b1652730578",
+      "upload_filename": "passwd.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75856,
+      "source_row_max": 75859,
+      "first_row_by_label": {
+        "normal": 75856,
+        "rce": 75857
+      },
+      "last_row_by_label": {
+        "normal": 75856,
+        "rce": 75859
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "6cd0d62a0481f61efcfde1ae1fc20486eb3b9de1ff3f9e05c73b29325d2398da",
+      "upload_filename": "passwd.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75863,
+      "source_row_max": 75866,
+      "first_row_by_label": {
+        "normal": 75863,
+        "rce": 75864
+      },
+      "last_row_by_label": {
+        "normal": 75863,
+        "rce": 75866
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "cfde8c68fdb686e16d1f75fcf2ba7fd05e0b66a52bc6cf2f93d0503e7de30925",
+      "upload_filename": "getconf.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75871,
+      "source_row_max": 75874,
+      "first_row_by_label": {
+        "normal": 75871,
+        "rce": 75872
+      },
+      "last_row_by_label": {
+        "normal": 75871,
+        "rce": 75874
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "b5cdcc0a13740ccd01d77dcb303dc670944ff485b0695bf6fdf0bbbf95a8b8b6",
+      "upload_filename": "check.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75894,
+      "source_row_max": 75897,
+      "first_row_by_label": {
+        "normal": 75894,
+        "rce": 75895
+      },
+      "last_row_by_label": {
+        "normal": 75894,
+        "rce": 75897
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "4202b61e8f4e207ecde915f374a213600afb22cf0ce11592c0cda25e55c64ca6",
+      "upload_filename": "reverse.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75905,
+      "source_row_max": 75908,
+      "first_row_by_label": {
+        "normal": 75905,
+        "rce": 75906
+      },
+      "last_row_by_label": {
+        "normal": 75905,
+        "rce": 75908
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "9e3551fc9b53fb84ee527fef13c3319dd70a6e8353d6cd01239f8c81b9d6ef7c",
+      "upload_filename": "reverse.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75914,
+      "source_row_max": 75917,
+      "first_row_by_label": {
+        "normal": 75914,
+        "rce": 75915
+      },
+      "last_row_by_label": {
+        "normal": 75914,
+        "rce": 75917
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "616608519be812f534fbeb44e13758fabd82bf3d60072d7b7ca489b768187f16",
+      "upload_filename": "reverseshell.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75922,
+      "source_row_max": 75925,
+      "first_row_by_label": {
+        "normal": 75922,
+        "rce": 75923
+      },
+      "last_row_by_label": {
+        "normal": 75922,
+        "rce": 75925
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "750fb67e856ccf3e62299c1821e145fbbfa3099ad3f73d825b33bc443bbdec67",
+      "upload_filename": "reverseshell.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75960,
+      "source_row_max": 75963,
+      "first_row_by_label": {
+        "normal": 75960,
+        "rce": 75961
+      },
+      "last_row_by_label": {
+        "normal": 75960,
+        "rce": 75963
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "880222559b4c10242ce5213ea3c7c48ef753253402e0e607258131bfec1154ce",
+      "upload_filename": "reverse_my.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75966,
+      "source_row_max": 75969,
+      "first_row_by_label": {
+        "normal": 75966,
+        "rce": 75967
+      },
+      "last_row_by_label": {
+        "normal": 75966,
+        "rce": 75969
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "417884ce23048add6992f94b2d5e5fad24c4824cab14c934f18aef4bd85b637a",
+      "upload_filename": "reverse2.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75977,
+      "source_row_max": 75980,
+      "first_row_by_label": {
+        "normal": 75977,
+        "rce": 75978
+      },
+      "last_row_by_label": {
+        "normal": 75977,
+        "rce": 75980
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "e8be82def77786bfa1b038709de08bf52ac187c661ee3e460d7e1449dfa7f83f",
+      "upload_filename": "reversemy.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75985,
+      "source_row_max": 75988,
+      "first_row_by_label": {
+        "normal": 75985,
+        "rce": 75986
+      },
+      "last_row_by_label": {
+        "normal": 75985,
+        "rce": 75988
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "13e1cebcfd22e81a74e6bb44c496c06e86ebcb99330eb738c666ed132019ad11",
+      "upload_filename": "test.pHP",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 75991,
+      "source_row_max": 75994,
+      "first_row_by_label": {
+        "normal": 75991,
+        "rce": 75992
+      },
+      "last_row_by_label": {
+        "normal": 75991,
+        "rce": 75994
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "POST /?bug_library_popup_content=true HTTP/1.1",
+      "body_sha256": "9b88b43abf4a7c781e69b9a88a719bce7971c1316022e5cbb032b5acbf01da3d",
+      "upload_filename": "reversemy.php",
+      "contains_php_open_tag": true,
+      "labels": {
+        "normal": 1,
+        "rce": 3
+      },
+      "source_row_min": 76007,
+      "source_row_max": 76010,
+      "first_row_by_label": {
+        "normal": 76007,
+        "rce": 76008
+      },
+      "last_row_by_label": {
+        "normal": 76007,
+        "rce": 76010
+      },
+      "transaction_count": 1,
+      "useragent_count": 1
+    },
+    {
+      "request_line": "GET /wp-content/plugins/profilegrid-user-profiles-groups-and-communities/admin/partials/email-preview.php HTTP/1.1",
+      "body_sha256": null,
+      "upload_filename": null,
+      "contains_php_open_tag": false,
+      "labels": {
+        "normal": 4,
+        "rce": 295
+      },
+      "source_row_min": 82063,
+      "source_row_max": 84168,
+      "first_row_by_label": {
+        "normal": 82063,
+        "rce": 82263
+      },
+      "last_row_by_label": {
+        "normal": 82640,
+        "rce": 84168
+      },
+      "transaction_count": 193,
+      "useragent_count": 1
+    }
+  ],
+  "unique_transaction_ids": 27686,
+  "transactions_with_multiple_rows": 18158,
+  "transactions_with_multiple_labels": 20,
+  "transactions_with_multiple_request_keys": 0,
+  "missing": {
+    "request_body": 99849
+  },
+  "most_repeated_requests": [
+    {
+      "request_line": "GET /wp-content/plugins/bug-library/stylesheet.css HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 4272,
+        "rce": 19,
+        "xss": 4
+      },
+      "rows": 4295,
+      "transactions": 4295
+    },
+    {
+      "request_line": "GET /wp-admin/admin-ajax.php?action=refDetails&requests=%7B\"refUrl\":\"\"%7D HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 1516
+      },
+      "rows": 1516,
+      "transactions": 274
+    },
+    {
+      "request_line": "GET /wp-admin/admin-ajax.php?action=pm_get_messenger_notification&timestamp=&activity= HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 355
+      },
+      "rows": 355,
+      "transactions": 355
+    },
+    {
+      "request_line": "GET /wp-content/plugins/profilegrid-user-profiles-groups-and-communities/admin/partials/email-preview.php HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 4,
+        "rce": 295
+      },
+      "rows": 299,
+      "transactions": 193
+    },
+    {
+      "request_line": "GET /favicon.ico HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 259
+      },
+      "rows": 259,
+      "transactions": 213
+    },
+    {
+      "request_line": "GET /index.php?p=<style>:target&debug_url=1 HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "xss": 228
+      },
+      "rows": 228,
+      "transactions": 38
+    },
+    {
+      "request_line": "GET / HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 198
+      },
+      "rows": 198,
+      "transactions": 72
+    },
+    {
+      "request_line": "GET /index.php?p=style=\"transition:transform&debug_url=1 HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "xss": 152
+      },
+      "rows": 152,
+      "transactions": 38
+    },
+    {
+      "request_line": "GET /wp-admin/ HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 128
+      },
+      "rows": 128,
+      "transactions": 24
+    },
+    {
+      "request_line": "GET /?rest_route=/my-calendar/v1/events&from=1 HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 1,
+        "sqli": 125
+      },
+      "rows": 126,
+      "transactions": 126
+    },
+    {
+      "request_line": "GET /wp-admin/profile.php HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 117
+      },
+      "rows": 117,
+      "transactions": 13
+    },
+    {
+      "request_line": "GET /wp-admin/edit.php?post_type=bug-library-bugs HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 108
+      },
+      "rows": 108,
+      "transactions": 12
+    },
+    {
+      "request_line": "POST /wp-admin/admin-ajax.php HTTP/1.1",
+      "body_sha256": "34760baee09b686fca06c2d7ee234617b42513a7efda2ba5084c883aeb9fefd9",
+      "labels": {
+        "normal": 102
+      },
+      "rows": 102,
+      "transactions": 102
+    },
+    {
+      "request_line": "GET /wp-admin/admin.php?page=yaysmtp HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 99
+      },
+      "rows": 99,
+      "transactions": 11
+    },
+    {
+      "request_line": "GET /wp-admin/plugins.php HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "normal": 72
+      },
+      "rows": 72,
+      "transactions": 8
+    },
+    {
+      "request_line": "POST /wp-admin/admin-ajax.php HTTP/1.1",
+      "body_sha256": "ad0bdd9e433e4633fcb41e459594d6229a8106671955d9e58d4552e50e678d74",
+      "labels": {
+        "normal": 71
+      },
+      "rows": 71,
+      "transactions": 71
+    },
+    {
+      "request_line": "POST /wp-admin/admin-ajax.php HTTP/1.1",
+      "body_sha256": "d4210d7bd51a4d2f3f6b4c39eff8eb7c9cb4be0e92a61a6214dee11eab3ccd25",
+      "labels": {
+        "normal": 52
+      },
+      "rows": 52,
+      "transactions": 52
+    },
+    {
+      "request_line": "POST /wp-admin/admin-ajax.php HTTP/1.1",
+      "body_sha256": "d4c406e2d8bc0910ecb17a23b7ae86c641e7bc05af823903e4972973f92919aa",
+      "labels": {
+        "normal": 50
+      },
+      "rows": 50,
+      "transactions": 50
+    },
+    {
+      "request_line": "GET /index.php?p=id=x&debug_url=1 HTTP/1.1",
+      "body_sha256": null,
+      "labels": {
+        "xss": 48
+      },
+      "rows": 48,
+      "transactions": 48
+    },
+    {
+      "request_line": "POST /wp-login.php HTTP/1.1",
+      "body_sha256": "bb51478bbbfca248fa530a89940926a77e0bc80def4f943da016e107cb213e85",
+      "labels": {
+        "normal": 44
+      },
+      "rows": 44,
+      "transactions": 11
+    }
+  ]
+}

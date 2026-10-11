@@ -1,0 +1,415 @@
+{
+  "data": {
+    "source": "https://github.com/Morzeux/HttpParamsDataset",
+    "sha256": "a4e62ba13435ad3dd583c5790db2175629020fc41c56e1b26baa02a9ae45f03d",
+    "raw_rows": 31067,
+    "conflicting_normalized_groups": 0,
+    "deduplicated_rows": 31067,
+    "class_counts": {
+      "norm": 19304,
+      "sqli": 10852,
+      "xss": 532,
+      "path-traversal": 290,
+      "cmdi": 89
+    },
+    "split_counts": {
+      "train": {
+        "norm": 13512,
+        "sqli": 7596,
+        "xss": 373,
+        "path-traversal": 203,
+        "cmdi": 62
+      },
+      "validation": {
+        "norm": 1931,
+        "sqli": 1085,
+        "xss": 53,
+        "path-traversal": 29,
+        "cmdi": 9
+      },
+      "calibration": {
+        "norm": 1931,
+        "sqli": 1085,
+        "xss": 53,
+        "path-traversal": 29,
+        "cmdi": 9
+      },
+      "test": {
+        "norm": 1930,
+        "sqli": 1086,
+        "xss": 53,
+        "path-traversal": 29,
+        "cmdi": 9
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "seed": 42
+  },
+  "svd_explained_variance_ratio": 0.22705465771597372,
+  "models": {
+    "tfidf_logistic": {
+      "temperature": 0.5692019624500051,
+      "test": {
+        "accuracy": 0.998712584486643,
+        "macro_f1": 0.9877516296072824,
+        "nll": 0.006225525730099191,
+        "brier": 0.0023784572581570474,
+        "ece10": 0.0008601750956131637,
+        "benign_false_positive_rate": 0.0,
+        "error_count": 4,
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            8,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1930,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            29,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            1083,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            53
+          ]
+        ],
+        "per_class": {
+          "cmdi": {
+            "support": 9,
+            "precision": 1.0,
+            "recall": 0.8888888888888888
+          },
+          "norm": {
+            "support": 1930,
+            "precision": 0.9979317476732161,
+            "recall": 1.0
+          },
+          "path-traversal": {
+            "support": 29,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "sqli": {
+            "support": 1086,
+            "precision": 1.0,
+            "recall": 0.9972375690607734
+          },
+          "xss": {
+            "support": 53,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        }
+      },
+      "entropy_referral": {
+        "validation_cutoff": 0.012117800275879288,
+        "test_coverage": 0.8043128419697457,
+        "accepted_error_rate": 0.0,
+        "referred_count": 608
+      }
+    },
+    "deterministic_head": {
+      "temperature": 0.9131812296787014,
+      "test": {
+        "accuracy": 0.9755391052462182,
+        "macro_f1": 0.8165576506086222,
+        "nll": 0.0777213822267014,
+        "brier": 0.036351313189791054,
+        "ece10": 0.008723528473097153,
+        "benign_false_positive_rate": 0.0383419689119171,
+        "error_count": 76,
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            49,
+            1856,
+            6,
+            12,
+            7
+          ],
+          [
+            0,
+            0,
+            29,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1084,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            53
+          ]
+        ],
+        "per_class": {
+          "cmdi": {
+            "support": 9,
+            "precision": 0.15254237288135594,
+            "recall": 1.0
+          },
+          "norm": {
+            "support": 1930,
+            "precision": 0.9994614970382337,
+            "recall": 0.9616580310880829
+          },
+          "path-traversal": {
+            "support": 29,
+            "precision": 0.8285714285714286,
+            "recall": 1.0
+          },
+          "sqli": {
+            "support": 1086,
+            "precision": 0.9890510948905109,
+            "recall": 0.998158379373849
+          },
+          "xss": {
+            "support": 53,
+            "precision": 0.8833333333333333,
+            "recall": 1.0
+          }
+        }
+      },
+      "entropy_referral": {
+        "validation_cutoff": 0.10149118600615202,
+        "test_coverage": 0.8059221113614419,
+        "accepted_error_rate": 0.001597444089456869,
+        "referred_count": 603
+      }
+    },
+    "laplace_head": {
+      "temperature": 0.8690213151282397,
+      "test": {
+        "accuracy": 0.975217251367879,
+        "macro_f1": 0.8144144542661005,
+        "nll": 0.07923014975974897,
+        "brier": 0.03689328083755721,
+        "ece10": 0.009131439748912916,
+        "benign_false_positive_rate": 0.038860103626943004,
+        "error_count": 77,
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            48,
+            1855,
+            7,
+            13,
+            7
+          ],
+          [
+            0,
+            0,
+            29,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1084,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            53
+          ]
+        ],
+        "per_class": {
+          "cmdi": {
+            "support": 9,
+            "precision": 0.15517241379310345,
+            "recall": 1.0
+          },
+          "norm": {
+            "support": 1930,
+            "precision": 0.9994612068965517,
+            "recall": 0.961139896373057
+          },
+          "path-traversal": {
+            "support": 29,
+            "precision": 0.8055555555555556,
+            "recall": 1.0
+          },
+          "sqli": {
+            "support": 1086,
+            "precision": 0.9881494986326345,
+            "recall": 0.998158379373849
+          },
+          "xss": {
+            "support": 53,
+            "precision": 0.8833333333333333,
+            "recall": 1.0
+          }
+        }
+      },
+      "entropy_referral": {
+        "validation_cutoff": 0.10422104175520047,
+        "test_coverage": 0.8017380109430319,
+        "accepted_error_rate": 0.0016057808109193096,
+        "referred_count": 616
+      },
+      "disagreement_referral": {
+        "validation_cutoff": 0.007419234662539821,
+        "test_coverage": 0.7981976182813003,
+        "accepted_error_rate": 0.0016129032258064516,
+        "referred_count": 627
+      }
+    },
+    "bootstrap_ensemble": {
+      "temperature": 0.7558081192081917,
+      "test": {
+        "accuracy": 0.9855165754747345,
+        "macro_f1": 0.8547283114517235,
+        "nll": 0.058255417338921894,
+        "brier": 0.02474402998955588,
+        "ece10": 0.0067014615825094015,
+        "benign_false_positive_rate": 0.021761658031088083,
+        "error_count": 45,
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            8,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            1888,
+            5,
+            11,
+            7
+          ],
+          [
+            0,
+            0,
+            29,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1084,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            53
+          ]
+        ],
+        "per_class": {
+          "cmdi": {
+            "support": 9,
+            "precision": 0.2857142857142857,
+            "recall": 0.8888888888888888
+          },
+          "norm": {
+            "support": 1930,
+            "precision": 0.9989417989417989,
+            "recall": 0.9782383419689119
+          },
+          "path-traversal": {
+            "support": 29,
+            "precision": 0.8529411764705882,
+            "recall": 1.0
+          },
+          "sqli": {
+            "support": 1086,
+            "precision": 0.9899543378995433,
+            "recall": 0.998158379373849
+          },
+          "xss": {
+            "support": 53,
+            "precision": 0.8833333333333333,
+            "recall": 1.0
+          }
+        }
+      },
+      "entropy_referral": {
+        "validation_cutoff": 0.048852567608094075,
+        "test_coverage": 0.8039909880914065,
+        "accepted_error_rate": 0.0012009607686148918,
+        "referred_count": 609
+      }
+    }
+  },
+  "bayesian_sample_count": {
+    "5": {
+      "median_ms_per_payload": 0.0019218749685023795,
+      "min_ms_per_payload": 0.0018503906176192686
+    },
+    "10": {
+      "median_ms_per_payload": 0.0033423827972001163,
+      "min_ms_per_payload": 0.003253906243116944
+    },
+    "20": {
+      "median_ms_per_payload": 0.0061906249584353645,
+      "min_ms_per_payload": 0.006111328161750862
+    },
+    "50": {
+      "median_ms_per_payload": 0.017712109411149868,
+      "min_ms_per_payload": 0.016770117213127378
+    }
+  },
+  "held_out_cmdi": {
+    "ood_support": 9,
+    "known_support": 3098,
+    "entropy_auroc": 0.8800659923965282,
+    "disagreement_auroc": 0.8934079334337566
+  }
+}

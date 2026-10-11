@@ -1,0 +1,30 @@
+{
+  "manifest_version": 1,
+  "source_id": "atrdf4_2023",
+  "role": "staged_development_candidate_only",
+  "repository": "https://github.com/ArielCyber/Cisco_Ariel_Uni_API_security_challenge",
+  "commit": "b41481d6c1e4cc34cbf78f895c862ce949820402",
+  "source_url": "https://github.com/ArielCyber/Cisco_Ariel_Uni_API_security_challenge/blob/b41481d6c1e4cc34cbf78f895c862ce949820402/Datasets/dataset_4_train.7z",
+  "download_url": "https://raw.githubusercontent.com/ArielCyber/Cisco_Ariel_Uni_API_security_challenge/b41481d6c1e4cc34cbf78f895c862ce949820402/Datasets/dataset_4_train.7z",
+  "archive_file": "atrdf_dataset_4_train.7z",
+  "archive_bytes": 54762203,
+  "archive_sha256": "414ac6d36fb67b1a60fa9584aa319a0c396f72391e632ec4d1cef32b6a03946a",
+  "archive_git_blob_sha1": "5558f990bdeec29c769c4dd431c44f025ff019fa",
+  "extracted_file": "dataset_4_train.json",
+  "extracted_bytes": 435120501,
+  "extracted_sha256": "12295de3bfdb3481be5fb2c71a3c0d45107b3cb0cfa8bbfa07731bdf378eb179",
+  "label_field": "request.Attack_Tag",
+  "missing_label_convention": "Benign, explicitly implemented by the pinned baseline notebook as request.Attack_Tag.fillna('Benign'); still provisional source labels, never independently reviewed truth",
+  "label_semantics_reference": "https://github.com/ArielCyber/Cisco_Ariel_Uni_API_security_challenge/blob/b41481d6c1e4cc34cbf78f895c862ce949820402/baseline_model.ipynb",
+  "source_label_classes": ["Benign", "Cookie Injection", "Directory Traversal", "LOG4J", "Log Forging", "RCE", "SQL Injection", "XSS"],
+  "generator_id": "ATRDF",
+  "application_id": null,
+  "license": {
+    "spdx": null,
+    "status": "not_specified_in_pinned_repository",
+    "evidence": "Pinned recursive Git tree contains no LICENSE/COPYING file; README includes citation instructions but no redistribution license.",
+    "distribution_policy": "Local research staging only. Do not commit or redistribute raw requests or review examples until permission/license is documented."
+  },
+  "citation": "Lavian, Shmuel and Ariel University, Ariel Cyber Innovation Center (ACIC). The API Traffic Research Dataset Framework (ATRDF), 2023.",
+  "inspected_date": "2026-10-11"
+}

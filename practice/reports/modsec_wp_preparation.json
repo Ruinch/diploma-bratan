@@ -1,0 +1,194 @@
+{
+  "source_md5": "6d02547829e0b460ef6473d5603a84db",
+  "source_rows": 108883,
+  "transactions": 27686,
+  "unique_request_keys": 18474,
+  "clean_requests": 18469,
+  "class_counts": {
+    "bruteforce": 1886,
+    "fileinclusion-ldf": 902,
+    "normal": 1143,
+    "rce": 576,
+    "sqli": 12692,
+    "xss": 1270
+  },
+  "decisions": {
+    "single_label": 18449,
+    "php_upload_reviewed": 20
+  },
+  "excluded_conflicts": [
+    {
+      "request_id": "508f3a628580d01eb6f2116ac9c47d0daae828286aa25c2aa24279479dae1b5b",
+      "first_source_row": 2,
+      "labels": [
+        "normal",
+        "rce",
+        "xss"
+      ],
+      "transactions": 4295
+    },
+    {
+      "request_id": "dbec2fe49f3699590b011a100e6f940c9908d56236dda37ec192fe7f0b3a1c79",
+      "first_source_row": 6963,
+      "labels": [
+        "normal",
+        "sqli"
+      ],
+      "transactions": 126
+    },
+    {
+      "request_id": "26d5ed14cd7237eccffcb1de53b20c659072af9a8b82caef9679b2a86479c55d",
+      "first_source_row": 73738,
+      "labels": [
+        "bruteforce",
+        "normal"
+      ],
+      "transactions": 3
+    },
+    {
+      "request_id": "5e6e8bfadec668d709cb6a454294b5b3981018cefd5cf125efd8fd7ceb60c2ae",
+      "first_source_row": 74006,
+      "labels": [
+        "normal",
+        "rce"
+      ],
+      "transactions": 21
+    },
+    {
+      "request_id": "d0f4a834a258c9259e77d0bed4789e40829eb8c3e888739f9f1a3febf5c38a74",
+      "first_source_row": 82063,
+      "labels": [
+        "normal",
+        "rce"
+      ],
+      "transactions": 193
+    }
+  ],
+  "coarse_template_families": 846,
+  "dominant_family_by_class": {
+    "bruteforce": {
+      "count": 1768,
+      "class_share": 0.937434,
+      "method": "POST",
+      "path": "/xmlrpc.php",
+      "query_parameter_names": [],
+      "body_structure": "xmlrpc:wp.getUsersBlogs"
+    },
+    "fileinclusion-ldf": {
+      "count": 773,
+      "class_share": 0.856984,
+      "method": "GET",
+      "path": "/wp-admin/post.php",
+      "query_parameter_names": [
+        "action",
+        "post",
+        "sjb_file"
+      ],
+      "body_structure": "empty"
+    },
+    "normal": {
+      "count": 164,
+      "class_share": 0.143482,
+      "method": "GET",
+      "path": "/",
+      "query_parameter_names": [
+        "ag",
+        "browser",
+        "cookie",
+        "device",
+        "dir",
+        "fla",
+        "fullRef",
+        "fvts",
+        "gears",
+        "gtms",
+        "h",
+        "idn",
+        "java",
+        "lvts",
+        "m",
+        "os",
+        "pdf",
+        "pid",
+        "ping",
+        "pvId",
+        "qt",
+        "rand",
+        "rec",
+        "refts",
+        "res",
+        "rp",
+        "s",
+        "send_image",
+        "siteId",
+        "uid",
+        "url",
+        "vc",
+        "visitorId",
+        "wma",
+        "wmcAction"
+      ],
+      "body_structure": "empty"
+    },
+    "rce": {
+      "count": 306,
+      "class_share": 0.53125,
+      "method": "GET",
+      "path": "/wp-admin/admin-ajax.php",
+      "query_parameter_names": [
+        "action",
+        "field"
+      ],
+      "body_structure": "empty"
+    },
+    "sqli": {
+      "count": 12179,
+      "class_share": 0.959581,
+      "method": "GET",
+      "path": "/",
+      "query_parameter_names": [
+        "from",
+        "rest_route"
+      ],
+      "body_structure": "empty"
+    },
+    "xss": {
+      "count": 1216,
+      "class_share": 0.95748,
+      "method": "GET",
+      "path": "/index.php",
+      "query_parameter_names": [
+        "debug_url",
+        "p"
+      ],
+      "body_structure": "empty"
+    }
+  },
+  "split_strategy": "Train on each attack class's largest coarse family; hold out all other attack families and enough normal-only families to reach approximately 10% normal test support.",
+  "split_counts": {
+    "train": {
+      "bruteforce": 1768,
+      "fileinclusion-ldf": 773,
+      "normal": 1029,
+      "rce": 306,
+      "sqli": 12179,
+      "xss": 1216
+    },
+    "test": {
+      "bruteforce": 118,
+      "fileinclusion-ldf": 129,
+      "normal": 114,
+      "rce": 270,
+      "sqli": 513,
+      "xss": 54
+    }
+  },
+  "train_families": 469,
+  "test_families": 377,
+  "split_limit": "Challenge-style family holdout, not a representative random test. No family-disjoint validation: brute force has only two coarse families.",
+  "model_fields": [
+    "method",
+    "url",
+    "body"
+  ]
+}

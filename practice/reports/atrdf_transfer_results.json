@@ -1,0 +1,516 @@
+{
+  "provenance": {
+    "transfer_protocol_sha256": "ad67d447a684a0d71d9285673f22d90d8ca45bf8b5a028768524333410d8ec6a",
+    "source_git_blob_sha": "5156c322f1ed6194445acaa4c6fc8d5e744dfda4",
+    "archive_sha256": "c3ea5f23644135a6ab1661ddcb4d426f4e815469807855126da5a910a6479d13",
+    "extracted_json_sha256": "add9846820733535eb6a33df3931769df699d2c3fc9d618a84b16e892b2d0aea",
+    "model_artifact_sha256": "73008376a92d45fe0e65d18aa8b4db91eddb2706e398f148abc95f938fc05ca9",
+    "model_lock_sha256": "47d4323ce10670e8f0207c0b24ca536eb3a513541af56008544f85c0577612f4"
+  },
+  "audit": {
+    "raw_record_count": 144500,
+    "raw_label_support": {
+      "Benign": 128384,
+      "XSS": 3335,
+      "LOG4J": 1568,
+      "Log Forging": 1627,
+      "Cookie Injection": 3250,
+      "SQL Injection": 3181,
+      "RCE": 1593,
+      "Directory Traversal": 1562
+    },
+    "unique_visible_input_count_before_conflict_exclusion": 75529,
+    "conflicting_visible_input_count": 201,
+    "conflicting_record_support_by_label": {
+      "Benign": 32589,
+      "LOG4J": 570
+    },
+    "unique_label_support_after_conflict_exclusion": {
+      "Benign": 70632,
+      "XSS": 3,
+      "LOG4J": 939,
+      "Log Forging": 1626,
+      "Cookie Injection": 2,
+      "SQL Injection": 2110,
+      "RCE": 4,
+      "Directory Traversal": 12
+    },
+    "selected_unique_count": 74375,
+    "matched_unique_count": 72749,
+    "matched_record_count": 103904,
+    "matched_unique_label_support": {
+      "Benign": 70632,
+      "SQL Injection": 2110,
+      "XSS": 3,
+      "RCE": 4
+    },
+    "always_normal_accuracy_on_matched_unique": 0.970899943641837,
+    "always_normal_accuracy_on_matched_records": 0.9219568062827225,
+    "rce_labeled_unique_inputs_containing_encoded_script": 2,
+    "xss_labeled_unique_inputs_without_script_text": 1,
+    "distinct_method_path_query_name_templates_by_selected_label": {
+      "Benign": 20470,
+      "SQL Injection": 2,
+      "Log Forging": 1,
+      "XSS": 2,
+      "RCE": 4
+    },
+    "exact_input_overlap_with_modsec_training": 0
+  },
+  "matched_external_test": {
+    "tfidf_logistic": {
+      "unique": {
+        "count": 72749,
+        "accuracy": 0.9760958913524584,
+        "macro_f1_on_four_mapped_labels": 0.4654439423587334,
+        "brier_six_class": 0.04773562511373282,
+        "negative_log_likelihood": 0.20584656760534065,
+        "ece_10": 0.024307693247467465,
+        "out_of_scope_prediction_count": 0,
+        "recall_by_class": {
+          "normal": {
+            "support": 70632,
+            "correct": 70632,
+            "recall": 1.0
+          },
+          "sqli": {
+            "support": 2110,
+            "correct": 376,
+            "recall": 0.17819905213270143
+          },
+          "xss": {
+            "support": 3,
+            "correct": 2,
+            "recall": 0.6666666666666666
+          },
+          "rce": {
+            "support": 4,
+            "correct": 0,
+            "recall": 0.0
+          }
+        },
+        "confusion_true_rows_predicted_columns": {
+          "normal": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 70632,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 0
+          },
+          "sqli": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1734,
+            "rce": 0,
+            "sqli": 376,
+            "xss": 0
+          },
+          "xss": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 2
+          },
+          "rce": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 2,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 2
+          }
+        }
+      },
+      "record_weighted": {
+        "count": 103904,
+        "accuracy": 0.9493763473975978,
+        "macro_f1_on_four_mapped_labels": 0.523370020157093,
+        "brier_six_class": 0.1009812018950714,
+        "negative_log_likelihood": 0.6498132954397384,
+        "ece_10": 0.05161831457331937,
+        "out_of_scope_prediction_count": 0,
+        "recall_by_class": {
+          "normal": {
+            "support": 95795,
+            "correct": 95795,
+            "recall": 1.0
+          },
+          "sqli": {
+            "support": 3181,
+            "correct": 1170,
+            "recall": 0.36780886513674943
+          },
+          "xss": {
+            "support": 3335,
+            "correct": 1679,
+            "recall": 0.503448275862069
+          },
+          "rce": {
+            "support": 1593,
+            "correct": 0,
+            "recall": 0.0
+          }
+        },
+        "confusion_true_rows_predicted_columns": {
+          "normal": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 95795,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 0
+          },
+          "sqli": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 2011,
+            "rce": 0,
+            "sqli": 1170,
+            "xss": 0
+          },
+          "xss": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1656,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 1679
+          },
+          "rce": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 802,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 791
+          }
+        }
+      }
+    },
+    "compact_deterministic": {
+      "unique": {
+        "count": 72749,
+        "accuracy": 0.9771543251453628,
+        "macro_f1_on_four_mapped_labels": 0.48555299992394785,
+        "brier_six_class": 0.04510850012894721,
+        "negative_log_likelihood": 0.13455789516070304,
+        "ece_10": 0.020704218387721688,
+        "out_of_scope_prediction_count": 0,
+        "recall_by_class": {
+          "normal": {
+            "support": 70632,
+            "correct": 70572,
+            "recall": 0.9991505266734625
+          },
+          "sqli": {
+            "support": 2110,
+            "correct": 513,
+            "recall": 0.24312796208530807
+          },
+          "xss": {
+            "support": 3,
+            "correct": 2,
+            "recall": 0.6666666666666666
+          },
+          "rce": {
+            "support": 4,
+            "correct": 0,
+            "recall": 0.0
+          }
+        },
+        "confusion_true_rows_predicted_columns": {
+          "normal": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 70572,
+            "rce": 0,
+            "sqli": 60,
+            "xss": 0
+          },
+          "sqli": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1597,
+            "rce": 0,
+            "sqli": 513,
+            "xss": 0
+          },
+          "xss": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 2
+          },
+          "rce": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 2,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 2
+          }
+        }
+      },
+      "record_weighted": {
+        "count": 103904,
+        "accuracy": 0.9502810286418232,
+        "macro_f1_on_four_mapped_labels": 0.5447322543070352,
+        "brier_six_class": 0.09760296920888364,
+        "negative_log_likelihood": 0.3921554337027256,
+        "ece_10": 0.045953569833383175,
+        "out_of_scope_prediction_count": 0,
+        "recall_by_class": {
+          "normal": {
+            "support": 95795,
+            "correct": 95476,
+            "recall": 0.9966699723367608
+          },
+          "sqli": {
+            "support": 3181,
+            "correct": 1583,
+            "recall": 0.49764225086450803
+          },
+          "xss": {
+            "support": 3335,
+            "correct": 1679,
+            "recall": 0.503448275862069
+          },
+          "rce": {
+            "support": 1593,
+            "correct": 0,
+            "recall": 0.0
+          }
+        },
+        "confusion_true_rows_predicted_columns": {
+          "normal": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 95476,
+            "rce": 0,
+            "sqli": 319,
+            "xss": 0
+          },
+          "sqli": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1598,
+            "rce": 0,
+            "sqli": 1583,
+            "xss": 0
+          },
+          "xss": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1656,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 1679
+          },
+          "rce": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 802,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 791
+          }
+        }
+      }
+    },
+    "compact_laplace": {
+      "unique": {
+        "count": 72749,
+        "accuracy": 0.977003120317805,
+        "macro_f1_on_four_mapped_labels": 0.48514316057085577,
+        "brier_six_class": 0.04539205864848809,
+        "negative_log_likelihood": 0.12912751930836203,
+        "ece_10": 0.020858139712967762,
+        "out_of_scope_prediction_count": 0,
+        "recall_by_class": {
+          "normal": {
+            "support": 70632,
+            "correct": 70561,
+            "recall": 0.9989947898969306
+          },
+          "sqli": {
+            "support": 2110,
+            "correct": 513,
+            "recall": 0.24312796208530807
+          },
+          "xss": {
+            "support": 3,
+            "correct": 2,
+            "recall": 0.6666666666666666
+          },
+          "rce": {
+            "support": 4,
+            "correct": 0,
+            "recall": 0.0
+          }
+        },
+        "confusion_true_rows_predicted_columns": {
+          "normal": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 70561,
+            "rce": 0,
+            "sqli": 71,
+            "xss": 0
+          },
+          "sqli": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1597,
+            "rce": 0,
+            "sqli": 513,
+            "xss": 0
+          },
+          "xss": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 2
+          },
+          "rce": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 2,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 2
+          }
+        }
+      },
+      "record_weighted": {
+        "count": 103904,
+        "accuracy": 0.9497901909454881,
+        "macro_f1_on_four_mapped_labels": 0.5431186606400598,
+        "brier_six_class": 0.0977366468377926,
+        "negative_log_likelihood": 0.3758449988115755,
+        "ece_10": 0.0457806026385651,
+        "out_of_scope_prediction_count": 0,
+        "recall_by_class": {
+          "normal": {
+            "support": 95795,
+            "correct": 95425,
+            "recall": 0.9961375854689702
+          },
+          "sqli": {
+            "support": 3181,
+            "correct": 1583,
+            "recall": 0.49764225086450803
+          },
+          "xss": {
+            "support": 3335,
+            "correct": 1679,
+            "recall": 0.503448275862069
+          },
+          "rce": {
+            "support": 1593,
+            "correct": 0,
+            "recall": 0.0
+          }
+        },
+        "confusion_true_rows_predicted_columns": {
+          "normal": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 95425,
+            "rce": 0,
+            "sqli": 370,
+            "xss": 0
+          },
+          "sqli": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1598,
+            "rce": 0,
+            "sqli": 1583,
+            "xss": 0
+          },
+          "xss": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 1656,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 1679
+          },
+          "rce": {
+            "bruteforce": 0,
+            "fileinclusion-ldf": 0,
+            "normal": 802,
+            "rce": 0,
+            "sqli": 0,
+            "xss": 791
+          }
+        }
+      }
+    }
+  },
+  "withheld_attack": {
+    "source_label": "Log Forging",
+    "unique_count": 1626,
+    "record_count": 1627,
+    "laplace_predicted_class_counts_unique": {
+      "normal": 1626
+    },
+    "laplace_predicted_class_counts_record_weighted": {
+      "bruteforce": 0,
+      "fileinclusion-ldf": 0,
+      "normal": 1627,
+      "rce": 0,
+      "sqli": 0,
+      "xss": 0
+    },
+    "laplace_confidence_ge_0_9_unique": 1583,
+    "uncertainty": {
+      "maxprob": {
+        "auroc_unknown_vs_mapped_unique": 0.9520216159837993,
+        "auroc_unknown_vs_mapped_record_weighted": 0.9261763234144174,
+        "auroc_unknown_vs_external_benign_unique": 0.9546276234933603,
+        "auroc_unknown_vs_external_known_attacks_unique": 0.8650742742665971,
+        "threshold_from_modsec_training_validation": 0.00024001614742044105,
+        "unknown_referred_count_unique": 1626,
+        "unknown_referred_fraction_unique": 1.0,
+        "mapped_referred_fraction_unique": 0.38203961566482014,
+        "benign_referred_fraction_unique": 0.3637586363121531,
+        "known_attack_referred_fraction_unique": 0.9919697685403873,
+        "mapped_auto_accepted_count_unique": 44956,
+        "mapped_auto_accepted_error_rate_unique": 0.00033365957825429307,
+        "unknown_median_score": 0.02333925018551991,
+        "mapped_median_score": 7.934167458867325e-05
+      },
+      "mutual_information": {
+        "auroc_unknown_vs_mapped_unique": 0.9223222775602923,
+        "auroc_unknown_vs_mapped_record_weighted": 0.8851251741714588,
+        "auroc_unknown_vs_external_benign_unique": 0.9272673641194449,
+        "auroc_unknown_vs_external_known_attacks_unique": 0.7573334472126015,
+        "threshold_from_modsec_training_validation": 0.014570958683228092,
+        "unknown_referred_count_unique": 1621,
+        "unknown_referred_fraction_unique": 0.9969249692496925,
+        "mapped_referred_fraction_unique": 0.24590028728917235,
+        "benign_referred_fraction_unique": 0.224954694755918,
+        "known_attack_referred_fraction_unique": 0.944733112895607,
+        "mapped_auto_accepted_count_unique": 54860,
+        "mapped_auto_accepted_error_rate_unique": 0.002096244987240248,
+        "unknown_median_score": 0.06491756868090479,
+        "mapped_median_score": 0.004651175018326216
+      }
+    }
+  },
+  "interpretation_limits": [
+    "ATRDF dataset 3 is API traffic, whereas the model was fitted on WordPress requests.",
+    "The supplied ATRDF RCE and XSS labels have very few distinct URL/body inputs; row-weighted metrics are duplicate-sensitive.",
+    "The withheld Log Forging requests share one method/path/query-name template, so their large count is not broad attack-family diversity.",
+    "The model cannot name a class absent from its six-class training vocabulary; withheld-class metrics measure uncertainty and referral only.",
+    "No attack header, response field, or ATRDF Attack_Tag was passed to the model."
+  ]
+}

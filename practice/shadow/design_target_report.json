@@ -1,0 +1,259 @@
+{
+  "mode": "observe",
+  "blocking_enabled": false,
+  "target_status": "proposal_requires_application_owner_acceptance",
+  "readiness": "not_ready",
+  "interpretation": "Targets are proposals. A review referral is not a correct human decision. Frozen challenge data are not production traffic.",
+  "sources_sha256": {
+    "modsec_wp_final_results.json": "587a2723d5aae75574e34c529b980a78d67d25cd48dca24710ce557b77e1a024",
+    "atrdf_transfer_results.json": "85a83d876c0fb3e950a9569f776a8597d6885c6cbaa3db55802d33cec2bd8bd7",
+    "modsec_wp_uncertainty_audit.json": "e69597fbe5935b5dbf06bd4324eb5e184af0cf0e7b138a9cfb27727ac9b3ba6b"
+  },
+  "datasets": {
+    "ModSec-WP different-family challenge": {
+      "binary": {
+        "attacks": 1084,
+        "benign": 114,
+        "false_negatives": 658,
+        "false_positives": 5,
+        "attack_false_negative_rate": 0.6070110701107011,
+        "benign_false_positive_rate": 0.043859649122807015
+      },
+      "gates": {
+        "attack_false_negative_rate": {
+          "status": "fail",
+          "observed": 0.6070110701107011,
+          "design_target": 0.02
+        },
+        "benign_false_positive_rate": {
+          "status": "fail",
+          "observed": 0.043859649122807015,
+          "design_target": 0.01
+        },
+        "ece_10": {
+          "status": "fail",
+          "observed": 0.4976244975939717,
+          "design_target": 0.05
+        },
+        "test_support_per_class": {
+          "bruteforce": {
+            "status": "pass",
+            "observed": 118,
+            "design_target": 100
+          },
+          "fileinclusion-ldf": {
+            "status": "pass",
+            "observed": 129,
+            "design_target": 100
+          },
+          "normal": {
+            "status": "pass",
+            "observed": 114,
+            "design_target": 100
+          },
+          "rce": {
+            "status": "pass",
+            "observed": 270,
+            "design_target": 100
+          },
+          "sqli": {
+            "status": "pass",
+            "observed": 513,
+            "design_target": 100
+          },
+          "xss": {
+            "status": "insufficient",
+            "observed": 54,
+            "design_target": 100
+          }
+        },
+        "test_family_diversity_per_class": {
+          "bruteforce": {
+            "status": "insufficient",
+            "observed": 1,
+            "design_target": 20
+          },
+          "fileinclusion-ldf": {
+            "status": "insufficient",
+            "observed": 13,
+            "design_target": 20
+          },
+          "normal": {
+            "status": "pass",
+            "observed": 90,
+            "design_target": 20
+          },
+          "rce": {
+            "status": "pass",
+            "observed": 100,
+            "design_target": 20
+          },
+          "sqli": {
+            "status": "pass",
+            "observed": 158,
+            "design_target": 20
+          },
+          "xss": {
+            "status": "pass",
+            "observed": 23,
+            "design_target": 20
+          }
+        },
+        "review_fraction_by_score": {
+          "maxprob": {
+            "status": "fail",
+            "observed": 0.4991652754590985,
+            "design_target": 0.2
+          },
+          "mutual_information": {
+            "status": "fail",
+            "observed": 0.44490818030050083,
+            "design_target": 0.2
+          }
+        }
+      },
+      "family_count_definition": "frozen coarse family ID"
+    },
+    "ATRDF matched-class external test": {
+      "binary": {
+        "attacks": 2117,
+        "benign": 70632,
+        "false_negatives": 1600,
+        "false_positives": 71,
+        "attack_false_negative_rate": 0.7557864903164856,
+        "benign_false_positive_rate": 0.0010052101030694302
+      },
+      "gates": {
+        "attack_false_negative_rate": {
+          "status": "fail",
+          "observed": 0.7557864903164856,
+          "design_target": 0.02
+        },
+        "benign_false_positive_rate": {
+          "status": "pass",
+          "observed": 0.0010052101030694302,
+          "design_target": 0.01
+        },
+        "ece_10": {
+          "status": "pass",
+          "observed": 0.020858139712967762,
+          "design_target": 0.05
+        },
+        "test_support_per_class": {
+          "normal": {
+            "status": "pass",
+            "observed": 70632,
+            "design_target": 100
+          },
+          "sqli": {
+            "status": "pass",
+            "observed": 2110,
+            "design_target": 100
+          },
+          "xss": {
+            "status": "insufficient",
+            "observed": 3,
+            "design_target": 100
+          },
+          "rce": {
+            "status": "insufficient",
+            "observed": 4,
+            "design_target": 100
+          }
+        },
+        "test_family_diversity_per_class": {
+          "normal": {
+            "status": "pass",
+            "observed": 20470,
+            "design_target": 20
+          },
+          "sqli": {
+            "status": "insufficient",
+            "observed": 2,
+            "design_target": 20
+          },
+          "xss": {
+            "status": "insufficient",
+            "observed": 2,
+            "design_target": 20
+          },
+          "rce": {
+            "status": "insufficient",
+            "observed": 4,
+            "design_target": 20
+          }
+        },
+        "review_fraction_by_score": {
+          "maxprob": {
+            "status": "fail",
+            "observed": 0.38203961566482014,
+            "design_target": 0.2
+          },
+          "mutual_information": {
+            "status": "fail",
+            "observed": 0.24590028728917235,
+            "design_target": 0.2
+          }
+        }
+      },
+      "family_count_definition": "method/path/query-name template; differs from ModSec grouping"
+    }
+  },
+  "withheld_Log_Forging": {
+    "unique_count": 1626,
+    "classified_as_normal": 1626,
+    "binary_attack_false_negative_rate_without_review": 1.0,
+    "unknown_referred_by_score": {
+      "maxprob": 1.0,
+      "mutual_information": 0.9969249692496925
+    },
+    "diversity": {
+      "status": "insufficient",
+      "observed": 1,
+      "design_target": 20
+    },
+    "human_recovery": "insufficient: no measured human review outcomes"
+  },
+  "system_gates": {
+    "p95_full_path_ms": {
+      "status": "pass",
+      "observed": 11.298515,
+      "design_target": 50.0
+    },
+    "p99_full_path_ms": {
+      "status": "pass",
+      "observed": 14.481500999999984,
+      "design_target": 100.0
+    },
+    "independent_applications": {
+      "status": "insufficient",
+      "observed": null,
+      "design_target": 3,
+      "reason": "independent app inventory and annotations missing"
+    },
+    "live_drift_method_distribution": {
+      "status": "insufficient",
+      "observed": null,
+      "design_target": 0.1,
+      "reason": "requires reference and live windows of at least 1000 requests"
+    },
+    "live_drift_prediction_distribution": {
+      "status": "insufficient",
+      "observed": null,
+      "design_target": 0.1,
+      "reason": "requires reference and live windows; label mix may change without model degradation"
+    },
+    "live_unseen_family_fraction": {
+      "status": "insufficient",
+      "observed": null,
+      "design_target": 0.1,
+      "reason": "requires privacy-reviewed family extraction and reference corpus"
+    },
+    "live_labeled_quality": {
+      "status": "insufficient",
+      "reason": "requires at least 500 independently labeled live-window requests and class support"
+    }
+  },
+  "observed_status": "fail",
+  "remaining_evidence": "Independent labels, application diversity, live drift and reviewer outcomes remain insufficient. Numerical targets require explicit acceptance before deployment."
+}
