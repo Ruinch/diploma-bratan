@@ -1,0 +1,190 @@
+{
+  "status": "frozen_retrospective_source_labelled_exploratory_roles",
+  "independent_human_reviewers": 0,
+  "fresh_final_test": false,
+  "protocol_sha256": "72121e5b6834b0270bf4c6dea9e30674e10ec263948da31e45449d6b75aec452",
+  "preparation_code_sha256": "be7692385b3669e35c051264c5f36224f92d6e369dee484652297f8164223302",
+  "source_hashes": {
+    "practice\\derived\\new_sources\\srbh2020\\request_candidates.jsonl": "f4536c2f19f5661a5aaec9ab2e6495f7c51fd33f3a6b1fdf9419e841d28b3a6c",
+    "practice\\derived\\new_sources\\srbh2020\\provenance_private.jsonl": "fc4cbc11f8595ccb967dc188cd9335bca031ab18a2ade7abaa85e48f01615ed1",
+    "practice\\derived\\modsec_wp_clean.jsonl": "61c4acef0181cfdb1eeb48fa68ed0de0a2c4f6f98cd5f4bb7f04f27e55131eac",
+    "practice\\derived\\review_round_1\\requests_blind.jsonl": "6db196aeeaad6e98c974d85c1123393052dc99e69f596ec8ca52943b45829303"
+  },
+  "source_candidate_counts": {
+    "srbh2020": {
+      "sqli": 182790,
+      "normal": 90307,
+      "path_traversal": 11423,
+      "command_injection": 2866
+    },
+    "modsec_wp": {
+      "sqli": 12692,
+      "normal": 1143,
+      "xss": 1270
+    }
+  },
+  "filter_counts": {
+    "unsupported_ingress": 14,
+    "modsec_outside_exact_taxonomy": 3364,
+    "blind_review_component_members_excluded": 2494
+  },
+  "exact_label_conflict_requests": 0,
+  "unique_valid_before_filter_counts": {
+    "sqli": 195482,
+    "normal": 91436,
+    "path_traversal": 11423,
+    "command_injection": 2866,
+    "xss": 1270
+  },
+  "pending_blind_valid_requests": 284,
+  "excluded_blind_components": 213,
+  "surviving_counts": {
+    "sqli": 195361,
+    "normal": 91131,
+    "path_traversal": 9994,
+    "command_injection": 2227,
+    "xss": 1270
+  },
+  "surviving_heuristic_components_per_class": {
+    "sqli": 99261,
+    "normal": 45893,
+    "path_traversal": 2715,
+    "command_injection": 591,
+    "xss": 22
+  },
+  "largest_surviving_component_per_class": {
+    "sqli": 12179,
+    "normal": 518,
+    "path_traversal": 286,
+    "command_injection": 49,
+    "xss": 1222
+  },
+  "largest_global_component_before_blind_filter": 12179,
+  "selected_counts": {
+    "sqli": 10000,
+    "xss": 198,
+    "normal": 6000,
+    "path_traversal": 7000,
+    "command_injection": 2227
+  },
+  "selected_unique": 25425,
+  "role_support": {
+    "fit": {
+      "sqli": 4908,
+      "xss": 169,
+      "normal": 2954,
+      "path_traversal": 3364,
+      "command_injection": 1175
+    },
+    "selection": {
+      "sqli": 2099,
+      "normal": 1212,
+      "path_traversal": 1542,
+      "command_injection": 415,
+      "xss": 2
+    },
+    "calibration": {
+      "sqli": 1513,
+      "normal": 872,
+      "path_traversal": 943,
+      "command_injection": 330,
+      "xss": 7
+    },
+    "diagnostic_holdout": {
+      "sqli": 1480,
+      "normal": 962,
+      "path_traversal": 1151,
+      "command_injection": 307,
+      "xss": 20
+    }
+  },
+  "role_groups": {
+    "fit": 8745,
+    "selection": 3514,
+    "calibration": 2662,
+    "diagnostic_holdout": 2691
+  },
+  "role_class_groups": {
+    "fit": {
+      "normal": 2675,
+      "sqli": 4584,
+      "xss": 10,
+      "command_injection": 287,
+      "path_traversal": 1215
+    },
+    "selection": {
+      "normal": 1093,
+      "sqli": 1821,
+      "xss": 2,
+      "command_injection": 124,
+      "path_traversal": 488
+    },
+    "calibration": {
+      "normal": 786,
+      "sqli": 1422,
+      "xss": 6,
+      "command_injection": 81,
+      "path_traversal": 375
+    },
+    "diagnostic_holdout": {
+      "normal": 829,
+      "sqli": 1377,
+      "xss": 4,
+      "command_injection": 99,
+      "path_traversal": 396
+    }
+  },
+  "group_intersections": {
+    "fit:selection": 0,
+    "fit:calibration": 0,
+    "fit:diagnostic_holdout": 0,
+    "selection:calibration": 0,
+    "selection:diagnostic_holdout": 0,
+    "calibration:diagnostic_holdout": 0
+  },
+  "missing_classes": {
+    "fit": [],
+    "selection": [],
+    "calibration": [],
+    "diagnostic_holdout": []
+  },
+  "fit_possible_all_five_classes": true,
+  "source_class_confounding": {
+    "normal_and_sqli": "both historical sources",
+    "xss": "ModSec-WP only",
+    "command_injection_and_path_traversal": "SR-BH2020 only"
+  },
+  "limitations": [
+    "Publisher labels are not independent human review in this project; independently reviewed examples equal zero.",
+    "Historical sources were collected in 2020/2024 and inspected during preparation. The diagnostic holdout is retrospective, never a fresh final test.",
+    "XSS is exclusive to ModSec-WP; Command Injection and Path Traversal are exclusive to SR-BH2020. Normal and SQLi are included from both sources, but source-class confounding remains.",
+    "Legacy ModSec-WP XSS and SQLi families are highly concentrated. Preserving groups and excluding blind-review components can leave small class support or prevent fitting; no family is fragmented to hide this.",
+    "Structural connected components overgroup some unrelated requests and may miss undocumented cross-session generator relations. A lack of exact/group intersections does not establish semantic independence.",
+    "Class quotas and component caps alter prevalence. Scores do not estimate live deployment accuracy or incident rate.",
+    "Bayesian MI is an approximation-dependent parameter uncertainty score, not a calibrated probability that the prediction is wrong.",
+    "No result from this exploratory experiment can unlock automatic blocking or replace two-person annotation and a sealed fresh application final test."
+  ],
+  "blocking_enabled": false,
+  "roles": {
+    "fit": {
+      "path": "fit.jsonl",
+      "sha256": "460230f622c62581992966256c812b33cad3d905e9b65018f346fc45d6cbbfac"
+    },
+    "selection": {
+      "path": "selection.jsonl",
+      "sha256": "945ea8a4c24c78774c3111bf617c36f889bdfc3f91ac2da87283531a148d9f86"
+    },
+    "calibration": {
+      "path": "calibration.jsonl",
+      "sha256": "8cbee25035a2aab929a7e06b602c18bbc0b9d5b1e261e43dc6340774c29b6c39"
+    },
+    "holdout_inputs": {
+      "path": "holdout_inputs.jsonl",
+      "sha256": "d6752c382186253e6893eaffe813835e3aeaa23f4ff85a80ef3416e2944d87e7"
+    },
+    "holdout_labels": {
+      "path": "holdout_labels.jsonl",
+      "sha256": "a664f7c752259248cfb4920abde19c3c5665cc5ca88e4a4b524fe919b6306f08"
+    }
+  }
+}

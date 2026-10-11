@@ -1,0 +1,8 @@
+{
+  "reason": "Correct JSONL record framing for literal Unicode U+2028/U+0085 in legitimate WCP bodies. No fitted model, features, temperatures, thresholds or saved predictions changed.",
+  "reporting_runner_sha256": "ff48e8ceda4992fa09839fcdaccbf90e09e1c54c539245694e65fb99faf23a13",
+  "saved_predictions_sha256": "b8595e2d830c8b90078138b34e0277da97853a85c1c52ef6d1cc0c00c103865f",
+  "frozen_training_runner_sha256": "28f9fcdc392e4192e830e86c176a5803d8f7c0ce870e47008d946d33b4637152",
+  "previous_reporting_runner_sha256": "cef064d0f675a4a6f346a7a4dc3b21eef7f097cced740e54370ef462e12cebe5",
+  "additional_reason": "Correct bootstrap callback score indexing to the same resampled row indices as errors; fitted models and saved predictions unchanged."
+}

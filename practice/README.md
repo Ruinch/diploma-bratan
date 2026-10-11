@@ -2,9 +2,19 @@
 
 The completed experiment is **ModSec-WP**, followed by an external **ATRDF dataset 3** test. HttpParamsDataset is an earlier pilot. The observation prototype and historical v2 audit are under `practice/shadow/` and `practice/v2/`.
 
+## Completed five-class source-label experiment
+
+[exploratory/README.md](exploratory/README.md) records a completed matched comparison on 25,425 unique requests: boosted trees, compact MAP and its full-covariance Laplace Bayesian version, each with seeds 17/42/73. Only method, URL and body enter the shared fit-only TF-IDF/SVD/L2 representation. All three artifacts are saved in `artifacts/source_exploratory_seed*.joblib`; seed 17 was prespecified for demonstration. Reports, calibration/risk plots, external probes, provenance hashes and the local HTTP/audit benchmark are included.
+
+This is retrospective evidence with publisher/oracle labels, **zero independent project human reviews**, and no new sealed final test. Bayesian holdout macro-F1 is 0.796–0.825, four-app stress macro-F1 0.337–0.371. Bayesian MI ranks errors worse than maximum probability on the identical Bayesian predictions. Local p95 is 12.11 ms versus MAP 11.46 ms, measured with reporting work also running on the host. It cannot unlock blocking or replace the prospective data gate below.
+
+```powershell
+.venv/Scripts/python.exe -m practice.exploratory.verify_release
+```
+
 ## Prospective experiment aligned with the thesis topic
 
-The future primary labels are exactly `normal`, `sqli`, `xss`, `command_injection`, `path_traversal`. Generic RCE and File Inclusion are not aliases. This preparation is **not a new trained scientific result**.
+The future independently reviewed primary labels are exactly `normal`, `sqli`, `xss`, `command_injection`, `path_traversal`. Generic RCE and File Inclusion are not aliases. Its preparation snapshot concerns the prospective human-reviewed experiment; the completed source-label comparison above is separate.
 
 - [sources/README.md](sources/README.md): verified original SR-BH2020 (2020; 287,386 source-label candidates after exact duplicate/conflict filtering; no XSS tag) and seven WAF Comparison Project browser-visit collections (2024; 7,322 unique inputs). Source labels remain provisional. Seven visit collections are not seven independent data generators.
 - [lab/README.md](lab/README.md): actual fresh collection on 2026-10-11 from DVWA, PyGoat, Juice Shop and DVGA. 123 requests / 120 unique inputs; generator intent gives normal 84, SQLi 17, XSS 6, command injection 9, traversal 4. Responses and oracle evidence remain private and separate. These are small development seeds, not deployment traffic or sealed final data.

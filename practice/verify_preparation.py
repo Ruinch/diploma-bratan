@@ -31,7 +31,8 @@ def main() -> None:
     parser.add_argument("--with-local-data", action="store_true", help="Also hash ignored source files and blind queues on this machine")
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    if manifest["training_ready"] is not False or manifest["new_scientific_training_performed"] is not False:
+    if (manifest["training_ready"] is not False
+            or manifest["prospective_independently_reviewed_training_performed"] is not False):
         raise ValueError("This preparation snapshot cannot certify a trained release")
     count = check(manifest["tracked_file_sha256"])
     raw_count = check(manifest["private_local_file_sha256"]) if args.with_local_data else 0

@@ -1,0 +1,28 @@
+{
+  "data_dir": "C:\\Users\\Chach\\Documents\\GitHub\\diploma-bratan\\practice\\derived\\exploratory\\source_roles",
+  "file_sha256": {
+    "fit.jsonl": "460230f622c62581992966256c812b33cad3d905e9b65018f346fc45d6cbbfac",
+    "selection.jsonl": "945ea8a4c24c78774c3111bf617c36f889bdfc3f91ac2da87283531a148d9f86",
+    "calibration.jsonl": "8cbee25035a2aab929a7e06b602c18bbc0b9d5b1e261e43dc6340774c29b6c39",
+    "holdout_inputs.jsonl": "d6752c382186253e6893eaffe813835e3aeaa23f4ff85a80ef3416e2944d87e7",
+    "holdout_labels.jsonl": "a664f7c752259248cfb4920abde19c3c5665cc5ca88e4a4b524fe919b6306f08",
+    "prepare_report.json": "28b3862daac14617cafa419d082af649fe25a5561f6971db761811e81791d5e5"
+  },
+  "protocol_sha256": "72121e5b6834b0270bf4c6dea9e30674e10ec263948da31e45449d6b75aec452",
+  "code_sha256": {
+    "practice/exploratory/run.py": "28f9fcdc392e4192e830e86c176a5803d8f7c0ce870e47008d946d33b4637152",
+    "practice/exploratory/prepare.py": "be7692385b3669e35c051264c5f36224f92d6e369dee484652297f8164223302",
+    "practice/exploratory/control.py": "52433b69bbc7bf9393221020bcb1475db24bd7e549715897839618fd0b467f19",
+    "practice/research/comparison.py": "4a53158c45c66ac7e7c50eee47a2772385900543589a38b4c7afc27ea7721454",
+    "practice/research/bayesian_softmax.py": "f0c681ed978cc2430a61b0e07112d6c369ea252dd0b70f74fed26289ac7a2d9d",
+    "practice/research/measures.py": "3863f329f94d597a1b41f4998b850b30d0b51534958cdec2510cd9add131e4c4"
+  },
+  "independent_human_review_count": 0,
+  "fresh_sealed_final": false,
+  "role_counts": {
+    "fit": 12570,
+    "selection": 5270,
+    "calibration": 3665,
+    "holdout_inputs": 3920
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "timestamp_utc": "2026-10-11T18:05:55.692283+00:00",
+  "status": "exploratory_latency_measurement_not_detection_validation",
+  "model_sha256": "a453f5535315413b61883b998b8df7d4dd8ae881f2bff38b2cab83cc53fab6ee",
+  "runtime_sha256": "f4cb3b7aac3c0c7dac91404b09642a8d91f26ed2e1a80ecc2083de17bcaa5ef1",
+  "label_status": "source_label_exploratory",
+  "blocking_enabled": false,
+  "request_fields": [
+    "body",
+    "method",
+    "url"
+  ],
+  "classes": [
+    "command_injection",
+    "normal",
+    "path_traversal",
+    "sqli",
+    "xss"
+  ],
+  "warmup_requests_per_head": 10,
+  "repeats": 3,
+  "workload_rows": 120,
+  "scope": "client request JSON encoding; persistent loopback HTTP; server JSON decode/validation; TF-IDF/SVD/L2; exactly one selected head; calibration/referral; response JSON encoding; synchronous append-and-flush audit write to OS cache; client response read/decode",
+  "excludes": [
+    "model loading and server startup",
+    "queue file reading",
+    "cold start",
+    "external network",
+    "concurrent HTTP traffic and queuing under load",
+    "fsync/power-loss durability"
+  ],
+  "order": "per-request shuffled head order with fixed seed 901; separate audit journals, same handler and model",
+  "latency": {
+    "deterministic": {
+      "count": 360,
+      "p50_ms": 8.39285,
+      "p95_ms": 11.457105000000002,
+      "p99_ms": 13.718660000000003
+    },
+    "bayesian": {
+      "count": 360,
+      "p50_ms": 8.536,
+      "p95_ms": 12.10711,
+      "p99_ms": 13.828041000000008
+    }
+  },
+  "bayesian_over_deterministic": {
+    "p50_ms": 1.0170561847286679,
+    "p95_ms": 1.0567337909532992,
+    "p99_ms": 1.0079731548124966
+  },
+  "workload": {
+    "queue_sha256": "65505da63aed18e5ac905c901434ec8b7c58f09d3d96b75bc3f65ef956cb026e",
+    "input_nonempty_rows": 120,
+    "supported_rows_measured": 120,
+    "invalid_rows": 0,
+    "invalid_reasons": {},
+    "max_requests": 120,
+    "selection": "first supported queue rows up to max_requests; no labels are read"
+  },
+  "model_path": "C:\\Users\\Chach\\Documents\\GitHub\\diploma-bratan\\practice\\exploratory\\runs\\source_run_002\\model_seed_17.joblib",
+  "execution_context": "Source-comparison bootstrap reporting was running on the same host during the benchmark. This is a local exploratory measurement, not an isolated deployment benchmark.",
+  "benchmark_environment": {
+    "python": "3.13.15",
+    "numpy": "2.5.4",
+    "os": "Windows-10-10.0.19045-SP0",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "logical_cpu_count": 16,
+    "thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  }
+}

@@ -3,9 +3,11 @@ import unittest
 import json
 from pathlib import Path
 import tempfile
+from unittest.mock import patch
 
 import numpy as np
 from scipy.optimize._numdiff import approx_derivative
+from scipy.optimize import OptimizeResult
 
 from practice.research.bayesian_softmax import (
     MatchedSoftmax, augmented, full_hessian, objective_gradient, prior_vector,
@@ -61,6 +63,35 @@ class SoftmaxChecks(unittest.TestCase):
         self.assertEqual(model.fit_diagnostics_["likelihood"], "generalized_power_likelihood")
         with self.assertRaises(ValueError):
             MatchedSoftmax(intercept_alpha=0).fit(self.x, self.y)
+
+    def test_relative_objective_stop_is_polished_without_relaxing_gradient_gate(self):
+        reference = MatchedSoftmax(.7, 1.3).fit(self.x, self.y)
+        theta = reference.weights_.ravel().copy()
+        theta[0] += 2e-4
+        args = (self.xa, self.y, np.ones(len(self.y)), reference.prior_, 3)
+        before_objective, before_gradient = objective_gradient(theta, *args)
+        self.assertGreater(np.max(np.abs(before_gradient)), 1e-4)
+        stop = OptimizeResult(x=theta, fun=before_objective, jac=before_gradient,
+                              nit=35, success=True,
+                              message="CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH")
+        with patch("practice.research.bayesian_softmax.minimize", return_value=stop):
+            polished = MatchedSoftmax(.7, 1.3).fit(self.x, self.y)
+        final = polished.weights_.ravel()
+        objective, gradient = objective_gradient(final, *args)
+        self.assertLessEqual(np.max(np.abs(gradient)), 1e-4)
+        self.assertLessEqual(objective, before_objective + 1e-12)
+        self.assertGreater(polished.fit_diagnostics_["newton_refinements"], 0)
+        self.assertGreater(polished.fit_diagnostics_["lbfgs_gradient_inf_norm"], 1e-4)
+        self.assertEqual(polished.fit_diagnostics_["objective"], objective)
+        finite_hessian = approx_derivative(lambda value: objective_gradient(value, *args)[1], final)
+        np.testing.assert_allclose(polished.precision_, finite_hessian, rtol=1e-6, atol=1e-7)
+        # Hitting an unsuccessful iteration/line-search limit is still a hard
+        # failure; Newton polish is not a way to disguise failed optimisation.
+        stop.success = False
+        stop.message = "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        with patch("practice.research.bayesian_softmax.minimize", return_value=stop):
+            with self.assertRaisesRegex(RuntimeError, "MAP failed convergence"):
+                MatchedSoftmax(.7, 1.3).fit(self.x, self.y)
 
 
 class MeasureChecks(unittest.TestCase):

@@ -1,0 +1,42 @@
+{
+  "protocol_version": "exploratory-source-labelled-1",
+  "status": "retrospective_preparation_before_exploratory_fit",
+  "authorization": "User asks the assistant to complete model training; publisher and application-oracle labels may support a clearly identified exploratory comparison, never two independent humans or a fresh final-test claim.",
+  "primary_classes": ["normal", "sqli", "xss", "command_injection", "path_traversal"],
+  "model_fields": ["method", "url", "body"],
+  "sources": {
+    "srbh2020": "Only strict single-label nonconflicting candidate rows mapped from Normal, CAPEC-66 SQL Injection, CAPEC-88 OS Command Injection and CAPEC-126 Path Traversal. Never map CAPEC-248 generic command or CAPEC-242 code injection.",
+    "modsec_wp": "Only previously request-aggregated normal, sqli and xss. Generic rce and fileinclusion-ldf are outside this exact five-class experiment. All earlier final labels were already opened."
+  },
+  "split_seed": "exploratory-retrospective-groups-v1-20261011",
+  "grouping": {
+    "components": "Connected components of canonical exact visible inputs, normalized method/path/query/body structural fingerprints and globally shared active payload skeletons. Preserve each ModSec-WP legacy coarse endpoint family intact.",
+    "normalization": "Up to three URL decoding passes; case folding; replace numbers, arbitrary identifiers and markers; preserve fixed SQL, XSS, OS-command and path grammar vocabulary and punctuation. Query and form pair order is ignored.",
+    "label_blind": "Grouping never reads labels or model predictions. Labels only determine prespecified sampling quotas and coverage diagnostics.",
+    "pending_annotation_exclusion": "Exclude all 284 first-round blind inputs and their connected components before fitting. No annotation answer or annotation journal is read.",
+    "lineage_status": "Conservative structural heuristic only; no claim of independently verified generator/session lineages. Unknown collection/session relationships may remain.",
+    "roles": {"fit": 0.5, "selection": 0.2, "calibration": 0.15, "diagnostic_holdout": 0.15},
+    "assignment": "One fixed SHA256(seed, component) fractional draw; no repeated split search after observing quality. Preserve component assignment even when within-component prespecified subsampling removes rows."
+  },
+  "sampling": {
+    "max_unique_per_class": {"normal": 6000, "sqli": 10000, "xss": 2000, "command_injection": 4000, "path_traversal": 7000},
+    "max_unique_per_component_per_class": 150,
+    "order": "Lexicographically sorted canonical request SHA256; selection is independent of model outcome. Quotas bound compute, do not reproduce natural traffic prevalence.",
+    "max_total": 29000
+  },
+  "fit_contract": "Every model uses the exact same fit-only char TF-IDF 2-5 grams/min_df 2/max_features 50000 -> SVD32 -> L2 representation; boosted trees, matched multinomial MAP and proper full-covariance Gaussian Laplace posterior from practice.research.comparison. Development coverage must include every class; missing classes are reported without weakening prospective gates.",
+  "evaluation_contract": "Freeze all model seeds, posterior draws, temperatures and referral thresholds before diagnostic holdout predictions; persist predictions before parsing holdout labels. This is historical diagnostic evidence, not untouched final application transfer. Fresh lab application probes remain a separate source/oracle-labelled exploratory check with disclosed small support.",
+  "independent_human_reviewers": 0,
+  "prospective_gate": "practice/research/run.py remains unchanged and still requires the frozen independently reviewed prospective release.",
+  "limitations": [
+    "Publisher labels are not independent human review in this project; independently reviewed examples equal zero.",
+    "Historical sources were collected in 2020/2024 and inspected during preparation. The diagnostic holdout is retrospective, never a fresh final test.",
+    "XSS is exclusive to ModSec-WP; Command Injection and Path Traversal are exclusive to SR-BH2020. Normal and SQLi are included from both sources, but source-class confounding remains.",
+    "Legacy ModSec-WP XSS and SQLi families are highly concentrated. Preserving groups and excluding blind-review components can leave small class support or prevent fitting; no family is fragmented to hide this.",
+    "Structural connected components overgroup some unrelated requests and may miss undocumented cross-session generator relations. A lack of exact/group intersections does not establish semantic independence.",
+    "Class quotas and component caps alter prevalence. Scores do not estimate live deployment accuracy or incident rate.",
+    "Bayesian MI is an approximation-dependent parameter uncertainty score, not a calibrated probability that the prediction is wrong.",
+    "No result from this exploratory experiment can unlock automatic blocking or replace two-person annotation and a sealed fresh application final test."
+  ],
+  "blocking_enabled": false
+}

@@ -1,0 +1,219 @@
+{
+  "status": "source_label_exploratory_fit_complete",
+  "artifacts": {
+    "17": {
+      "path": "model_seed_17.joblib",
+      "sha256": "a453f5535315413b61883b998b8df7d4dd8ae881f2bff38b2cab83cc53fab6ee",
+      "bytes": 8949144
+    },
+    "42": {
+      "path": "model_seed_42.joblib",
+      "sha256": "d52fd41e0c8ba0abb29a934d80c06c106e2d06d83ce81b8dae10a13865e45347",
+      "bytes": 8942394
+    },
+    "73": {
+      "path": "model_seed_73.joblib",
+      "sha256": "1eea281e4900af2ed490f756a939881a78e888422ecec07a76d65eb76a1ac680",
+      "bytes": 8953592
+    }
+  },
+  "data_lock_sha256": "fa965895d5571632aed6b9ade24d830c24713327032f3d2699652d9e530029a3",
+  "selection": {
+    "17": {
+      "compact_map_nll": 0.2631777665933679,
+      "compact_prior_precision": 0.1,
+      "strong_nll": 0.15873291156730307,
+      "strong_max_leaf_nodes": 15,
+      "posterior_draws": 128,
+      "mc_seed": 907,
+      "shared_representation": "fit-only char TF-IDF -> SVD -> L2 normalisation",
+      "strong_model": "histogram gradient boosted trees on the SAME compact feature matrix",
+      "calibration_temperatures": {
+        "strong": 1.1773186830563207,
+        "deterministic": 0.95531999302298,
+        "bayesian": 0.9327164928824598
+      },
+      "referral_thresholds": {
+        "strong:max_probability_raw": 0.05437315973857171,
+        "strong:max_probability_calibrated": 0.08442436984602242,
+        "deterministic:max_probability_raw": 0.2638018494471538,
+        "deterministic:max_probability_calibrated": 0.25204150903025146,
+        "bayesian:max_probability_raw": 0.2682073472864517,
+        "bayesian:max_probability_calibrated": 0.24995979013112057,
+        "bayesian:mutual_information": 0.006921896090696489
+      },
+      "compact_fit": {
+        "objective": 3499.7031767386457,
+        "iterations": 538,
+        "lbfgs_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "lbfgs_gradient_inf_norm": 2.935500178558037e-05,
+        "newton_refinements": 0,
+        "newton_line_search_backtracks": 0,
+        "gradient_inf_norm": 2.935500178558037e-05,
+        "likelihood_weight_sum": 12570.0,
+        "likelihood": "ordinary",
+        "hessian": "full",
+        "parameter_count": 165,
+        "minimum_precision_eigenvalue": 0.0999999999998857
+      },
+      "selection_mc_stability": {
+        "64": {
+          "mean_absolute_probability_change_vs_256": 0.0008158386477800547,
+          "maximum_absolute_probability_change_vs_256": 0.028976198033231038,
+          "mean_absolute_mi_change_vs_256": 0.0008944787775284931
+        },
+        "128": {
+          "mean_absolute_probability_change_vs_256": 0.00044833825377805185,
+          "maximum_absolute_probability_change_vs_256": 0.014772450840503049,
+          "mean_absolute_mi_change_vs_256": 0.0003746939914352383
+        },
+        "256": {
+          "mean_absolute_probability_change_vs_256": 0.0,
+          "maximum_absolute_probability_change_vs_256": 0.0,
+          "mean_absolute_mi_change_vs_256": 0.0
+        }
+      }
+    },
+    "42": {
+      "compact_map_nll": 0.27469076146997773,
+      "compact_prior_precision": 0.1,
+      "strong_nll": 0.16043265803883303,
+      "strong_max_leaf_nodes": 15,
+      "posterior_draws": 128,
+      "mc_seed": 1907,
+      "shared_representation": "fit-only char TF-IDF -> SVD -> L2 normalisation",
+      "strong_model": "histogram gradient boosted trees on the SAME compact feature matrix",
+      "calibration_temperatures": {
+        "strong": 1.1884061610950376,
+        "deterministic": 0.9484073990821883,
+        "bayesian": 0.9247166810809182
+      },
+      "referral_thresholds": {
+        "strong:max_probability_raw": 0.05399703107002218,
+        "strong:max_probability_calibrated": 0.08537431258786132,
+        "deterministic:max_probability_raw": 0.2837960738660985,
+        "deterministic:max_probability_calibrated": 0.26857243500195116,
+        "bayesian:max_probability_raw": 0.2883314356103046,
+        "bayesian:max_probability_calibrated": 0.2673980915142111,
+        "bayesian:mutual_information": 0.00805715196815704
+      },
+      "compact_fit": {
+        "objective": 3644.139151359499,
+        "iterations": 547,
+        "lbfgs_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "lbfgs_gradient_inf_norm": 0.0002753816841181145,
+        "newton_refinements": 1,
+        "newton_line_search_backtracks": 0,
+        "gradient_inf_norm": 2.2219953654811775e-10,
+        "likelihood_weight_sum": 12570.0,
+        "likelihood": "ordinary",
+        "hessian": "full",
+        "parameter_count": 165,
+        "minimum_precision_eigenvalue": 0.09999999999976802
+      },
+      "selection_mc_stability": {
+        "64": {
+          "mean_absolute_probability_change_vs_256": 0.0008018283688241253,
+          "maximum_absolute_probability_change_vs_256": 0.031607376520318864,
+          "mean_absolute_mi_change_vs_256": 0.001003943726449785
+        },
+        "128": {
+          "mean_absolute_probability_change_vs_256": 0.00044836936385276075,
+          "maximum_absolute_probability_change_vs_256": 0.023652357805495905,
+          "mean_absolute_mi_change_vs_256": 0.0005311460569901083
+        },
+        "256": {
+          "mean_absolute_probability_change_vs_256": 0.0,
+          "maximum_absolute_probability_change_vs_256": 0.0,
+          "mean_absolute_mi_change_vs_256": 0.0
+        }
+      }
+    },
+    "73": {
+      "compact_map_nll": 0.2818215410384702,
+      "compact_prior_precision": 0.1,
+      "strong_nll": 0.16386885237272508,
+      "strong_max_leaf_nodes": 15,
+      "posterior_draws": 128,
+      "mc_seed": 2907,
+      "shared_representation": "fit-only char TF-IDF -> SVD -> L2 normalisation",
+      "strong_model": "histogram gradient boosted trees on the SAME compact feature matrix",
+      "calibration_temperatures": {
+        "strong": 1.1342257404827782,
+        "deterministic": 0.9597374196334507,
+        "bayesian": 0.9344081633479467
+      },
+      "referral_thresholds": {
+        "strong:max_probability_raw": 0.059946897163504986,
+        "strong:max_probability_calibrated": 0.08297945405885054,
+        "deterministic:max_probability_raw": 0.2788997034980054,
+        "deterministic:max_probability_calibrated": 0.26856277290303243,
+        "bayesian:max_probability_raw": 0.28561301024371644,
+        "bayesian:max_probability_calibrated": 0.2681369884950603,
+        "bayesian:mutual_information": 0.00761286240460235
+      },
+      "compact_fit": {
+        "objective": 3722.3536667932144,
+        "iterations": 534,
+        "lbfgs_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "lbfgs_gradient_inf_norm": 2.7443356863721124e-05,
+        "newton_refinements": 0,
+        "newton_line_search_backtracks": 0,
+        "gradient_inf_norm": 2.7443356863721124e-05,
+        "likelihood_weight_sum": 12570.0,
+        "likelihood": "ordinary",
+        "hessian": "full",
+        "parameter_count": 165,
+        "minimum_precision_eigenvalue": 0.09999999999969841
+      },
+      "selection_mc_stability": {
+        "64": {
+          "mean_absolute_probability_change_vs_256": 0.0007768513947753814,
+          "maximum_absolute_probability_change_vs_256": 0.028063006821459874,
+          "mean_absolute_mi_change_vs_256": 0.0007427611840359272
+        },
+        "128": {
+          "mean_absolute_probability_change_vs_256": 0.0004096542344524065,
+          "maximum_absolute_probability_change_vs_256": 0.02145644920829501,
+          "mean_absolute_mi_change_vs_256": 0.000492889616487943
+        },
+        "256": {
+          "mean_absolute_probability_change_vs_256": 0.0,
+          "maximum_absolute_probability_change_vs_256": 0.0,
+          "mean_absolute_mi_change_vs_256": 0.0
+        }
+      }
+    }
+  },
+  "fit_seconds": {
+    "17": 25.209458000026643,
+    "42": 25.519758699985687,
+    "73": 25.29422549996525
+  },
+  "protocol_sha256": "72121e5b6834b0270bf4c6dea9e30674e10ec263948da31e45449d6b75aec452",
+  "code_sha256": {
+    "practice/exploratory/run.py": "28f9fcdc392e4192e830e86c176a5803d8f7c0ce870e47008d946d33b4637152",
+    "practice/exploratory/prepare.py": "be7692385b3669e35c051264c5f36224f92d6e369dee484652297f8164223302",
+    "practice/exploratory/control.py": "52433b69bbc7bf9393221020bcb1475db24bd7e549715897839618fd0b467f19",
+    "practice/research/comparison.py": "4a53158c45c66ac7e7c50eee47a2772385900543589a38b4c7afc27ea7721454",
+    "practice/research/bayesian_softmax.py": "f0c681ed978cc2430a61b0e07112d6c369ea252dd0b70f74fed26289ac7a2d9d",
+    "practice/research/measures.py": "3863f329f94d597a1b41f4998b850b30d0b51534958cdec2510cd9add131e4c4"
+  },
+  "scientific_scope": "Retrospective source-label experiment; no independent project ground truth or fresh final.",
+  "environment": {
+    "python": "3.13.15",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "os": "Windows-10-10.0.19045-SP0",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "logical_cpu_count": 16,
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "blocking_enabled": false,
+  "primary_demonstration_seed": 17
+}

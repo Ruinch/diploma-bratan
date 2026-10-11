@@ -1,0 +1,78 @@
+{
+  "status": "retrospective_weak_source_label_probe_not_fresh_final",
+  "source_path": "C:\\Users\\Chach\\Documents\\GitHub\\diploma-bratan\\practice\\derived\\dataset_3_train.json",
+  "source_sha256": "add9846820733535eb6a33df3931769df699d2c3fc9d618a84b16e892b2d0aea",
+  "output_path": "C:\\Users\\Chach\\Documents\\GitHub\\diploma-bratan\\practice\\derived\\exploratory\\atrdf_probe.jsonl",
+  "output_sha256": "6a4cca9692aca3bbbea21fde945c9e329ad4f0d85f48ab7fffc02516ed945a38",
+  "preparation_code_sha256": "f0022d6f8295c8744640821e6c99232baba94ff869e788dca1f12dc5cc0bd8c1",
+  "raw_records": 144500,
+  "raw_source_label_counts": {
+    "Benign": 128384,
+    "XSS": 3335,
+    "LOG4J": 1568,
+    "Log Forging": 1627,
+    "Cookie Injection": 3250,
+    "SQL Injection": 3181,
+    "RCE": 1593,
+    "Directory Traversal": 1562
+  },
+  "invalid_input_records": {},
+  "unique_visible_inputs": 75529,
+  "excluded_conflicting_visible_inputs": 201,
+  "unknown_excluded_without_visible_newline_evidence": 0,
+  "unique_eligible_support": {
+    "normal": 70632,
+    "xss": 3,
+    "log_forging": 1626,
+    "sqli": 2110
+  },
+  "selected_support": {
+    "normal": 6000,
+    "sqli": 2000,
+    "log_forging": 1626,
+    "xss": 3
+  },
+  "sample_caps_fixed_before_predictions": {
+    "normal": 6000,
+    "sqli": 2000,
+    "xss": null,
+    "log_forging": null
+  },
+  "sampling": "Within each source-label stratum choose smallest canonical request SHA256; uniform deterministic hash subsample. This changes class proportions; no population-weighted claim.",
+  "model_input_fields": [
+    "method",
+    "url",
+    "body"
+  ],
+  "label_mapping": {
+    "Benign": "normal",
+    "SQL Injection": "sqli",
+    "XSS": "xss",
+    "Log Forging": "log_forging"
+  },
+  "excluded_source_labels": [
+    "Cookie Injection",
+    "Directory Traversal",
+    "LOG4J",
+    "RCE"
+  ],
+  "human_review_count": 0,
+  "fresh_final": false,
+  "previously_opened": true,
+  "model_predictions_used": false,
+  "structural_group_count_by_label": {
+    "log_forging": 1,
+    "normal": 1906,
+    "sqli": 2,
+    "xss": 2
+  },
+  "limitations": [
+    "ATRDF3 was already inspected in historical experiments; this is a retrospective stress probe.",
+    "Source labels and newline visibility are not independent human ground truth.",
+    "Original RCE is excluded; it does not imply OS Command Injection.",
+    "Normal/SQLi/XSS subset does not test all five trained classes; rare XSS and one Log Forging family limit inference.",
+    "Heuristic endpoint groups are not certified collection/generator independence.",
+    "Unknown-vs-known scores may measure source/endpoint differences; show known-attack-only control.",
+    "Headers and responses are ignored, including source attacks visible only there."
+  ]
+}
