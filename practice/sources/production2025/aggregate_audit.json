@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "status": "acquired_audited_source_candidates_only",
+  "source": "Zenodo 17178461 / production ModSecurity July-August 2025",
+  "archive": {
+    "size": 29524147,
+    "sha256": "3c4c976f58cd2da61a543a237ede770529ceee59cdb09295a5998d420a8b30b8",
+    "md5": "95b7a8237abc163d8ca31e49f7318efd"
+  },
+  "license": "CC-BY-4.0 per official Zenodo metadata",
+  "paper_claim_raw_records": 147205,
+  "raw_complete_records": 151845,
+  "paper_claim_count_matches": false,
+  "paper_count_discrepancy_policy": "Do not force the source count. Record actual complete A/Z transactions and the external reported count separately; discrepancy needs source clarification.",
+  "valid_visible_input_records": 151845,
+  "invalid_input_records": 0,
+  "unique_transaction_ids_with_valid_inputs": 151845,
+  "transaction_id_input_conflicts": 0,
+  "repeated_same_transaction_input_records": 0,
+  "unique_method_url_body": 25877,
+  "duplicate_visible_rows_beyond_first": 125968,
+  "raw_source_category_signatures": {
+    "other_or_untagged": 143452,
+    "command_injection": 2445,
+    "mixed_source_categories": 1187,
+    "path_traversal": 475,
+    "sqli": 4054,
+    "xss": 232
+  },
+  "unique_eligibility_status": {
+    "other_or_untagged": 21747,
+    "evidence_only_in_omitted_fields": 765,
+    "source_candidate_conflict": 11,
+    "mixed_source_categories": 650,
+    "input_or_capture_needs_audit": 517,
+    "candidate_command_injection": 244,
+    "candidate_xss": 123,
+    "matched_location_not_established": 426,
+    "candidate_sqli": 1296,
+    "candidate_path_traversal": 98
+  },
+  "primary_source_candidates_request_observable": {
+    "sqli": 1296,
+    "xss": 123,
+    "command_injection": 244,
+    "path_traversal": 98
+  },
+  "normal_candidates": 0,
+  "source_candidate_conflicting_unique_inputs": 11,
+  "source_tag_set_conflicting_unique_inputs": 923,
+  "conflict_source_category_support": {
+    "other_or_untagged": 9,
+    "sqli": 8,
+    "command_injection": 1,
+    "mixed_source_categories": 3,
+    "path_traversal": 2,
+    "xss": 5
+  },
+  "matched_variable_root_counts": {
+    "REQUEST_FILENAME": 51407,
+    "REQUEST_HEADERS": 72735,
+    "TX": 22715,
+    "REQUEST_COOKIES": 845,
+    "ARGS": 13655,
+    "REQUEST_URI_RAW": 902,
+    "REQUEST_URI": 1758,
+    "ARGS_NAMES": 765,
+    "REQUEST_BODY": 347,
+    "FILES": 147,
+    "REQUEST_COOKIES_NAMES": 76,
+    "XML": 249,
+    "MULTIPART_PART_HEADERS": 2,
+    "ARGS_GET": 2
+  },
+  "source_tag_counts": {
+    "OWASP_CRS": 92200,
+    "OWASP_CRS/WEB_ATTACK/PHP_INJECTION": 1824,
+    "OWASP_TOP_10/A1": 12420,
+    "application-multi": 102353,
+    "attack-injection-php": 1832,
+    "language-php": 1853,
+    "platform-multi": 99920,
+    "OWASP_CRS/PROTOCOL_VIOLATION/INVALID_HREQ": 7193,
+    "attack-protocol": 48388,
+    "language-multi": 98202,
+    "OWASP_CRS/WEB_ATTACK/FILE_INJECTION": 51689,
+    "OWASP_TOP_10/A4": 51689,
+    "PCI/6.5.4": 51689,
+    "WASCTC/WASC-33": 51689,
+    "attack-lfi": 52185,
+    "OWASP_CRS/POLICY/HEADER_RESTRICTED": 14522,
+    "OWASP_TOP_10/A7": 27726,
+    "PCI/12.1": 17622,
+    "WASCTC/WASC-15": 22798,
+    "WASCTC/WASC-21": 20022,
+    "OWASP_CRS/WEB_ATTACK/COMMAND_INJECTION": 3350,
+    "PCI/6.5.2": 7546,
+    "WASCTC/WASC-31": 3423,
+    "attack-rce": 3434,
+    "language-shell": 3356,
+    "platform-unix": 3203,
+    "OWASP_AppSensor/EE2": 3178,
+    "OWASP_CRS/PROTOCOL_VIOLATION/CONTENT_TYPE": 498,
+    "WASCTC/WASC-20": 3178,
+    "capec/1000/255/153": 171,
+    "paranoia-level/1": 905,
+    "OWASP_CRS/POLICY/CONTENT_TYPE_NOT_ALLOWED": 2677,
+    "OWASP_CRS/PROTOCOL_VIOLATION/IP_HOST": 5418,
+    "PCI/6.5.10": 13398,
+    "OWASP_CRS/POLICY/EXT_RESTRICTED": 8193,
+    "OWASP_CRS/AUTOMATION/SECURITY_SCANNER": 376,
+    "attack-reputation-scanner": 376,
+    "OWASP_CRS/WEB_ATTACK/DIR_TRAVERSAL": 1021,
+    "OWASP_CRS/WEB_ATTACK/RFI": 82,
+    "attack-rfi": 82,
+    "OWASP_CRS/PROTOCOL_VIOLATION/CONTENT_TYPE_CHARSET": 3,
+    "CAPEC-272": 304,
+    "OWASP_AppSensor/CIE1": 4312,
+    "OWASP_CRS/WEB_ATTACK/SQL_INJECTION": 4336,
+    "WASCTC/WASC-19": 4336,
+    "attack-sqli": 4338,
+    "OWASP_AppSensor/RE1": 148,
+    "OWASP_CRS/POLICY/METHOD_NOT_ALLOWED": 148,
+    "OWASP_TOP_10/A6": 148,
+    "attack-generic": 148,
+    "CAPEC-242": 222,
+    "OWASP_AppSensor/IE1": 232,
+    "OWASP_CRS/WEB_ATTACK/XSS": 243,
+    "OWASP_TOP_10/A3": 238,
+    "WASCTC/WASC-22": 242,
+    "WASCTC/WASC-8": 242,
+    "attack-xss": 278,
+    "OWASP_CRS/WEB_ATTACK/HEADER_INJECTION": 18,
+    "OWASP_CRS/PROTOCOL_VIOLATION/EVASION": 259,
+    "platform-windows": 219,
+    "CAPEC-63": 5,
+    "OWASP_CRS/WEB_ATTACK/RESPONSE_SPLITTING": 6,
+    "OWASP_CRS/PROTOCOL_VIOLATION/INVALID_REQ": 13,
+    "OWASP_CRS/WEB_ATTACK/JAVA_INJECTION": 103,
+    "language-java": 103,
+    "OWASP_CRS/WEB_ATTACK/NODEJS_INJECTION": 8,
+    "attack-injection-nodejs": 8,
+    "language-javascript": 13,
+    "CAPEC-61": 2,
+    "OWASP_CRS/WEB_ATTACK/SESSION_FIXATION": 2,
+    "WASCTC/WASC-37": 2,
+    "attack-fixation": 2,
+    "attack-deprecated-header": 2,
+    "capec/272/220": 2,
+    "OWASP_CRS/PROTOCOL_VIOLATION/EMPTY_HEADER_UA": 2,
+    "OWASP_CRS/PROTOCOL_VIOLATION/MISSING_HEADER_HOST": 1
+  },
+  "rule_id_counts": {
+    "933150": 835,
+    "920210": 6902,
+    "930130": 50529,
+    "920450": 14522,
+    "444444": 49432,
+    "932150": 2289,
+    "920470": 499,
+    "921421": 171,
+    "920420": 2677,
+    "920350": 5418,
+    "920440": 8193,
+    "913100": 376,
+    "920600": 638,
+    "930120": 1162,
+    "930100": 993,
+    "930110": 840,
+    "931100": 82,
+    "920340": 10297,
+    "920480": 3,
+    "933120": 141,
+    "933140": 184,
+    "932130": 1561,
+    "920170": 287,
+    "942100": 4250,
+    "911100": 148,
+    "941110": 88,
+    "932160": 804,
+    "933100": 279,
+    "941180": 27,
+    "942270": 43,
+    "932105": 128,
+    "933160": 453,
+    "921150": 19,
+    "934100": 16,
+    "200002": 25,
+    "933110": 143,
+    "941120": 103,
+    "920240": 76,
+    "932115": 245,
+    "942190": 216,
+    "942140": 31,
+    "920220": 42,
+    "942160": 1744,
+    "941170": 20,
+    "941370": 5,
+    "921130": 6,
+    "920100": 9,
+    "933210": 7,
+    "933170": 11,
+    "942360": 2290,
+    "932170": 19,
+    "920180": 4,
+    "944100": 72,
+    "944110": 78,
+    "944130": 117,
+    "942280": 213,
+    "941130": 43,
+    "933180": 6,
+    "941140": 15,
+    "920120": 4,
+    "942170": 34,
+    "944120": 4,
+    "920270": 141,
+    "933200": 2,
+    "933130": 9,
+    "942350": 26,
+    "943120": 2,
+    "922120": 2,
+    "942230": 9,
+    "941190": 6,
+    "941210": 8,
+    "942240": 80,
+    "942500": 4,
+    "941250": 2,
+    "921120": 2,
+    "921160": 2,
+    "932140": 1,
+    "920330": 2,
+    "942320": 2,
+    "920280": 1
+  },
+  "raw_input_or_capture_flags": {
+    "unsupported_request_target": 689,
+    "body_length_mismatch": 1848,
+    "traversal_syntax_not_retained_in_visible_input": 206,
+    "body_not_captured": 1727
+  },
+  "raw_privacy_flags": {
+    "credentials_or_session_headers_in_raw_archive": 5879,
+    "sensitive_query_key": 102,
+    "email_like_visible_value": 2,
+    "sensitive_body_key": 280
+  },
+  "unique_visible_input_privacy_flags": {
+    "credentials_or_session_headers_in_raw_archive": 3091,
+    "sensitive_query_key": 52,
+    "email_like_visible_value": 2,
+    "sensitive_body_key": 216
+  },
+  "raw_methods": {
+    "GET": 135713,
+    "POST": 15456,
+    "HEAD": 516,
+    "CONNECT": 7,
+    "PROPFIND": 73,
+    "OPTIONS": 12,
+    "ROAJ": 1,
+    "PUT": 49,
+    "PATCH": 6,
+    "DELETE": 12
+  },
+  "raw_target_forms": {
+    "origin": 151845
+  },
+  "encoding_counts": {
+    "request:utf-8": 151845,
+    "body:utf-8": 151845
+  },
+  "member_count": 30,
+  "members": [
+    {
+      "member": "01-Aug-2025/modsec_audit.anon.log",
+      "size": 15700182,
+      "sha256": "e9edee99a0ba06e2870793a5e901c67e23572004a295ca61d0a1af3ee70b8168",
+      "complete_records": 6063
+    },
+    {
+      "member": "02-Aug-2025/modsec_audit.anon.log",
+      "size": 14011797,
+      "sha256": "e265a0753adbfd82b44c408e6fae7eeb0b0b634647513c9dfb619afb13dbce0b",
+      "complete_records": 6053
+    },
+    {
+      "member": "03-Aug-2025/modsec_audit.anon.log",
+      "size": 13688518,
+      "sha256": "d249804b48d4e317d553d609a16bff00db0e0399277b0f0e32608b97fbba73d7",
+      "complete_records": 4931
+    },
+    {
+      "member": "04-Aug-2025/modsec_audit.anon.log",
+      "size": 19051086,
+      "sha256": "b90ff25089610f3b4bdcc716b38c28d2682a87328fffe48e7c5f046050656071",
+      "complete_records": 8796
+    },
+    {
+      "member": "05-Aug-2025/modsec_audit.anon.log",
+      "size": 12284012,
+      "sha256": "232d44048cfe1deafa21e7b6da586b011b2f10e0e48dcabe69d37162014e9ce5",
+      "complete_records": 5489
+    },
+    {
+      "member": "06-Aug-2025/modsec_audit.anon.log",
+      "size": 9655572,
+      "sha256": "1834d6b2cbcf7f0caa9a02793ad72eb22740614096d2474bdc1f17ea4544209a",
+      "complete_records": 3686
+    },
+    {
+      "member": "07-Aug-2025/modsec_audit.anon.log",
+      "size": 5207452,
+      "sha256": "30063af45ee0892d0f3d08b8a6de1bd8e7054cccc79714f97391b744e5715f64",
+      "complete_records": 2093
+    },
+    {
+      "member": "08-Aug-2025/modsec_audit.anon.log",
+      "size": 6966788,
+      "sha256": "acd427e2eacd76b39713dab4485534dad08fd8a6de81fcdfb458439ad1c89320",
+      "complete_records": 2687
+    },
+    {
+      "member": "09-Aug-2025/modsec_audit.anon.log",
+      "size": 9334725,
+      "sha256": "65f9f592a65d719028b8d8d9c1ae8d2e0c41f0a9dd7c5167a908a1742a3e7aaa",
+      "complete_records": 3426
+    },
+    {
+      "member": "10-Aug-2025/modsec_audit.anon.log",
+      "size": 18915840,
+      "sha256": "d091a3332d6f1ebb7703a577cd6ac022fd94586fde43665eb162e37f87941958",
+      "complete_records": 7785
+    },
+    {
+      "member": "11-Aug-2025/modsec_audit.anon.log",
+      "size": 8923257,
+      "sha256": "e429cada2b44aea7da627d9e7b9faa2fa0590ed48711753822fd78ec9f6d642a",
+      "complete_records": 3409
+    },
+    {
+      "member": "12-Aug-2025/modsec_audit.anon.log",
+      "size": 6696690,
+      "sha256": "01010a1bfabbd7b75fee039760ac6005f498e40801efa3481f7e3140dfc66a3a",
+      "complete_records": 2621
+    },
+    {
+      "member": "13-Aug-2025/modsec_audit.anon.log",
+      "size": 14787975,
+      "sha256": "251818f8ca475e21307cf748398df7b349075a8933001a4f35722e8fb83b91ab",
+      "complete_records": 5123
+    },
+    {
+      "member": "14-Aug-2025/modsec_audit.anon.log",
+      "size": 25280186,
+      "sha256": "3fb551068ea6bf343dedc5e9d0c0d7908735154933d2c9b2d83af88217bdc9df",
+      "complete_records": 12389
+    },
+    {
+      "member": "15-Aug-2025/modsec_audit.anon.log",
+      "size": 29819162,
+      "sha256": "8bc6ae7e900270c68e70a9158ebd76cfd345063be7b0bedd83b0b4b0bf7d5f35",
+      "complete_records": 15603
+    },
+    {
+      "member": "16-Aug-2025/modsec_audit.anon.log",
+      "size": 28610507,
+      "sha256": "03301927a82403e5400af4f22e5a614bbec32c1e23b80eb98643ecd0bb0c90e1",
+      "complete_records": 9277
+    },
+    {
+      "member": "17-Aug-2025/modsec_audit.anon.log",
+      "size": 16854779,
+      "sha256": "9bea3219dcd9f39985122cdbdb4545c98d0c94fb9f5bcf36fe2056a9be072bf2",
+      "complete_records": 4569
+    },
+    {
+      "member": "18-Aug-2025/modsec_audit.anon.log",
+      "size": 9562224,
+      "sha256": "ea0bc64e0b39cbde66186460aa9197ba773233cce2ce0674687674968fcc90e7",
+      "complete_records": 3477
+    },
+    {
+      "member": "19-Aug-2025/modsec_audit.anon.log",
+      "size": 10998728,
+      "sha256": "ef5a960ca07f6f6a91fcd8e47bac82f179818026ae04a61866be9f15c16819b8",
+      "complete_records": 4063
+    },
+    {
+      "member": "20-Aug-2025/modsec_audit.anon.log",
+      "size": 7756179,
+      "sha256": "72647cec73408ef3ec0c2845fc361f758337961a78bb85c7fd64fdfb2065d999",
+      "complete_records": 2960
+    },
+    {
+      "member": "21-Aug-2025/modsec_audit.anon.log",
+      "size": 7856891,
+      "sha256": "3600baddfdee7e746fa7f06a9758fa99d630e0743b2e2e8418dad8fac0526dae",
+      "complete_records": 2893
+    },
+    {
+      "member": "22-Aug-2025/modsec_audit.anon.log",
+      "size": 7650484,
+      "sha256": "7acba81f46dd8285908af71e58306ce1d6db3278d86111881e9f0fced5ae89f8",
+      "complete_records": 2753
+    },
+    {
+      "member": "23-Aug-2025/modsec_audit.anon.log",
+      "size": 10238170,
+      "sha256": "c9069bda57b9bd59ad9a4b91ef0519dd44347d5ccf253baebb699bea3aa8f255",
+      "complete_records": 3825
+    },
+    {
+      "member": "24-Aug-2025/modsec_audit.anon.log",
+      "size": 9168597,
+      "sha256": "10db8569419b15a19a79be9b4109eea83e21817bb8611212217bed212bf2f962",
+      "complete_records": 3425
+    },
+    {
+      "member": "25-Aug-2025/modsec_audit.anon.log",
+      "size": 9567254,
+      "sha256": "b0ac7beacb2ae921f615805871c83ec658bea9bf05197d4d3b2fe4029fcec020",
+      "complete_records": 3862
+    },
+    {
+      "member": "27-Jul-2025/modsec_audit.anon.log",
+      "size": 7879784,
+      "sha256": "22424a36f73115a0dd6b06aa7a55aabd4959508a21761343db2dc24e5bba64ac",
+      "complete_records": 3074
+    },
+    {
+      "member": "28-Jul-2025/modsec_audit.anon.log",
+      "size": 34162911,
+      "sha256": "c6986082519713f0f34f3c7564aeb8d406d5d0a27422781cb64fed40bde5ee8f",
+      "complete_records": 7125
+    },
+    {
+      "member": "29-Jul-2025/modsec_audit.anon.log",
+      "size": 7871082,
+      "sha256": "c9013bfc843e2ee17d6e61ddfef3d341ee183ba5f022f11b452d85354f6efb50",
+      "complete_records": 3057
+    },
+    {
+      "member": "30-Jul-2025/modsec_audit.anon.log",
+      "size": 8257881,
+      "sha256": "bc501e078c4e2ced796ded7ef606a107e0f74872b825e7723b395c46c05c1329",
+      "complete_records": 3043
+    },
+    {
+      "member": "31-Jul-2025/modsec_audit.anon.log",
+      "size": 11204898,
+      "sha256": "dfbf2544119bd4d1cfcfc39a636e93cb173bce6a98a7b9accf07afed6b61d806",
+      "complete_records": 4288
+    }
+  ],
+  "parser_diagnostics": {
+    "section_A": 151845,
+    "section_B": 151845,
+    "section_F": 151845,
+    "section_H": 151845,
+    "section_Z": 151845,
+    "complete_records": 151845,
+    "section_E": 22329,
+    "section_C": 14089,
+    "section_I": 1721,
+    "section_J": 1721
+  },
+  "candidate_capture_days_per_class": {
+    "sqli": 14,
+    "xss": 21,
+    "command_injection": 26,
+    "path_traversal": 14
+  },
+  "independent_human_reviews": 0,
+  "training_ready": false,
+  "final_test_eligible": false,
+  "tool_sha256": {
+    "audit.py": "57e77d1e28cf3f2a8cda1dde204152ec2aff441d01acba9daddaf8502135bbdc",
+    "fetch.py": "d849008fe9ce2747edd7ce60fb6b576574f7e5c5ab85f168a17949b44cf53054"
+  },
+  "private_index": {
+    "path": "audit_v2\\private_request_index.sqlite3",
+    "size": 169390080,
+    "sha256": "588b37dcda2831ab93ad4e19525c4cf32852230d70b2c33bc120d754044ad6be",
+    "md5": "b3ff6519e980367cdb8608c240ecc392"
+  },
+  "feature_policy": "Only B request method/target and C body. A/H are audit/grouping/provenance, never features. E/F response parts are discarded.",
+  "candidate_policy": "CRS categories and locations select review candidates only. SQL/XSS and explicit command/traversal categories stay unconfirmed. Generic RCE/LFI/PHP/Java are not taxonomy aliases; none become normal.",
+  "visibility_policy": "A primary category requires a WAF matched variable in URL/body-derived fields; header/cookie-only and unlocated matches stay excluded audits. Traversal also needs parent-path syntax retained after bounded decoding.",
+  "privacy_policy": "Anonymization does not certify safe sharing. Private raw/index not exposed in a review UI; no queue generated. Heuristic privacy flags are not a complete privacy audit.",
+  "limitations": [
+    "Only WAF-flagged production requests; no verified benign population or missed-WAF attacks.",
+    "One production server with WordPress-related content; multiple independent applications are not established.",
+    "30 daily files are one collection process, not 30 independent generators or template lineages.",
+    "July-August 2025 traffic is newly acquired, not freshly captured 2026 traffic.",
+    "Labels are rule detections, subject to false positives, rule configuration and disabled-rule selection.",
+    "URL/file anonymization can remove useful attack syntax and application context.",
+    "Observability is inferred from logged match locations, not semantic verification by a person.",
+    "No independent annotation, confirmed lineages, role assignment, training, prediction or replay performed."
+  ]
+}

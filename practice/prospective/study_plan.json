@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "study_id": "prospective-sequence-20261012-v1",
+  "prepared_date": "2026-10-12",
+  "timezone": "Asia/Qyzylorda",
+  "status": "source_audit_and_study_prepared_not_a_frozen_data_release",
+  "topic": "Development of an Uncertainty-Aware Bayesian Machine Learning Model for Multi-Class Web Attack Detection",
+  "order": [
+    "new_data_and_blind_annotation",
+    "development_only_uncertainty_explanation",
+    "one_closed_new_application_evaluation"
+  ],
+  "primary_protocol_reference": "practice/research/protocol.json",
+  "primary_protocol_sha256": "0b87da7ead9898df82504be23e086cfaf33d73ee48d48f4a8b48afb553b915af",
+  "taxonomy": [
+    "normal",
+    "sqli",
+    "xss",
+    "command_injection",
+    "path_traversal"
+  ],
+  "audit_only_labels": [
+    "other_attack",
+    "mixed_attack",
+    "ambiguous",
+    "not_observable"
+  ],
+  "detector_input_fields": [
+    "method",
+    "url",
+    "body"
+  ],
+  "annotation": {
+    "available_humans": 1,
+    "completed_human_reviews_at_preparation": 0,
+    "evidence": "Only annotation sidecar metadata files existed; human answer journals were not opened.",
+    "existing_blind_round": "practice/derived/review_round_1/requests_blind.jsonl",
+    "existing_blind_round_sha256": "6db196aeeaad6e98c974d85c1123393052dc99e69f596ec8ca52943b45829303",
+    "existing_blind_round_unique_requests": 284,
+    "new_local_source_audit_round": {
+      "queue": "practice/derived/new_sources/production2025/review_sample_local_1/requests_blind.jsonl",
+      "queue_sha256": "e23b752ec2b0f1007d827a7fd81edb02e091835de92d94a000f5f292426e8eaa",
+      "unique_requests": 25,
+      "completed_human_reviews_at_preparation": 0,
+      "purpose": "Small blind local first-human audit; not a representative sample, confirmed training release or closed final test."
+    },
+    "first_step": "Complete author-only blinded audit with evidence for each decision. Keep this status distinct from double independent annotation.",
+    "main_release_policy": "The existing primary protocol requires two distinct independent human reviewers and third-person resolution where applicable. Source tags, AI answers, application oracle and a second session by the same person do not satisfy that policy.",
+    "missing_context": "Do not infer normal just from absent attack syntax. If the permitted request and neutral workflow context are insufficient, preserve ambiguous or not_observable.",
+    "future_neutral_context_fields": [
+      "documented_endpoint_purpose",
+      "permitted_user_operation",
+      "accepted_input_format"
+    ],
+    "forbidden_first_round_context": [
+      "source_label",
+      "model_prediction",
+      "generator_intended_label",
+      "other_reviewer_decision",
+      "success_or_failure_of_exploit"
+    ],
+    "neutral_context_scope": "Human audit only; no added context fields are detector features."
+  },
+  "stage_1": {
+    "historical_development_evidence": [
+      "ModSec-WP",
+      "SR-BH2020",
+      "ATRDF3",
+      "WCP",
+      "previously inspected four-application lab seed"
+    ],
+    "supplementary_public_candidate": {
+      "id": "production_modsecurity_2025",
+      "record_url": "https://zenodo.org/records/17178461",
+      "article_url": "https://www.mdpi.com/2306-5729/10/11/186",
+      "collection_period": [
+        "2025-07-27",
+        "2025-08-25"
+      ],
+      "purpose": "Additional historical attack candidates for audit; not fresh 2026 traffic, independent annotations, normal traffic or a closed final test."
+    },
+    "fresh_development_collection": "Not yet captured. Add genuinely different XSS and traversal mechanisms, additional application contexts and ordinary counterparts on the same endpoints before creating a new immutable review round.",
+    "metadata_required": [
+      "run_id",
+      "collection_session_id",
+      "generator_version_or_sha256",
+      "application_runtime_digest",
+      "application_source_evidence",
+      "workflow_id",
+      "template_lineage_id",
+      "collection_timestamp",
+      "raw_request_sha256",
+      "oracle_evidence_sha256"
+    ],
+    "leakage_audits": [
+      "Keep exact copies, close payload lineage and session dependencies in one role across all sources and apps.",
+      "Changing an integer, token, endpoint spelling or encoding is a variant of one lineage, not another independent family.",
+      "The old fixed LAB_CANARY_20261011 marker appeared in some attack requests. Audit technical markers; eliminate class association or add justified symmetric ordinary controls in the new collection.",
+      "Verify labels do not follow application, endpoint names, generated filenames, challenge identifiers or capture source.",
+      "Separate source tag, attempted attack type and observed application behavior; failed exploitation does not automatically mean normal."
+    ],
+    "planning_minima_reference": "Use current research protocol readiness floors and report class/application/lineage support. Floors are planning targets, not a power calculation.",
+    "ready_when": "Reviewed data, provenance, permission, confirmed lineage split, feature-visible taxonomy and primary annotation policy all pass the release gate."
+  },
+  "stage_2": {
+    "status": "prespecified_diagnostics_not_executed",
+    "scope": "Development data only, after a reviewed development release; current opened holdouts are historical evidence and do not select the new pipeline.",
+    "matched_comparison": "Within every variant, strong simple model, deterministic MAP and full-covariance Laplace receive the identical fit-only feature matrix; MAP and Laplace share objective, prior and optimum.",
+    "primary_uncertainty_comparison": "Raw MI versus 1-max(raw predictive mean) on identical Bayesian predictions; calibrated max and deterministic max are additional controls.",
+    "diagnostic_axes": [
+      {
+        "id": "representation_width",
+        "values": [
+          32,
+          64,
+          128
+        ],
+        "question": "Does fixed compressed representation hide information needed to recognize errors or new requests?"
+      },
+      {
+        "id": "request_fields",
+        "values": [
+          "method_url_body",
+          "method_url",
+          "method_body"
+        ],
+        "question": "Which observable fields drive classification and uncertainty?"
+      },
+      {
+        "id": "family_learning_curve",
+        "values": [
+          "25_percent",
+          "50_percent",
+          "100_percent"
+        ],
+        "question": "Does uncertainty depend on the number of genuinely different training lineages, rather than only the number of correlated variants?",
+        "selection_rule": "Stable hash order of curator-confirmed training lineages within each class; select whole lineages, keep selection/calibration fixed and report class support."
+      },
+      {
+        "id": "variants_per_training_lineage",
+        "values": [
+          10,
+          50,
+          150
+        ],
+        "question": "Does counting many similar variants concentrate the posterior without improving transfer?",
+        "likelihood": "All retained examples keep unit likelihood weights. A weighted likelihood would be a separate generalized-posterior experiment.",
+        "selection_rule": "Stable hash order of requests inside each fit lineage; never take selection/calibration requests."
+      },
+      {
+        "id": "prior_sensitivity",
+        "values": [
+          0.1,
+          1,
+          10
+        ],
+        "question": "How much do MI and accepted errors depend on prior precision?",
+        "scope": "Report each prior as an exploratory sensitivity on development; primary common prior remains selected by the prespecified selection NLL rule."
+      }
+    ],
+    "execution_order": "Run width and field diagnostics first. Run family/variant/prior sensitivities as separate one-factor analyses around the prespecified reference, not a Cartesian search for the best reported result.",
+    "metrics": [
+      "per_class_recall",
+      "attack_predicted_normal",
+      "normal_false_alarm",
+      "macro_f1",
+      "nll",
+      "brier",
+      "populated_reliability_bins",
+      "risk_coverage",
+      "aurc",
+      "error_detection_auroc",
+      "realized_referral_load",
+      "full_path_latency"
+    ],
+    "operating_points": {
+      "primary_calibration_review_budget": 0.2,
+      "secondary_calibration_review_budgets": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "rule": "Fit thresholds only on calibration, freeze before final, report realized final workloads. Descriptive equal-coverage curves do not retune final operating thresholds."
+    },
+    "interpretation": "MI covers uncertainty of parameters under a fixed approximate model and representation; it is not a calibrated error probability or a guarantee of unknown-attack detection.",
+    "result_policy": "Negative and positive outcomes are both admissible. Prespecified improvement and latency conditions remain those of the primary protocol."
+  },
+  "stage_3": {
+    "status": "source_reserved_runtime_and_final_capture_pending",
+    "candidate": "OWASP Benchmark for Java",
+    "source_url": "https://owasp.org/projects/benchmark",
+    "rationale": "Source-inspected Java application outside previously probed runtimes; all four mechanisms have request-visible handlers. Runtime behavior and five-class/family support remain unverified.",
+    "candidate_source_manifest": "practice/prospective/heldout_app_reservation.json",
+    "capture_policy": "Reserve application and source/runtime versions before new model selection. Curator creates candidate requests/oracle evidence separately; no model scores, payload inspection for tuning or final label access by model selection.",
+    "oracle_warning": "Static vulnerability labels describe an endpoint/code path, not whether a particular HTTP request is an attack. Request intent, visible mechanism and behavior evidence must be annotated separately.",
+    "withheld_other_attack": {
+      "status": "not_yet_reserved_or_captured",
+      "policy_reference": "practice/research/protocol.json: roles.withheld_attack",
+      "requirement": "Prespecify an observable other attack on fresh, independent collection components, entirely absent from fit, selection and calibration. Preserve its other_attack audit label; do not force it into a trained class. Evaluate referral with known attacks and ordinary requests as controls."
+    },
+    "no_claims_yet": [
+      "No fresh final requests captured",
+      "No final labels sealed",
+      "No held-out five-class support verified",
+      "No separate withheld other-attack component captured",
+      "No final metrics computed"
+    ],
+    "closing_gate": [
+      "All seed models, feature transforms, thresholds, code and development report hashes are frozen before final evaluation.",
+      "Evaluator verifies genuine new application, collection and lineage separation; shared lineage is excluded or assigned to one role.",
+      "Independent label policy and per-class support pass; unsupported classes remain exploratory.",
+      "Perform one final evaluation; after opening results, this set cannot tune a later protocol."
+    ]
+  },
+  "stage_state": {
+    "new_public_data_audit": "completed_source_candidates_only",
+    "fresh_development_capture": "pending",
+    "human_annotation": "pending",
+    "uncertainty_diagnostics": "pending",
+    "final_reservation": "source_reserved_runtime_pending",
+    "final_capture": "pending",
+    "withheld_other_attack": "pending",
+    "final_evaluation": "pending"
+  },
+  "git_or_deployment_operations_authorized": false,
+  "unknown_request_learning_policy": "practice/prospective/unknown_learning.json"
+}

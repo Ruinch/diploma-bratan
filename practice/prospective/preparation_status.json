@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-10-12",
+  "timezone": "Asia/Qyzylorda",
+  "status": "preparation_complete_for_next_manual_audit_main_experiment_not_ready",
+  "files": {
+    "study_plan": "practice/prospective/study_plan.json",
+    "annotation_guide": "practice/prospective/annotation_guide_ru.json",
+    "heldout_app": "practice/prospective/heldout_app_reservation.json",
+    "public_source_audit": "practice/derived/new_sources/production2025/audit/aggregate_audit.json",
+    "unknown_request_learning_policy": "practice/prospective/unknown_learning.json"
+  },
+  "annotation": {
+    "available_humans": 1,
+    "old_round_total": 284,
+    "old_round_completed": 0,
+    "old_round_state_verified_via": "loopback /api/state, counts/hash only; no human answers read",
+    "old_round_queue_sha256": "6db196aeeaad6e98c974d85c1123393052dc99e69f596ec8ca52943b45829303",
+    "new_source_round": {
+      "status": "local_first_human_audit_ready_pending_answers",
+      "queue": "practice/derived/new_sources/production2025/review_sample_local_1/requests_blind.jsonl",
+      "queue_sha256": "e23b752ec2b0f1007d827a7fd81edb02e091835de92d94a000f5f292426e8eaa",
+      "unique_requests": 25,
+      "completed_human_reviews": 0,
+      "source_labels_and_model_predictions_visible": false,
+      "unchanged_input_strings_verified": 25,
+      "local_review_base_url": "http://127.0.0.1:8782/",
+      "annotation_journal": "practice/derived/new_sources/production2025/review_sample_local_1/answers-a.jsonl",
+      "state_verified_via": "loopback /api/state, counts/hash only; no human answers read",
+      "training_ready": false,
+      "representative_accuracy_sample": false
+    },
+    "independent_double_annotation_complete": false
+  },
+  "public_source": {
+    "id": "zenodo_17178461",
+    "collected": "2025-07-27 through 2025-08-25",
+    "new_to_project": true,
+    "fresh_2026_capture": false,
+    "official_archive_md5_verified": true,
+    "archive_sha256": "3c4c976f58cd2da61a543a237ede770529ceee59cdb09295a5998d420a8b30b8",
+    "actual_transactions": 151845,
+    "paper_reported_transactions": 147205,
+    "count_difference": 4640,
+    "unique_method_url_body": 25877,
+    "duplicate_visible_rows": 125968,
+    "candidates_only": {
+      "sqli": 1296,
+      "xss": 123,
+      "command_injection": 244,
+      "path_traversal": 98
+    },
+    "verified_attack_labels": 0,
+    "automatic_normal_labels": 0,
+    "source_candidate_conflicts": 11,
+    "source_tag_set_conflicts": 923,
+    "main_use": "Historical supplementary audit; no supervised roles assigned, model prediction or training.",
+    "limitation": "WAF-selected traffic; independent applications/lineages and gold labels not established."
+  },
+  "final_app": {
+    "application": "OWASP Benchmark for Java",
+    "source_reserved": true,
+    "source_handlers_for_four_mechanisms_verified": true,
+    "runtime_verified": false,
+    "final_requests_captured": 0,
+    "final_labels_sealed": false,
+    "final_models_called": 0,
+    "withheld_other_attack_reserved": false,
+    "production_traffic_representative": false
+  },
+  "uncertainty": {
+    "diagnostics_prespecified": true,
+    "diagnostics_executed": false,
+    "primary_comparison": "same Bayesian predictions: raw MI versus 1-max raw probability",
+    "opened_tests_choose_new_method": false
+  },
+  "checks": {
+    "synthetic_parser_tests_passed": 11,
+    "primary_research_protocol_sha256_unchanged": true,
+    "strict_blind_queue_and_hash_verified": true,
+    "all_unique_input_hashes_verified_without_mismatch": 25877,
+    "sqlite_integrity": "ok"
+  },
+  "unknown_request_learning": {
+    "policy_prepared": true,
+    "existing_ambiguous_and_other_attack_review_labels": true,
+    "dedicated_investigation_registry_implemented": false,
+    "learning_loop_implemented": false,
+    "automatic_prediction_based_learning": false
+  },
+  "main_training_ready": false,
+  "remaining_dependencies": [
+    "Fresh development capture with genuinely different XSS/traversal workflows and ordinary counterparts.",
+    "Neutral human endpoint context, technical-token audit and curator-confirmed lineage/session grouping.",
+    "Real human annotation; current main protocol requires a distinct second reviewer where applicable.",
+    "Reviewed development release before uncertainty diagnostics.",
+    "Verified neutral final routing/runtime, adequate class/family support and documented label custody before the closed final release.",
+    "Separate prespecified other-attack collection entirely absent from fit, selection and calibration."
+  ],
+  "no_git_or_deployment_operations_performed": true
+}

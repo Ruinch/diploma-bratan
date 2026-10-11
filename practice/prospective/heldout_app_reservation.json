@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "reserved_date": "2026-10-12",
+  "timezone": "Asia/Qyzylorda",
+  "status": "source_reserved_runtime_and_final_capture_pending",
+  "application": "OWASP Benchmark for Java",
+  "role": "prospective_final_only",
+  "never_use_for": [
+    "fit",
+    "selection",
+    "calibration",
+    "uncertainty_diagnostic_selection"
+  ],
+  "previously_probed": false,
+  "source_commit": "8b67a88d73b2594570fc21150705283de884620b",
+  "source_commit_date_utc": "2026-10-01T13:45:08Z",
+  "source_archive": {
+    "url": "https://codeload.github.com/OWASP-Benchmark/BenchmarkJava/zip/8b67a88d73b2594570fc21150705283de884620b",
+    "bytes": 17823603,
+    "sha256": "5ccda7a73ca3ca867895bcc87548131b02a4f4f3d6860f25c106bd373c6db8f9",
+    "evidence": "Research agent downloaded and inspected archive in memory; source software only, no final HTTP samples generated."
+  },
+  "license": "GPL-2.0",
+  "official_description": "https://owasp.org/projects/benchmark",
+  "source_evidence": [
+    {
+      "class": "sqli",
+      "handler": "BenchmarkTest00024",
+      "input": "query/form parameter",
+      "mechanism": "Untrusted parameter concatenated into SQL statement before execution.",
+      "source": "https://github.com/OWASP-Benchmark/BenchmarkJava/blob/8b67a88d73b2594570fc21150705283de884620b/src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00024.java"
+    },
+    {
+      "class": "xss",
+      "handler": "BenchmarkTest00030",
+      "input": "query/form parameter",
+      "mechanism": "Untrusted parameter written with printf to text/html without HTML escaping.",
+      "source": "https://github.com/OWASP-Benchmark/BenchmarkJava/blob/8b67a88d73b2594570fc21150705283de884620b/src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00030.java"
+    },
+    {
+      "class": "command_injection",
+      "handler": "BenchmarkTest00407",
+      "input": "query/form parameter",
+      "mechanism": "On Linux untrusted parameter reaches shell command string for sh -c.",
+      "source": "https://github.com/OWASP-Benchmark/BenchmarkJava/blob/8b67a88d73b2594570fc21150705283de884620b/src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00407.java"
+    },
+    {
+      "class": "path_traversal",
+      "handler": "BenchmarkTest00045",
+      "input": "query/form parameter",
+      "mechanism": "TESTFILES_DIR plus untrusted parameter passed to FileInputStream without a root-boundary check.",
+      "source": "https://github.com/OWASP-Benchmark/BenchmarkJava/blob/8b67a88d73b2594570fc21150705283de884620b/src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00045.java"
+    }
+  ],
+  "evidence_scope": "Source mechanisms establish collection feasibility, not runtime behavior, labels of future requests or adequate lineage/class support.",
+  "ordinary_counterparts": "Collect documented ordinary operations on every attacked route with permitted values. Invalid benign input and failed attack intent remain separate from HTTP response status.",
+  "runtime_fields_to_pin": [
+    "container_digest_or_complete_runtime_build_manifest",
+    "os",
+    "jdk",
+    "tomcat",
+    "dependency_checksums",
+    "application_config_sha256",
+    "adapter_config_sha256",
+    "generator_sha256"
+  ],
+  "runtime_status": "No image chosen, built, installed or started.",
+  "capture_status": {
+    "request_count": 0,
+    "labels_count": 0,
+    "models_called": 0,
+    "closed_final_available": false
+  },
+  "exclusions": "Header/cookie-only handlers such as BenchmarkTest00001/00006/00008/00013 do not support the three permitted detector input fields.",
+  "routing_shortcuts": {
+    "risk": "Original routes contain sqli/xss/cmdi/pathtraver category names; parameter names and case IDs can also identify synthetic test cases.",
+    "required_primary_collection": "A curator must capture actual HTTP requests through a predeclared neutral routing/input adapter, with opaque non-class-coded paths and common externally visible input names, retaining the upstream mapping only for audit. Do not relabel edited strings as original raw captures.",
+    "same_route_controls": "Attack and ordinary operations share each neutral route and input structure.",
+    "source_hint_probe": "Raw upstream routes, if collected, are separately labelled secondary diagnostics and never select the primary model using final outcomes.",
+    "readiness": "Primary final capture is blocked until adapter/runtime behavior and mapping are verified without model-score inspection."
+  },
+  "oracle_policy": "expectedresults describes vulnerable/safe code cases, not attack/normal labels of particular requests. Successful exploitation, visible attempted mechanism, and permitted ordinary action are separate evidence fields.",
+  "final_handoff": "Keep raw requests, neutral context, candidate labels, source tags and oracle evidence with the evaluator/curator. Model selection receives only a readiness manifest and hashes until all models and thresholds are locked.",
+  "curator_vs_developer": "Software/public source inspection is disclosed. No claim of independent evaluator separation or cryptographic sealing is made; actual custody must be documented before final release.",
+  "sampling": "Use independently documented payload/workflow lineages, not servlet count or encoded variants as family count. Check exact/near-lineage overlap against development before final.",
+  "limits": [
+    "Synthetic AST benchmark does not represent production user traffic.",
+    "One additional application does not establish universal application transfer.",
+    "Runtime evidence and independent human annotation remain pending.",
+    "Unsupported five-class sample/family floors limit primary claims."
+  ]
+}
