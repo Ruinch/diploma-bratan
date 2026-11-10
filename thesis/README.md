@@ -1,24 +1,25 @@
-# Diploma sources and build status
+# English V33 diploma thesis
 
-- `thesis_ru.tex`: Russian version; `thesis_en.tex`: English version of the same study.
-- Both are standalone files with embedded bibliography and inline PGFPlots figures. Upload either file as `main.tex` to Overleaf, or use pdfLaTeX → BibTeX → pdfLaTeX → pdfLaTeX in a separate build directory. They do not require additional image files to compile.
-- The main experiment is ModSec-WP; ATRDF dataset 3 is external evidence. HttpParamsDataset appears as the earlier pilot in an appendix. Abstracts, method, tables, limitations and conclusions reflect the completed frozen outputs.
-- `python thesis/check_sources.py` verifies structural consistency, references, reported metrics and inline figure coordinates against tracked evidence. It is a static guard, not a TeX compiler.
+- [Final English PDF — 63 pages](../audits/thesis_v33_revision_e_20261110/Thesis_V33_Ersainov_Ramazan.pdf).
+- [Complete Overleaf ZIP](../audits/thesis_v33_revision_e_20261110/overleaf_v33_thesis_E.zip).
+- [Canonical editable LaTeX](thesis_en.tex).
+- [Edition E and verification](../audits/thesis_v33_revision_e_20261110/README.md).
+- [Prepared public copy](../audits/v33_github_cleanup_20261110/public_repository/README.md).
 
-## Figures
+There are 53 real bibliography entries, all cited. Primary-source metadata and
+verification limits are recorded with the [uncertainty references](../audits/thesis_v33_revision_e_20261110/sources/references_uq.json)
+and [security/software references](../audits/thesis_v33_revision_e_20261110/sources/references_security.json).
 
-`python thesis/make_figures.py` regenerates the standalone scientific PDF/PNG plots and inline figure snippets. A fresh checkout uses the tracked `figures/plot_data.json` fallback; when original predictions/labels are available, the script uses them and records their hashes. Regenerating snippets does not silently replace figures embedded in the thesis; `check_sources.py` detects a mismatch.
+The thesis centres on a fixed seed-17 encoder and shared-MAP/Laplace comparison.
+The external fixed1.5 result is 95.9709%; MI does not outperform confidence
+at the stated review budget. Data roles and absent closed external testing
+remain explicit. V34–V37 appear as related negative studies in an appendix.
 
-The reliability plots use the completed final-test probabilities, and the risk-coverage curve is a post-hoc description. Operational referral cutoffs come from the original training validation. No setting was chosen from this curve. ECE binning and the family-shift limitations are described in the text.
+Upload the ZIP to Overleaf, choose `main.tex` and pdfLaTeX. The bibliography
+and five vector figures are included. The final PDF was compiled locally
+and all 63 pages were inspected; this cleanup does not change its bytes.
 
-## Verification on this host: 11 October 2026
-
-The built-in Codex compiler was called for **both** updated sources. Both failed before source diagnostics with:
-
-```text
-Unable to find standard directories for platform
-```
-
-No terminal TeX compiler is installed. Thus **compilation, bibliography rendering, page breaks and final PDF layout remain unverified**. The individual generated scientific plot PDFs/PNGs were visually inspected; this does not verify the full thesis PDF. No substitute document is presented as a compiled thesis.
-
-The AITU guide requests an approved LaTeX template. The supplied materials did not include it; these sources use an A4 layout. Applying the department template and visually checking the compiled pages remain submission tasks.
+The English source and complete edition E remain at their original paths.
+`thesis_ru.tex` is a historical author manuscript, not a translation of E.
+Separate old exported editions were removed; historical seal records were
+not rewritten. [Cleanup and current checks](../audits/v33_github_cleanup_20261110/README.md).

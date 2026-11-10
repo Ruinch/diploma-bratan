@@ -1,0 +1,515 @@
+{
+  "schema": "thesis-v33-e-primary-reference-verification-1",
+  "reference_count": 25,
+  "verified_utc": "2026-11-10T05:49:02Z",
+  "scope": "Uncertainty quantification, calibration, selective prediction and ML validation for the V33 thesis revision.",
+  "references": [
+    {
+      "key": "daxberger2021laplace",
+      "title": "Laplace Redux -- Effortless Bayesian Deep Learning",
+      "authors": [
+        "Erik Daxberger",
+        "Agustinus Kristiadi",
+        "Alexander Immer",
+        "Runa Eschenhagen",
+        "Matthias Bauer",
+        "Philipp Hennig"
+      ],
+      "year": 2021,
+      "venue": "Advances in Neural Information Processing Systems",
+      "url": "https://papers.neurips.cc/paper/2021/hash/a7c9585703d275249f30a088cebba0ad-Abstract.html",
+      "evidence_url": "https://papers.neurips.cc/paper/2021/hash/a7c9585703d275249f30a088cebba0ad-Abstract.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Practical Laplace inference choices, including parameter subsets and curvature structure; motivates an explicit last-layer approximation.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "ritter2018laplace",
+      "title": "A Scalable Laplace Approximation for Neural Networks",
+      "authors": [
+        "Hippolyt Ritter",
+        "Aleksandar Botev",
+        "David Barber"
+      ],
+      "year": 2018,
+      "venue": "International Conference on Learning Representations",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10080902/",
+      "evidence_url": "https://discovery.ucl.ac.uk/id/eprint/10080902/",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Scalable structured Laplace curvature; motivates attention to covariance without transferring its empirical guarantees to HTTP detection.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "access_notes": "OpenReview final page presented a browser challenge. Live author institutional repository explicitly identifies its PDF as the published ICLR 2018 version; PDF title, authors and publication header verified.",
+      "additional_evidence_urls": [
+        "https://discovery.ucl.ac.uk/10080902/1/kflaplace.pdf",
+        "https://bayesiandeeplearning.org/2017/papers/44.pdf"
+      ]
+    },
+    {
+      "key": "immer2021linearized",
+      "title": "Improving predictions of Bayesian neural nets via local linearization",
+      "authors": [
+        "Alexander Immer",
+        "Maciej Korzepa",
+        "Matthias Bauer"
+      ],
+      "year": 2021,
+      "venue": "Proceedings of the 24th International Conference on Artificial Intelligence and Statistics",
+      "url": "https://proceedings.mlr.press/v130/immer21a.html",
+      "evidence_url": "https://proceedings.mlr.press/v130/immer21a.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Predictive local linearisation must agree with the inference approximation; supports stating the frozen linear head precisely.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "gal2016dropout",
+      "title": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning",
+      "authors": [
+        "Yarin Gal",
+        "Zoubin Ghahramani"
+      ],
+      "year": 2016,
+      "venue": "Proceedings of the 33rd International Conference on Machine Learning",
+      "url": "https://proceedings.mlr.press/v48/gal16.html",
+      "evidence_url": "https://proceedings.mlr.press/v48/gal16.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Derives a Bayesian approximate-inference interpretation of dropout; supports treating MC dropout as a distinct approximation.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "blundell2015weights",
+      "title": "Weight Uncertainty in Neural Network",
+      "authors": [
+        "Charles Blundell",
+        "Julien Cornebise",
+        "Koray Kavukcuoglu",
+        "Daan Wierstra"
+      ],
+      "year": 2015,
+      "venue": "Proceedings of the 32nd International Conference on Machine Learning",
+      "url": "https://proceedings.mlr.press/v37/blundell15.html",
+      "evidence_url": "https://proceedings.mlr.press/v37/blundell15.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Introduces Bayes by Backprop variational weight learning; distinguishes variational weight inference from post-hoc Laplace.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "gal2017active",
+      "title": "Deep Bayesian Active Learning with Image Data",
+      "authors": [
+        "Yarin Gal",
+        "Riashat Islam",
+        "Zoubin Ghahramani"
+      ],
+      "year": 2017,
+      "venue": "Proceedings of the 34th International Conference on Machine Learning",
+      "url": "https://proceedings.mlr.press/v70/gal17a.html",
+      "evidence_url": "https://proceedings.mlr.press/v70/gal17a.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Bayesian acquisition for active learning with image data; its objective differs from retrospective fixed-classifier error review.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "lakshminarayanan2017ensembles",
+      "title": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles",
+      "authors": [
+        "Balaji Lakshminarayanan",
+        "Alexander Pritzel",
+        "Charles Blundell"
+      ],
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems",
+      "url": "https://papers.neurips.cc/paper_files/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html",
+      "evidence_url": "https://papers.neurips.cc/paper_files/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Deep ensembles provide a strong practical predictive-uncertainty comparator without the same Laplace approximation.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "hendrycks2017baseline",
+      "title": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks",
+      "authors": [
+        "Dan Hendrycks",
+        "Kevin Gimpel"
+      ],
+      "year": 2017,
+      "venue": "International Conference on Learning Representations",
+      "url": "https://arxiv.org/abs/1610.02136",
+      "evidence_url": "https://arxiv.org/abs/1610.02136",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Maximum softmax confidence is a simple baseline for misclassification and out-of-distribution detection in the evaluated tasks.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "access_notes": "Live author arXiv record includes the ICLR 2017 publication statement. The bibliography uses publication year 2017, rather than preprint submission year 2016."
+    },
+    {
+      "key": "guo2017calibration",
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": [
+        "Chuan Guo",
+        "Geoff Pleiss",
+        "Yu Sun",
+        "Kilian Q. Weinberger"
+      ],
+      "year": 2017,
+      "venue": "Proceedings of the 34th International Conference on Machine Learning",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "evidence_url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Studies neural classifier calibration and temperature scaling as a post-hoc method.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "ovadia2019shift",
+      "title": "Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift",
+      "authors": [
+        "Yaniv Ovadia",
+        "Emily Fertig",
+        "Jie Ren",
+        "Zachary Nado",
+        "D. Sculley",
+        "Sebastian Nowozin",
+        "Joshua Dillon",
+        "Balaji Lakshminarayanan",
+        "Jasper Snoek"
+      ],
+      "year": 2019,
+      "venue": "Advances in Neural Information Processing Systems",
+      "url": "https://papers.neurips.cc/paper_files/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html",
+      "evidence_url": "https://papers.neurips.cc/paper_files/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Empirically evaluates predictive uncertainty under dataset shift; in-distribution calibration is insufficient evidence of transfer.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "geifman2017selective",
+      "title": "Selective Classification for Deep Neural Networks",
+      "authors": [
+        "Yonatan Geifman",
+        "Ran El-Yaniv"
+      ],
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems",
+      "url": "https://papers.nips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html",
+      "evidence_url": "https://papers.nips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Formulates selective classification and risk-coverage behaviour; motivates equal-coverage evaluation.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "geifman2019selectivenet",
+      "title": "SelectiveNet: A Deep Neural Network with an Integrated Reject Option",
+      "authors": [
+        "Yonatan Geifman",
+        "Ran El-Yaniv"
+      ],
+      "year": 2019,
+      "venue": "Proceedings of the 36th International Conference on Machine Learning",
+      "url": "https://proceedings.mlr.press/v97/geifman19a.html",
+      "evidence_url": "https://proceedings.mlr.press/v97/geifman19a.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Learns a classifier with an integrated reject option; differs from V33 post-hoc score ranking.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "wimmer2023entropy",
+      "title": "Quantifying aleatoric and epistemic uncertainty in machine learning: Are conditional entropy and mutual information appropriate measures?",
+      "authors": [
+        "Lisa Wimmer",
+        "Yusuf Sale",
+        "Paul Hofman",
+        "Bernd Bischl",
+        "Eyke Hüllermeier"
+      ],
+      "year": 2023,
+      "venue": "Proceedings of the Conference on Uncertainty in Artificial Intelligence",
+      "url": "https://proceedings.mlr.press/v216/wimmer23a.html",
+      "evidence_url": "https://proceedings.mlr.press/v216/wimmer23a.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Critically examines conditional entropy and mutual information as aleatoric and epistemic uncertainty measures.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "bickfordsmith2025rethinking",
+      "title": "Rethinking Aleatoric and Epistemic Uncertainty",
+      "authors": [
+        "Freddie Bickford Smith",
+        "Jannik Kossen",
+        "Eleanor Trollope",
+        "Mark van der Wilk",
+        "Adam Foster",
+        "Tom Rainforth"
+      ],
+      "year": 2025,
+      "venue": "Proceedings of the International Conference on Machine Learning",
+      "url": "https://proceedings.mlr.press/v267/bickford-smith25a.html",
+      "evidence_url": "https://proceedings.mlr.press/v267/bickford-smith25a.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Examines uncertainty through a decision-theoretic perspective; motivates task-specific utility rather than semantic assumptions.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "silvafilho2023calibration",
+      "title": "Classifier calibration: a survey on how to assess and improve predicted class probabilities",
+      "authors": [
+        "Telmo Silva Filho",
+        "Hao Song",
+        "Miquel Perello-Nieto",
+        "Raul Santos-Rodriguez",
+        "Meelis Kull",
+        "Peter Flach"
+      ],
+      "year": 2023,
+      "venue": "Machine Learning",
+      "url": "https://link.springer.com/article/10.1007/s10994-023-06336-7",
+      "evidence_url": "https://link.springer.com/article/10.1007/s10994-023-06336-7",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Surveys calibration definitions, assessment and improvement methods; supports distinguishing calibration from probability quality.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "doi": "10.1007/s10994-023-06336-7"
+    },
+    {
+      "key": "gawlikowski2023uncertainty",
+      "title": "A survey of uncertainty in deep neural networks",
+      "authors": [
+        "Jakob Gawlikowski",
+        "Cedrique Rovile Njieutcheu Tassi",
+        "Mohsin Ali",
+        "Jongseok Lee",
+        "Matthias Humt",
+        "Jianxiang Feng",
+        "Anna Kruspe",
+        "Rudolph Triebel",
+        "Peter Jung",
+        "Ribana Roscher",
+        "Muhammad Shahzad",
+        "Wen Yang",
+        "Richard Bamler",
+        "Xiao Xiang Zhu"
+      ],
+      "year": 2023,
+      "venue": "Artificial Intelligence Review",
+      "url": "https://link.springer.com/article/10.1007/s10462-023-10562-9",
+      "evidence_url": "https://link.springer.com/article/10.1007/s10462-023-10562-9",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Reviews neural uncertainty methods and sources; supports stating the restricted scope of last-layer uncertainty.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "doi": "10.1007/s10462-023-10562-9"
+    },
+    {
+      "key": "gneiting2007proper",
+      "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "authors": [
+        "Tilmann Gneiting",
+        "Adrian E. Raftery"
+      ],
+      "year": 2007,
+      "venue": "Journal of the American Statistical Association",
+      "url": "https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf",
+      "evidence_url": "https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Develops strictly proper scoring rules; supports evaluating complete probability forecasts with suitable scores.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "doi": "10.1198/016214506000001437"
+    },
+    {
+      "key": "arp2022dosdonts",
+      "title": "Dos and Don'ts of Machine Learning in Computer Security",
+      "authors": [
+        "Daniel Arp",
+        "Erwin Quiring",
+        "Feargus Pendlebury",
+        "Alexander Warnecke",
+        "Fabio Pierazzi",
+        "Christian Wressnegger",
+        "Lorenzo Cavallaro",
+        "Konrad Rieck"
+      ],
+      "year": 2022,
+      "venue": "31st USENIX Security Symposium",
+      "url": "https://arxiv.org/abs/2010.09470",
+      "evidence_url": "https://arxiv.org/abs/2010.09470",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Analyses common pitfalls in machine-learning security evaluation and practical interpretation.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "access_notes": "USENIX landing page and PDF returned 403 in this browser. Live author arXiv version verified title and authors and explicitly states USENIX Security Symposium 2022; retained publication venue and year.",
+      "canonical_publication_url": "https://www.usenix.org/conference/usenixsecurity22/presentation/arp"
+    },
+    {
+      "key": "kapoor2023leakage",
+      "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+      "authors": [
+        "Sayash Kapoor",
+        "Arvind Narayanan"
+      ],
+      "year": 2023,
+      "venue": "Patterns",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10499856/",
+      "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10499856/",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Presents a taxonomy of data leakage and reproducibility failures; motivates separation through preprocessing and model selection.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "doi": "10.1016/j.patter.2023.100804",
+      "access_notes": "Publisher DOI page returned 403; live publisher/author deposited full article in PMC verifies final title, author list, DOI, year and journal article identifier."
+    },
+    {
+      "key": "kapoor2024reforms",
+      "title": "REFORMS: Consensus-based Recommendations for Machine-learning-based Science",
+      "authors": [
+        "Sayash Kapoor",
+        "Emily M. Cantrell",
+        "Kenny Peng",
+        "Thanh Hien Pham",
+        "Christopher A. Bail",
+        "Odd Erik Gundersen",
+        "Jake M. Hofman",
+        "Jessica Hullman",
+        "Michael A. Lones",
+        "Momin M. Malik",
+        "Priyanka Nanayakkara",
+        "Russell A. Poldrack",
+        "Inioluwa Deborah Raji",
+        "Michael Roberts",
+        "Matthew J. Salganik",
+        "Marta Serra-Garcia",
+        "Brandon M. Stewart",
+        "Gilles Vandewiele",
+        "Arvind Narayanan"
+      ],
+      "year": 2024,
+      "venue": "Science Advances",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11092361/",
+      "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11092361/",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Consensus recommendations for transparent and reproducible ML-based science across the research procedure.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "doi": "10.1126/sciadv.adk3452",
+      "access_notes": "Publisher page returned 403; live deposited article in PMC verifies complete author list and final Science Advances citation."
+    },
+    {
+      "key": "northcutt2021labelerrors",
+      "title": "Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks",
+      "authors": [
+        "Curtis G. Northcutt",
+        "Anish Athalye",
+        "Jonas Mueller"
+      ],
+      "year": 2021,
+      "venue": "NeurIPS 2021 Datasets and Benchmarks Track 1",
+      "url": "https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/f2217062e9a397a1dca429e7d70bc6ca-Abstract-round1.html",
+      "evidence_url": "https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/f2217062e9a397a1dca429e7d70bc6ca-Abstract-round1.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Shows that benchmark test-label errors can change comparisons; motivates explicit label provenance and cautious rankings.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "northcutt2021confident",
+      "title": "Confident Learning: Estimating Uncertainty in Dataset Labels",
+      "authors": [
+        "Curtis G. Northcutt",
+        "Lu Jiang",
+        "Isaac L. Chuang"
+      ],
+      "year": 2021,
+      "venue": "Journal of Artificial Intelligence Research",
+      "url": "https://jair.org/index.php/jair/article/view/12125",
+      "evidence_url": "https://jair.org/index.php/jair/article/view/12125",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Estimates label uncertainty under assumptions; machine-assisted label checking is not independent ground truth.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "doi": "10.1613/jair.1.12125"
+    },
+    {
+      "key": "bouthillier2021variance",
+      "title": "Accounting for Variance in Machine Learning Benchmarks",
+      "authors": [
+        "Xavier Bouthillier",
+        "Pierre Delaunay",
+        "Mirko Bronzi",
+        "Assya Trofimov",
+        "Brennan Nichyporuk",
+        "Justin Szeto",
+        "Naz Sepah",
+        "Edward Raff",
+        "Kanika Madan",
+        "Vikram Voleti",
+        "Samira Ebrahimi Kahou",
+        "Vincent Michalski",
+        "Dmitriy Serdyuk",
+        "Tal Arbel",
+        "Chris Pal",
+        "Gaël Varoquaux",
+        "Pascal Vincent"
+      ],
+      "year": 2021,
+      "venue": "Proceedings of Machine Learning and Systems",
+      "url": "https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf",
+      "evidence_url": "https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Studies sources of benchmark variance; motivates separating a fixed-run result from method-level stability.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check."
+    },
+    {
+      "key": "liang2024selectiveshift",
+      "title": "Selective Classification Under Distribution Shifts",
+      "authors": [
+        "Hengyue Liang",
+        "Le Peng",
+        "Ju Sun"
+      ],
+      "year": 2024,
+      "venue": "Transactions on Machine Learning Research",
+      "url": "https://arxiv.org/abs/2405.05160",
+      "evidence_url": "https://arxiv.org/abs/2405.05160",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Studies selective classification under distribution shifts; motivates role-specific risk-coverage evaluation.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "access_notes": "OpenReview page presented a browser challenge. Live author arXiv record verifies title, authors and acceptance in TMLR 2024.",
+      "canonical_publication_url": "https://openreview.net/forum?id=dmxMGW6J7N"
+    },
+    {
+      "key": "traub2024selectiveflaws",
+      "title": "Overcoming Common Flaws in the Evaluation of Selective Classification Systems",
+      "authors": [
+        "Jeremias Traub",
+        "Till J. Bungert",
+        "Carsten T. Lüth",
+        "Michael Baumgartner",
+        "Klaus H. Maier-Hein",
+        "Lena Maier-Hein",
+        "Paul F. Jäger"
+      ],
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems 37",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/047c84ec50bd8ea29349b996fc64af4b-Abstract-Conference.html",
+      "evidence_url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/047c84ec50bd8ea29349b996fc64af4b-Abstract-Conference.html",
+      "verified_utc": "2026-11-10T05:49:02Z",
+      "verification_status": "verified_primary_metadata",
+      "support_note": "Analyses flaws in selective-classification evaluation; motivates reporting predictor, selection score, coverage, and error burden together.",
+      "verification_method": "Read metadata and abstract or first page on official proceedings, publisher, author institutional repository, or author-deposited primary article; not an HTTP status-only check.",
+      "doi": "10.52202/079017-0076"
+    }
+  ]
+}

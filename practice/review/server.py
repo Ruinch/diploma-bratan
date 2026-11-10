@@ -34,13 +34,34 @@ def load_queue(path: Path) -> list[dict]:
 
 
 class ReviewStore:
-    def __init__(self, queue: Path, output: Path, reviewer: str):
+    def __init__(self, queue: Path, output: Path, reviewer: str,
+                 context: Path | None = None, route: str = "unregistered_review"):
         if not reviewer.strip():
             raise ValueError("A reviewer identity is required")
         if queue.resolve() == output.resolve():
             raise ValueError("Queue and annotations must be different files")
         self.rows = load_queue(queue)
         self.ids = {row["request_id"] for row in self.rows}
+        if route not in {"unregistered_review", "single_author_exploratory"}:
+            raise ValueError("The review UI cannot attest independent primary review")
+        self.route = route
+        self.contexts = {}
+        self.context_sha256 = None
+        if context is not None:
+            raw_context = context.read_bytes()
+            self.context_sha256 = hashlib.sha256(raw_context).hexdigest()
+            for line in raw_context.decode("utf-8").splitlines():
+                item = json.loads(line)
+                if (not isinstance(item, dict)
+                        or set(item) != {"request_id", "context_status", "application_context"}
+                        or any(not isinstance(value, str) for value in item.values())
+                        or item["request_id"] in self.contexts
+                        or item["context_status"] not in {"documented", "unavailable"}
+                        or ((item["context_status"] == "unavailable") != (item["application_context"] == ""))):
+                    raise ValueError("Invalid reviewer-visible neutral context")
+                self.contexts[item["request_id"]] = item
+            if set(self.contexts) != self.ids:
+                raise ValueError("Neutral context must cover exactly this queue")
         self.queue_sha256 = hashlib.sha256(queue.read_bytes()).hexdigest()
         self.reviewer, self.output = reviewer.strip(), output
         self.config = json.loads((HERE / "review_config.json").read_text(encoding="utf-8"))
@@ -133,14 +154,18 @@ def make_server(store: ReviewStore, port: int, token: str | None = None):
                 return
             if path.path == "/api/state":
                 self.json(200, {"reviewer": store.reviewer, "total": len(store.rows), "completed": len(store.current),
-                                "labels": store.config["labels"], "queue_sha256": store.queue_sha256})
+                                "labels": store.config["labels"], "queue_sha256": store.queue_sha256,
+                                "review_route": store.route, "context_sha256": store.context_sha256})
             elif path.path == "/api/request":
                 try:
                     index = int(parse_qs(path.query)["index"][0])
                     if not 0 <= index < len(store.rows):
                         raise ValueError()
                     row = store.rows[index]
-                    self.json(200, {"index": index, "request": row, "own_review": store.current.get(row["request_id"])})
+                    self.json(200, {"index": index, "request": row,
+                                    "application_context": store.contexts.get(row["request_id"],
+                                        {"request_id": row["request_id"], "context_status": "unavailable", "application_context": ""}),
+                                    "own_review": store.current.get(row["request_id"])})
                 except (KeyError, ValueError):
                     self.json(400, {"error": "Invalid request index"})
             elif path.path == "/api/export":

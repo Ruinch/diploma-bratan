@@ -30,3 +30,13 @@ practice/review/*.js -text
 practice/exploratory/*.py -text
 practice/exploratory/*.json -text
 practice/exploratory/reports/*.json -text
+
+# V33 scientific sources and manuscript are hash-bound: preserve exact bytes.
+src/** -text
+tools/** -text
+experiments/** -text
+audits/** -text
+thesis/** -text
+models/** -text
+data/** -text
+theory/** -text

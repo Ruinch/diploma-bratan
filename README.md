@@ -1,99 +1,89 @@
-# Обнаружение веб-атак с оценкой неопределённости
+# Bayesian Web Attack Detection _(diploma-bratan)_
 
-Дипломный проект по теме **Development of an Uncertainty-Aware Bayesian Machine Learning Model for Multi-Class Web Attack Detection**. Проверяется, помогает ли байесовская неопределённость находить ошибки и незнакомые атаки и оправдывает ли она дополнительные вычисления. Вход — только метод, URL и тело до ответа сервера. Целевые классы нового опыта: обычный запрос, SQL Injection, XSS, Command Injection и Path Traversal при надёжной поддержке данными.
+English diploma thesis and research code for V33 last-layer Laplace uncertainty.
 
-## Попробовать проект в браузере
+V33 is the selected thesis experiment: a fixed neural encoder, ordinary MAP
+and a Bayesian Laplace head evaluated at their common refined parameter point.
+Author: Ersainov Ramazan, Astana IT University.
 
-Есть [локальная демонстрация](practice/demo/README.md): вставь запрос и сравни реальные ответы трёх обученных моделей, вероятности и решение о дополнительной проверке.
+**Thesis:** [English PDF, 63 pages](audits/thesis_v33_revision_e_20261110/Thesis_V33_Ersainov_Ramazan.pdf)
+· [complete Overleaf ZIP](audits/thesis_v33_revision_e_20261110/overleaf_v33_thesis_E.zip)
+· [editable LaTeX](thesis/thesis_en.tex) · [53 cited references](thesis/README.md).
 
-```powershell
-.venv/Scripts/python.exe -m practice.demo.server
-```
+**Prepared GitHub copy:** [public_repository](audits/v33_github_cleanup_20261110/public_repository/README.md).
+It contains reviewed source, aggregate results and the thesis. Raw requests,
+private labels, journals, environments, trained models and large caches are
+excluded. Use that folder as the publication tree; this working directory
+also retains permitted local research inputs. Nothing has been uploaded.
 
-Открой полную ссылку, выданную при запуске. Запросы анализируются локально; обучение и блокировка не включаются.
+## Install
 
-## Новое завершённое обучение
-
-**Обучены три модели в трёх запусках** на 25 425 уникальных запросах пяти точных классов темы: boosted trees, компактный MAP и его Bayesian Laplace. Признаки, группы и разделение одинаковы; используются только метод, URL и тело. Веса всех запусков, калибровка, сравнение uncertainty, внешние проверки и HTTP/audit benchmark сохранены: [отчёт и запуск](practice/exploratory/README.md).
-
-Это предварительный опыт с метками источников, без независимых человеческих проверок и свежего закрытого final. Bayesian macro-F1 на диагностическом holdout — 0,796–0,825, на малой проверке четырёх приложений — 0,337–0,371. При одинаковых 80% автоматических решений MI оставляет на 2,74–3,25 процентного пункта больше ошибок, чем максимальная вероятность той же Bayesian-модели. Практическая польза этого posterior пока не подтверждена. Локальный p95 полного HTTP/audit пути — 12,11 мс против 11,46 мс у MAP; во время измерения на компьютере также считался отчёт.
-
-## Независимая проверка и следующий основной эксперимент
-
-**Статус независимо размеченного prospective опыта: подготовка.** Предварительное обучение выше завершено. Доступен один проверяющий — автор проекта. Выполненных человеческих проверок на момент подготовки: 0. Генератор, ответы приложения и метки открытого источника не заменяют второго человека.
-
-| Материал | Что фактически получено | Ограничение |
-| --- | --- | --- |
-| Свежий локальный сбор 11 октября 2026 | 4 приложения: DVWA, PyGoat, Juice Shop, DVGA; 123 запроса, 120 уникальных | Малый учебный seed: XSS 6, traversal 4 из одного приложения; метки предварительные |
-| SR-BH2020, оригинальный CC0 | 907 815 записей; 287 386 однозначных неповторных кандидатов точных классов | WordPress, сбор 2020; отдельной метки XSS нет; человеческая проверка проекта не выполнена |
-| WAF Comparison Project, Apache 2.0 | 7 коллекций посещений сайтов, 8 665 записей, 7 322 уникальных входа | Сбор 2024, один процесс коллекции; встречаются обращения к сторонним доменам |
-| Первый слепой раунд | 284 уникальных запроса в перемешанном порядке | Начальная выборка для аудита, не готовый обучающий набор и не финальный тест |
-
-Форма показывает только запрос и собственные решения проверяющего. Исходные метки, прогнозы и oracle evidence скрыты; сомнительные случаи можно отметить отдельно. Начать первый раунд:
+The local workspace uses its existing Windows environment:
 
 ```powershell
-.venv/Scripts/python.exe practice/review/server.py --queue practice/derived/review_round_1/requests_blind.jsonl --reviewer reviewer-a --output practice/review/outputs/round1-a.jsonl --port 8778
+.venv/Scripts/python.exe --version
+.venv/Scripts/python.exe -X utf8 -B tools/v33.py status
 ```
 
-Открой ссылку, которую выдаст сервер. [Инструкция проверки](practice/review/README.md) описывает сохранение, исправления и дальнейший второй раунд. Очередь и решения локальные; большие данные в Git не включены. На другом компьютере сначала повторяется подготовка источников и очереди по инструкции.
+[requirements.lock.txt](practice/requirements.lock.txt) records installed
+dependencies. Full local inference needs pinned model/data predecessors and
+absolute environment bindings; a clean portable installation is not claimed.
+The public copy documents a separate runnable mathematical example.
 
-Согласованный метод уже применён в предварительном опыте. Сравнение MI и максимальной вероятности использует **одни и те же Bayesian-прогнозы**. Будущий основной опыт с независимыми метками требует завершённой проверки и закреплённого release: [протокол и код](practice/research/README.md). Его требования сохраняются отдельно от выполненного опыта с метками источников.
-
-Агрегатный снимок подготовки и хеши — [preparation_status.json](practice/research/preparation_status.json). Проверка без исходных данных: `.venv/Scripts/python.exe practice/verify_preparation.py`; с локальными исходниками и очередями: добавь `--with-local-data`. Снимок фиксирует состояние до человеческого раунда; прогресс текущей проверки отображается в форме.
-
-Публичные корпусы новы для проекта, но не являются свежим трафиком 2026 года. Нормальный трафик из одного источника и атаки из другого нельзя без проверки смешать в основной benchmark: модель может выучить происхождение. Для завершения опыта нужны больше разных XSS/traversal workflows, нормальные действия на тех же маршрутах, второй независимый проверяющий и ещё одно полностью отложенное приложение.
-
-## Что уже работает
-
-- Завершённый эксперимент ModSec-WP: аудит меток, устранение повторов, разделение по семействам и сравнение трёх моделей. Код, протокол, обученная модель и итоговые отчёты сохранены.
-- Проверка вероятностей: калибровка, уверенные ошибки и зависимость ошибки от доли автоматических решений.
-- Внешняя проверка ATRDF dataset 3 без дообучения; отдельная атака Log Forging, отсутствующая в обучении.
-- Локальный прототип: HTTP API, воспроизведение потока, журнал аудита и замер полного пути обработки. Блокировка выключена.
-- Протокол v2 и новый источник ATRDF dataset 4 с проверенными хешами, аудитом и очередью независимой разметки.
-- Русский и английский диплом описывают завершённый ModSec-WP v1 и его проверку ATRDF. HttpParamsDataset оставлен пилотом в приложении. Новый предварительный опыт пяти классов пока представлен в `practice/exploratory/`.
-
-## Запуск прототипа
-
-Проверенная среда обучения — **Python 3.13.15**. Для точного воспроизведения используйте эту версию и `practice/requirements.lock.txt`. Большие исходные данные для демонстрации не нужны: модель включена в репозиторий.
+## Usage
 
 ```powershell
-py -3.13 -m venv .venv
-.venv\Scripts\python -m pip install -r practice/requirements.lock.txt
-.venv\Scripts\python practice/verify_release.py
-.venv\Scripts\python practice/shadow/cli.py replay practice/shadow/example_requests.jsonl
-.venv\Scripts\python practice/shadow/cli.py serve
+.venv/Scripts/python.exe -X utf8 -B tools/v33.py predict
+.venv/Scripts/python.exe -X utf8 -B tools/v33.py check --json
+.venv/Scripts/python.exe -X utf8 -B tools/prepare_github_v33.py check --json
 ```
 
-Воспроизведение создаёт результаты и аудит в `practice/shadow/outputs/`. Повторный запуск требует нового пути вывода; файлы результатов не перезаписываются. API слушает `127.0.0.1:8765`; описание входа и команд — в [practice/shadow/README.md](practice/shadow/README.md).
+The default input is an artificial [GET /health](data/examples/v33/README.md).
+Inference returns MAP, MC16/64/256, calibration, fixed1.5 decisions and MI.
+Requests are inert: no HTTP execution or training occurs.
+[CLI details](tools/README.md).
 
-## Что показал предыдущий эксперимент ModSec-WP v1
+## Results
 
-| Проверка | Результат |
+Previously opened external diagnostic: 2,060 requests, same fixed1.5 policy.
+
+| Method | Accuracy | Missed attacks | False alarms |
+| --- | ---: | ---: | ---: |
+| Ordinary MAP | 95.7282% | 63 | 15 |
+| Laplace MC64 | **95.9709%** | **59** | 15 |
+
+Raw argmax shows no accuracy advantage. At 20% human review, MC64 MI leaves
+23 errors versus 16 for MSP. Practical uncertainty improvement is unproven.
+There is no new closed test; this external set has no path traversal cases.
+Selection of V33 for the thesis was retrospective. Automatic blocking is not approved.
+[Full V33 results](experiments/last_layer_laplace_v33_20261110/README.md).
+
+## Structure
+
+| Directory | Purpose |
 | --- | --- |
-| ModSec-WP, новые семейства, macro-F1 | TF-IDF 0,3759; компактная 0,3899; байесовская 0,3903 |
-| Пропущенные атаки, байесовская модель | 658 из 1 084 классифицированы как обычные |
-| Ошибки при вероятности ≥99% | 469 из 742 прогнозов |
-| ATRDF, четыре совпадающих класса, macro-F1 | Компактная 0,4856; байесовская 0,4851 |
-| Готовность к блокировке | Критерии качества не пройдены |
+| [thesis/](thesis/README.md) | Canonical English thesis and bibliography |
+| [src/](src/README.md) | V33 method and required compatible source modules |
+| [models/](models/README.md) | Local V33 posterior and predecessor encoders |
+| [experiments/](experiments/README.md) | Frozen V33 results and related evidence |
+| [theory/](theory/README.md) | Method references |
+| [tools/](tools/README.md) | Local inference, integrity and public-package checks |
+| [data/](data/README.md) | Local source custody and artificial input examples |
+| [audits/](audits/README.md) | V33 verification, thesis edition and cleanup receipts |
 
-Байесовское улучшение macro-F1 не получило устойчивого подтверждения. Направление сомнительных запросов человеку по выбранным на обучении порогам увеличило ошибку среди оставшихся автоматических решений на ModSec-WP. Высокая accuracy на ATRDF объясняется большой долей обычных запросов. Подробные ограничения и численность классов приведены в [practice/README.md](practice/README.md).
+Older version numbers remain only where needed for source/model compatibility,
+scientific evidence or original data custody. V34–V37 support the thesis appendix;
+they are not alternative selected releases. Historical manifests are unchanged.
+[Cleanup and publication scope](audits/v33_github_cleanup_20261110/README.md).
 
-## Историческая подготовка v2
+## Contributing
 
-ATRDF dataset 4 имеет статус `staged`: повторы, конфликтующие метки, мало XSS/RCE и пересечение с открытым внешним тестом. Его аудит сохранён в [practice/v2/README.md](practice/v2/README.md). Для точных пяти классов темы используется новый prospective draft в `practice/research/`; старый test остаётся историческим свидетельством.
+Changes are coordinated with the thesis author. No public contribution policy
+or contact address has been declared. Preserve data provenance, separate opened
+diagnostics from closed tests, and do not publish private labels or journals.
 
-Пороговые значения для будущего применения — проектные ориентиры, требующие принятия владельцем приложения и оценки цены пропуска атаки, ложной тревоги и ручной проверки. Текущий прототип служит для наблюдения и измерений.
+## License
 
-## Структура и воспроизводимость
-
-- [practice/README.md](practice/README.md) — эксперименты, источники и порядок воспроизведения.
-- [practice/sources/README.md](practice/sources/README.md) — первоисточники, разрешения, загрузка и аудит новых публичных данных.
-- [practice/lab/README.md](practice/lab/README.md) — воспроизводимый свежий сбор из четырёх приложений.
-- [practice/review/README.md](practice/review/README.md) — слепая человеческая проверка.
-- [practice/research/README.md](practice/research/README.md) — согласованный Bayesian-метод и будущий эксперимент.
-- [practice/exploratory/README.md](practice/exploratory/README.md) — новое завершённое обучение пяти классов, все веса и сравнение uncertainty.
-- [practice/reports/](practice/reports/) — сохранённые результаты; [practice/artifacts/](practice/artifacts/) — замороженная модель.
-- [thesis/README.md](thesis/README.md) — источники диплома и статус сборки.
-- [thesis/figures/](thesis/figures/) — графики калибровки и выборочного риска с данными происхождения.
-
-Исходные ModSec-WP/ATRDF, производные запросы и локальные журналы исключены из Git; загрузчики сверяют фиксированные ссылки и хеши. `.gitattributes` сохраняет байты файлов замороженного эксперимента при клонировании. Финальный тест v1 уже открыт и предназначен только для отчётности; на нём нельзя выбирать настройки v2.
+UNLICENSED: no project-wide licence has been selected. No new redistribution
+rights are granted. Third-party sources retain their respective rights and
+licence obligations; source datasets are excluded from the public supplement.

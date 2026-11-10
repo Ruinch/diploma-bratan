@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "files": 124,
+  "total_bytes": 2754261,
+  "largest_file_bytes": 679746,
+  "max_file_bytes": 104857600,
+  "archive_members": 8,
+  "credential_pattern_findings": 0,
+  "unexpected_files": 0,
+  "reparse_points": 0,
+  "git_or_network_executed": false,
+  "portable_full_inference_claimed": false,
+  "git_history_or_index_reviewed": false,
+  "manifest_sha256": "7f590e84053de9d9f762db70c0fafc3bea0f3e6c2295a775f7d5ffca7439d95b",
+  "public_directory": "audits/v33_github_cleanup_20261110/public_repository",
+  "python_source_files": 98,
+  "reviewed_copy_bindings": 117,
+  "local_readme_links_and_anchors_checked": 21,
+  "broken_links_or_anchors": 0,
+  "pdf_pages": 63,
+  "pdf_text_scan_characters": 142426,
+  "pdf_high_confidence_secret_or_user_path_findings": {
+    "private-key": 0,
+    "github-token": 0,
+    "aws-access-key": 0,
+    "openai-token": 0,
+    "slack-token": 0,
+    "long-credential-assignment": 0,
+    "local-user-path": 0
+  },
+  "negative_checks": {
+    "credential": "PASS: rejected",
+    "private_filename": "PASS: rejected",
+    "path_traversal": "PASS: rejected"
+  },
+  "readme": {
+    "lines": 140,
+    "short_description_characters": 78,
+    "standard_readme_skill": "standard-readme-skill/SKILL.md (installed skill; absolute local path omitted)",
+    "adaptations": [
+      "No Git status command due to explicit user prohibition.",
+      "No new licence or contribution/contact policy invented; UNLICENSED reported.",
+      "Install command documented for optional NumPy/SciPy mathematical example, not executed or claimed clean-install verified."
+    ]
+  },
+  "root_ignore_old_patterns_preserved": true,
+  "root_attributes_old_byte_prefix_preserved": true,
+  "root_gitignore_sha256": "8939024124e0107bb574229af0133410537c2bd8ea2abffd545a9a5a9d4685ed",
+  "root_gitattributes_sha256": "516eda493f7be6f9b4cecf37e266a2bc48bc9c6cbefc632d1c862a182510fbe7",
+  "exporter_sha256": "63aaa90cc293bc7797908ab58479ee3eb6bb343666db4640eecceb5f852c2874",
+  "frozen_source_modified": false,
+  "publication_executed": false,
+  "automatic_review_rejection": {
+    "action": "Remove generated first-build public_repository directory before rebuilding",
+    "outcome": "Rejected: blocked by policy; directory not deleted",
+    "alternative": "Verified old manifest and updated only three generated files plus MANIFEST.json in place; no source artifact deletion."
+  },
+  "limitations": [
+    "No comprehensive secrets guarantee: selected content was scanned for listed patterns; no Git index/history review performed.",
+    "Full HTTP inference and corpus retraining require omitted permitted inputs, models and pinned local environment.",
+    "No project-wide licence was selected."
+  ],
+  "runtime_verification": {
+    "status": "PASS",
+    "existing_synthetic_tests": 13,
+    "tests_failed": 0,
+    "tests_errored": 0,
+    "v33_modules_imported": [
+      "common",
+      "data",
+      "training",
+      "evaluation",
+      "modeling",
+      "runner"
+    ],
+    "loaded_source_modules": 52,
+    "source_modules_loaded_outside_public_tree": 0,
+    "README_example_executed": true,
+    "isolated_python_mode": true,
+    "private_corpus_loaded": false,
+    "corpus_training_executed": false
+  }
+}
