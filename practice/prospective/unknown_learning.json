@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "prepared_date": "2026-10-12",
+  "status": "policy_prepared_not_implemented_or_evaluated",
+  "purpose": "Handle unresolved and novel requests, investigate mechanisms, and learn only from supported evidence in a later model version.",
+  "primary_protocol": "practice/research/protocol.json",
+  "model_input_fields": ["method", "url", "body"],
+  "core_rule": "Neither human uncertainty nor model uncertainty proves an attack. Unknown is a review state or a relation to a frozen training release, not an automatic ground-truth class.",
+  "cases": [
+    {
+      "state": "unresolved",
+      "review_label": "ambiguous",
+      "meaning": "The visible request and available context permit different interpretations.",
+      "supervised_training": false,
+      "next_action": "Record competing hypotheses and the evidence or application context needed to distinguish them."
+    },
+    {
+      "state": "missing_observations",
+      "review_label": "not_observable",
+      "meaning": "The mechanism cannot be supported from method, URL and body; missing headers or session behavior would be needed.",
+      "supervised_training": false,
+      "next_action": "Preserve the scope limitation. Extra audit evidence does not make a header-only attack observable to the current detector."
+    },
+    {
+      "state": "attack_supported_mechanism_pending",
+      "review_label": "ambiguous for the current single-class annotation; investigation status mechanism_pending",
+      "meaning": "Evidence supports an unauthorized attack attempt, but does not yet establish its mechanism or the correct supervised class.",
+      "supervised_training": false,
+      "next_action": "Retain the attack evidence and explicitly unresolved mechanism separately. Do not invent an attack type."
+    },
+    {
+      "state": "confirmed_novel_family_of_known_mechanism",
+      "review_label": "one of sqli, xss, command_injection, path_traversal",
+      "meaning": "The mechanism is supported but the payload lineage was absent from the frozen training release.",
+      "supervised_training": "Eligible only after the existing annotation and release gates, in a later version.",
+      "next_action": "Document a new confirmed lineage; retain the existing class."
+    },
+    {
+      "state": "confirmed_mechanism_outside_taxonomy",
+      "review_label": "other_attack",
+      "meaning": "Evidence supports an attack mechanism outside the four trained attack classes.",
+      "supervised_training": "Excluded from the current five-class fit; possible named class in a separately specified later study.",
+      "next_action": "Describe the mechanism, collect different lineages and ordinary counterparts, then decide whether it merits a named class."
+    }
+  ],
+  "detector_decision": {
+    "known_class": "The current model still returns its five-class probabilities.",
+    "review_route": "Frozen referral thresholds can produce an abstention/review decision separate from the predicted class.",
+    "unknown_label_policy": "A referral does not rewrite ground truth or establish that the input belongs to an unseen attack class.",
+    "score_controls": ["raw Bayesian MI", "1-max raw probability on the same Bayesian predictions", "deterministic maximum probability"],
+    "limitation": "All these scores can miss confident errors on unfamiliar inputs. Their ability to detect withheld attacks must be measured."
+  },
+  "investigation_card": {
+    "status": "schema proposal; no cards or human decisions generated automatically",
+    "fields": [
+      "request_id",
+      "visible_input_sha256",
+      "model_version_and_training_release_sha256",
+      "collection_role",
+      "original_blind_review_reference",
+      "neutral_application_operation",
+      "uncertainty_scores_audit_only",
+      "mechanism_hypotheses",
+      "evidence_needed",
+      "supporting_and_contradicting_evidence_references",
+      "visible_input_to_sensitive_operation_explanation",
+      "attempted_attack_and_observed_success_separately",
+      "confirmed_lineage_id_or_unconfirmed_status",
+      "human_review_status",
+      "investigation_outcome",
+      "ai_assistance_declared",
+      "eligible_future_release_or_reason_for_exclusion"
+    ],
+    "blindness": "Original blind decisions are retained unchanged. Source/code/model-assisted investigation is a separate subsequent activity, not another independent blind review.",
+    "mechanism_evidence": "Use documented application purpose, input flow into a sensitive operation, source evidence and authorized isolated reproduction where available. A source rule or successful/failed response alone does not supply a request class.",
+    "ai_role": "AI may decode and explain text, propose hypotheses, locate documentation and suggest evidence checks. Its proposed label remains a hypothesis and does not replace a real independent reviewer.",
+    "execution": "No automatic replay, external requests or execution of submitted text."
+  },
+  "collection_and_grouping": {
+    "deduplicate": "Keep one visible request and link repeat sightings to its audit record.",
+    "lineages": "Cluster candidates for curator inspection; similar strings are not automatically a confirmed common mechanism. Confirm lineages and collection/session dependencies before split.",
+    "sampling": "A future review queue should cover both uncertain cases and a random component of low-uncertainty traffic, to measure confidently missed novelty.",
+    "features": "Scores, investigation text, source tags, responses and human decisions remain audit evidence; they are not request-time model inputs."
+  },
+  "future_learning": {
+    "status": "not_started",
+    "automatic_online_updates": false,
+    "pseudo_labels_from_own_predictions": false,
+    "ambiguous_examples_as_attack_or_normal": false,
+    "release_gate": "Inherit the primary independent annotation, provenance and grouping policy; unresolved, mixed and unobservable cases stay in audit.",
+    "known_mechanism_new_family": "Add supported new-family requests to a later development release under the existing class.",
+    "new_mechanism": "Specify a named class and new protocol before fitting; collect ordinary controls and several independent lineages. A heterogeneous unknown class is not a universal unknown-attack detector.",
+    "matched_models": "For any later release, refit all compared models on the same reviewed fit data and fit-only features, calibrate on disjoint groups, and record code/data/model hashes.",
+    "final_custody": "Never add an unopened final or withheld-attack test to fit/selection/calibration. Once evaluated and retired, it may inform a later study only with a different fresh final test; its original result remains unchanged."
+  },
+  "evaluation": {
+    "core_experiment": "Retain the primary one-time closed new-application and separately withheld-attack evaluation.",
+    "report": [
+      "withheld confirmed attack referral and confident misses",
+      "referral on ordinary traffic and known attacks separately",
+      "actual review workload and fraction remaining unresolved",
+      "per-class errors, calibration and full-path latency",
+      "class/application/lineage support and uncertainty intervals"
+    ],
+    "future_active_learning_study": "After the core final evaluation, compare MI-selected, maximum-probability-selected and random review budgets using identical available candidate pools and verified annotation. Count reviewed requests and new confirmed lineages; report subsequent performance on unseen lineages, retention of old classes, ordinary false alarms and retraining cost.",
+    "success": "Demonstrate useful verified learning or referral relative to controls. An unresolved case, no gain or a degradation is recorded rather than converted into a positive result."
+  },
+  "implementation_state": {
+    "existing_review_labels_available": true,
+    "dedicated_investigation_registry": "not_implemented",
+    "automatic_model_learning": false,
+    "new_model_trained": false,
+    "closed_final_opened": false
+  },
+  "research_terms_and_primary_sources": [
+    {
+      "term": "open-world recognition",
+      "source": "Bendale and Boult, Towards Open World Recognition, CVPR 2015",
+      "url": "https://openaccess.thecvf.com/content_cvpr_2015/html/Bendale_Towards_Open_World_2015_CVPR_paper.html",
+      "scope": "Conceptual separation of unknown rejection and later incorporation of supported novel classes; not evidence of HTTP performance."
+    },
+    {
+      "term": "Bayesian active learning",
+      "source": "Gal, Islam and Ghahramani, Deep Bayesian Active Learning with Image Data, ICML 2017",
+      "url": "https://proceedings.mlr.press/v70/gal17a.html",
+      "scope": "Motivates comparing acquisition policies at fixed annotation budgets; reported image results do not establish benefit for this detector."
+    },
+    {
+      "term": "uncertainty under dataset shift",
+      "source": "Ovadia et al., Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift, NeurIPS 2019",
+      "url": "https://arxiv.org/abs/1906.02530",
+      "scope": "Motivates external calibration and referral evaluation instead of assuming unknown-attack recognition."
+    }
+  ]
+}

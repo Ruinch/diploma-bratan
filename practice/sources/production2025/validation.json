@@ -1,0 +1,40 @@
+{
+  "status": "parser_integrity_and_local_sample_checks_pass",
+  "synthetic_parser_tests_passed": 11,
+  "independent_delimiter_count": {
+    "A": 151845,
+    "Z": 151845,
+    "matches_report": true
+  },
+  "sqlite_integrity": "ok",
+  "unique_input_hash_mismatches": 0,
+  "candidate_eligibility_inconsistencies": 0,
+  "status_counts_match_report": true,
+  "private_index_hash_matches": true,
+  "tool_hashes_match": true,
+  "local_review_queue": {
+    "rows": 25,
+    "strict_four_fields": true,
+    "unchanged_payload_matches": 25,
+    "heuristic_screen_pass": 25,
+    "sha256": "e23b752ec2b0f1007d827a7fd81edb02e091835de92d94a000f5f292426e8eaa",
+    "privacy_certified": false,
+    "human_answers_read": false
+  },
+  "response_status_audit_only": {
+    "404": 65201,
+    "301": 23306,
+    "304": 1709,
+    "403": 48498,
+    "500": 2107,
+    "405": 348,
+    "302": 927,
+    "503": 9375,
+    "401": 74,
+    "307": 30,
+    "400": 270
+  },
+  "training_or_prediction_performed": false,
+  "human_labels_completed": 0,
+  "publication_or_git_operations_performed": false
+}
