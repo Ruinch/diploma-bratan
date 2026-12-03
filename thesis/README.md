@@ -1,4 +1,4 @@
-# English V33 diploma thesis
+# English diploma thesis
 
 - [Final English PDF — 63 pages](../audits/thesis_v33_revision_e_20261110/Thesis_V33_Ersainov_Ramazan.pdf).
 - [Complete Overleaf ZIP](../audits/thesis_v33_revision_e_20261110/overleaf_v33_thesis_E.zip).
@@ -13,7 +13,8 @@ and [security/software references](../audits/thesis_v33_revision_e_20261110/sour
 The thesis centres on a fixed seed-17 encoder and shared-MAP/Laplace comparison.
 The external fixed1.5 result is 95.9709%; MI does not outperform confidence
 at the stated review budget. Data roles and absent closed external testing
-remain explicit. V34–V37 appear as related negative studies in an appendix.
+remain explicit. Related group-bootstrap, multiview and integration studies
+appear as negative experiments in an appendix.
 
 Upload the ZIP to Overleaf, choose `main.tex` and pdfLaTeX. The bibliography
 and five vector figures are included. The final PDF was compiled locally
@@ -23,3 +24,8 @@ The English source and complete edition E remain at their original paths.
 `thesis_ru.tex` is a historical author manuscript, not a translation of E.
 Separate old exported editions were removed; historical seal records were
 not rewritten. [Cleanup and current checks](../audits/v33_github_cleanup_20261110/README.md).
+
+The project name is **Bayesian Web Attack Classification** and the method name
+is **Last-Layer Laplace Classifier**. The existing source/PDF retain their edition
+and internal experiment identifiers. The new [project workflow](../experiments/WORKFLOW.md)
+does not silently edit the manuscript or replace its verified PDF.

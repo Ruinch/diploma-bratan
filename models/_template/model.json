@@ -1,0 +1,11 @@
+{
+  "schema": "webattack.model/1",
+  "id": null,
+  "display_name": null,
+  "experiment_id": null,
+  "adapter": null,
+  "input_contract": "http-classification/1",
+  "class_order": ["normal", "sqli", "xss", "command_injection", "path_traversal"],
+  "artifacts": [],
+  "archived": false
+}

@@ -1,27 +1,25 @@
-# V33 commands
+# Project commands
 
-Use the existing local environment from the repository root:
+The stable entry point is [manage.py](manage.py), run from the workspace root:
 
 ```powershell
-.venv/Scripts/python.exe -X utf8 -B tools/v33.py status
-.venv/Scripts/python.exe -X utf8 -B tools/v33.py check --json
-.venv/Scripts/python.exe -X utf8 -B tools/v33.py predict
-.venv/Scripts/python.exe -X utf8 -B tools/v33.py predict data/examples/v33/request_normal.json --representation all
-.venv/Scripts/python.exe -X utf8 -B tools/prepare_github_v33.py check --json
+.venv/Scripts/python.exe -X utf8 -B tools/manage.py status
+.venv/Scripts/python.exe -X utf8 -B tools/manage.py predict
+.venv/Scripts/python.exe -X utf8 -B tools/manage.py check --json
+.venv/Scripts/python.exe -B tools/manage.py experiment list
+.venv/Scripts/python.exe -B tools/manage.py model list
 ```
 
-`status` reports the selected V33/thesis edition and file presence. `check`
-hashes the saved V33/E scientific packages; it does not validate labels or
-recompute accuracy. `predict` delegates unchanged to the frozen V33 CLI,
-using an [artificial inert request](../data/examples/v33/README.md) by default.
-No HTTP request or training is started.
+`status` identifies the selected method/release and artifact presence. `check`
+verifies release/model/evidence bindings plus the frozen scientific and thesis
+packages. `predict` preserves the original probabilities, MI and decisions,
+inside the `webattack.prediction/1` envelope. No training or HTTP execution occurs.
 
-[prepare_github_v33.py](prepare_github_v33.py) verifies the explicitly selected
-public copy, including its exact file set, hashes, archives and credential
-patterns. Its build command prepares a separate directory; it never publishes.
-[Public copy and usage](../audits/v33_github_cleanup_20261110/public_repository/README.md).
+Experiment creation/freezing, candidate registration, release creation and
+activation are distinct commands. See the [workflow](../experiments/WORKFLOW.md)
+for concrete examples and [contract tests](../src/webattack/test_workspace.py).
+No example experiment is pre-created in the live catalogue.
 
-Predecessor helpers remain only where retained code imports or binds them.
-Historical `project.py` and layout checks describe earlier snapshots; they
-can report deliberate removals and old thesis differences after this cleanup.
-[Current verification receipt](../audits/v33_github_cleanup_20261110/README.md).
+Old versioned commands remain compatibility/provenance interfaces. They are
+not the naming convention for new work. Historical project/layout checks
+retain their original scope and may report deliberate earlier removals.

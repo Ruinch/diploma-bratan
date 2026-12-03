@@ -1,4 +1,6 @@
-# V33 verification and thesis evidence
+# Verification and thesis evidence
+
+- [Stable names, experiment workflow and research releases](project_structure_20261204/README.md).
 
 The selected diploma experiment is V33. This index lists current evidence;
 remaining local custody records are not a publication allowlist.

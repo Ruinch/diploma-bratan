@@ -1,15 +1,14 @@
-# Local V33 model artifacts
+# Model catalogue
 
-The thesis uses [last_layer_laplace_v33_20261110](last_layer_laplace_v33_20261110/README.md).
-The primary representation is `hidden_dropout_seed17`; ordinary MAP and
-Laplace MC64 share a refined parameter point. All six V33 packages remain
-because the original readiness checks cover them together.
+[catalog.json](catalog.json) pins exact model manifests. The selected method is
+**Last-Layer Laplace Classifier**; its [manifest](last-layer-laplace-20261110/model.json)
+references existing frozen artifacts without copying or renaming weights.
 
-V24 feature references, V26 encoders and V31 selection records are retained
-where the executed dependency chain requires them. V17 remains a source of
-compatible feature/cache state. V34–V37 packages support appendix evidence.
-Other independent model branches were removed.
+Future candidates get their own physical `models/<model-id>/model.json`, based
+on the [template](_template/model.json). Registration verifies artifacts and
+the frozen experiment. It does not change the active research release.
 
-These artifacts remain local and are excluded from the public GitHub copy.
-Legacy `current`/`legacy` aliases retain their historical meaning; they do not
-select V33. [Dependencies and cleanup](../audits/v33_github_cleanup_20261110/README.md).
+The [offline release pointer](../apps/research_cli/active.json) is the explicit
+selection for the stable CLI. Earlier encoders and feature objects retain their
+original paths/imports. Model artifacts remain local, outside publication defaults.
+[Experiment-to-release workflow](../experiments/WORKFLOW.md).

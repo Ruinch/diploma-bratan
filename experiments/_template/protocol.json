@@ -1,0 +1,15 @@
+{
+  "schema": "webattack.protocol/1",
+  "experiment_id": null,
+  "question": null,
+  "method": null,
+  "input_contract": "http-classification/1",
+  "data_manifests": [],
+  "source_files": [],
+  "comparison_plan": null,
+  "selection_rule": null,
+  "decision_policy": null,
+  "evaluation_role": "development",
+  "seeds": [17, 42, 73],
+  "notes": "Replace nulls and bind admitted data/source hashes before freeze. No fit, deployment or unopened-test claim is implied."
+}

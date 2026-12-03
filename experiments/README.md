@@ -1,17 +1,19 @@
-# V33 experiment and related evidence
+# Experiments
 
-The central experiment is [last_layer_laplace_v33_20261110](last_layer_laplace_v33_20261110/README.md).
-It contains the frozen protocol, training/calibration receipts, aggregate
-metrics and figures used by the English thesis.
+Project: **Bayesian Web Attack Classification**.
+Selected method: **Last-Layer Laplace Classifier**.
 
-The required local lineage is V24 → V26 → V28 → V29 → V31 → V33.
-V17 prefix caches preserve numerical replay. These retained predecessors
-are dependencies, not competing selected thesis models.
+- [Run catalogue](catalog.json).
+- [Selected shared-MAP comparison](shared-map-laplace-20261110/README.md).
+- [Complete workflow, naming and output rules](WORKFLOW.md).
+- [Draft protocol template](_template/protocol.json).
 
-V34–V37 are related negative experiments documented in the thesis appendix.
-Original input snapshots and human study records remain local even when
-their old prediction/model branches have been removed. They are excluded
-from publication; a generated report is not a new independent data source.
+Create future runs with `tools/manage.py experiment create`, using an explicit
+date and a descriptive question. Each run owns its protocol, metrics, figures
+and report. New model artifacts belong in `models/<model-id>/`; source data,
+admitted releases and validation audits have separate prescribed locations.
 
-[V33 code](../src/README.md) · [public aggregate results](../audits/v33_github_cleanup_20261110/public_repository/README.md)
-· [cleanup boundary](../audits/v33_github_cleanup_20261110/README.md).
+Archived physical paths are preserved for the selected computation and its
+related sensitivity/negative evidence. Do not write new results into these
+directories or into junction aliases. Original/private historical inputs remain
+local. A newly registered run never changes the selected product release.

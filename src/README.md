@@ -1,15 +1,14 @@
-# V33 source code
+# Source code
 
-The selected method is [research_laplace_v33_20261110](research_laplace_v33_20261110/README.md).
-Its objective, shared MAP, Hessian, covariance and Gaussian sampling are unchanged.
+[webattack/](webattack/README.md) is the stable project interface for experiments,
+candidate models and offline research releases. Use [tools/manage.py](../tools/manage.py).
 
-The predecessor chain V24 → V26 → V28 → V29 → V31 supplies fixed encoders,
-transforms and protocol checks. Earlier feature classes, especially V12/V13,
-retain their module names because serialized objects import them.
-`research/` also retains historical pickle compatibility.
+The method name is **Last-Layer Laplace Classifier**. Its frozen scientific
+implementation and imported predecessor modules keep their original paths and
+hashes; serialized feature objects depend on some older import names. The
+interface delegates to that implementation without changing predictions.
 
-V34–V37 source supports the thesis appendix. Unrelated implementations were
-removed. Original source bytes bound by the retained scientific packages were
-preserved; [exact dependency scope](../audits/v33_github_cleanup_20261110/DEPENDENCIES.md).
-
-[Local commands](../tools/README.md) · [public research source](../audits/v33_github_cleanup_20261110/public_repository/README.md).
+Future shared code belongs in `src/webattack/`; an independent method can use
+a descriptive package in `src/`. Keep method names independent of run IDs.
+New adapters require implementation and contract/behavior checks before release.
+[Directory and workflow rules](../experiments/WORKFLOW.md).

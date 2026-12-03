@@ -1,0 +1,10 @@
+{
+  "schema": "webattack.validation/1",
+  "model_id": null,
+  "model_manifest_sha256": null,
+  "passed": false,
+  "checks": {"contract": false, "artifact_integrity": false, "behavior_comparison": false},
+  "evidence": [],
+  "scope": "offline_research",
+  "quality_acceptance": "Record actual criteria and evidence separately; no deployment approval is implied."
+}

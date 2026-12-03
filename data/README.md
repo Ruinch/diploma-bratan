@@ -1,7 +1,8 @@
-# Local data custody and V33 examples
+# Local data custody and request examples
 
-[Artificial V33 input](examples/v33/README.md) is the only request example
-selected for the public research supplement. It is not training or test data.
+[Artificial HTTP input](examples/http/README.md) is the stable CLI example.
+It is not training or test data. The historical publication snapshot keeps
+its original copy of the same inert request.
 
 Raw sources, release manifests, author decisions, closed labels and local
 sessions are preserved locally. Candidates and synthetic intent labels remain
@@ -13,5 +14,6 @@ traverse them recursively or assume that their targets may be published.
 The public GitHub copy excludes this data history, row-level predictions,
 private journals, SQLite/HAR captures and cache arrays.
 
-[V33 protocol and role definitions](../experiments/last_layer_laplace_v33_20261110/README.md)
+[Saved protocol and role definitions](../experiments/shared-map-laplace-20261110/README.md)
+· [new data/source destinations](../experiments/WORKFLOW.md)
 · [publication scope](../audits/v33_github_cleanup_20261110/README.md).
